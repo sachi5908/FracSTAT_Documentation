@@ -40,13 +40,83 @@
                 <div class="toc-box">
                     <p>On this page</p>
                     <ul>
-                        <li><a href="#prerequisites">Prerequisites (Before You Begin)</a></li>
-                        <li><a href="#windows-install">1. Windows Installation</a></li>
-                        <li><a href="#macos-install">2. macOS Installation</a></li>
-                        <li><a href="#linux-install">3. Linux Installation</a></li>
+                        <li><a href="#windows-installer">Windows installer (.exe)</a></li>
+                        <li>
+                            <a href="#source-install">Install from source code</a>
+                            <ul style="padding-inline-start: 1.25rem;">
+                                <li><a href="#prerequisites">Prerequisites (Before You Begin)</a></li>
+                                <li><a href="#windows-install">1. Windows Installation</a></li>
+                                <li><a href="#macos-install">2. macOS Installation</a></li>
+                                <li><a href="#linux-install">3. Linux Installation</a></li>
+                            </ul>
+                        </li>
                         <li><a href="#welcome">Welcome to FracSTAT</a></li>
                     </ul>
                 </div>
+
+                <h2 id="windows-installer">Windows installer (.exe)</h2>
+                <p>The FracSTAT 1.0 installer is for Windows 10 or 11 on an x64 PC. Allow at least 500 MB of free disk space.</p>
+                <p>If you need the installer, use <a href="index.html#downloadBtn">Pre-register for FracSTAT</a> on the project home page to receive the download link when it becomes available. Once you have <code>FracSTAT-Setup-1.0-x64.exe</code>, double-click it to open the setup wizard.</p>
+
+                <ol class="step-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); column-gap: 2.5rem;">
+                    <li>
+                        <strong>Review the license.</strong> Read the MIT License. To continue, select <strong>I accept the agreement</strong>, then <strong>Next</strong>.
+                        <figure class="figure-block">
+                            <div class="figure-img-wrap">
+                                <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1795689053/fracstat/docs/installation/v1/step-1-license-agreement-a8b18371.png" alt="License Agreement with the acceptance option selected" width="606" height="469" loading="lazy">
+                                <button type="button" class="figure-zoom-btn" style="z-index: 2;" aria-label="Enlarge setup step 1">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                </button>
+                            </div>
+                        </figure>
+                    </li>
+                    <li>
+                        <strong>Choose a shortcut.</strong> Leave <strong>Create a desktop shortcut</strong> checked if you want one. Select <strong>Next</strong>.
+                        <figure class="figure-block">
+                            <div class="figure-img-wrap">
+                                <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1795689055/fracstat/docs/installation/v1/step-2-desktop-shortcut-9a8c2dbe.png" alt="Select Additional Tasks with the desktop shortcut checkbox checked" width="598" height="468" loading="lazy">
+                                <button type="button" class="figure-zoom-btn" style="z-index: 2;" aria-label="Enlarge setup step 2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                </button>
+                            </div>
+                        </figure>
+                    </li>
+                    <li>
+                        <strong>Start installation.</strong> Check your choices on <strong>Ready to Install</strong>. Select <strong>Install</strong> to copy the files, or <strong>Back</strong> to change a setting.
+                        <figure class="figure-block">
+                            <div class="figure-img-wrap">
+                                <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1795689057/fracstat/docs/installation/v1/step-3-ready-to-install-523835bd.png" alt="Ready to Install summary showing the selected shortcut and Install button" width="600" height="460" loading="lazy">
+                                <button type="button" class="figure-zoom-btn" style="z-index: 2;" aria-label="Enlarge setup step 3">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                </button>
+                            </div>
+                        </figure>
+                    </li>
+                    <li>
+                        <strong>Wait for Setup.</strong> The progress bar advances as Setup extracts the application files. Keep the wizard open until the completion screen appears.
+                        <figure class="figure-block">
+                            <div class="figure-img-wrap">
+                                <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1795689059/fracstat/docs/installation/v1/step-4-installing-9d5ba1ff.png" alt="Installing screen with the file extraction progress bar" width="597" height="466" loading="lazy">
+                                <button type="button" class="figure-zoom-btn" style="z-index: 2;" aria-label="Enlarge setup step 4">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                </button>
+                            </div>
+                        </figure>
+                    </li>
+                    <li>
+                        <strong>Launch FracSTAT.</strong> Leave <strong>Launch FracSTAT</strong> checked and select <strong>Finish</strong> to open the app. You can open it later from the Start menu or your desktop shortcut.
+                        <figure class="figure-block">
+                            <div class="figure-img-wrap">
+                                <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1795689062/fracstat/docs/installation/v1/step-5-finish-0d8d6609.png" alt="Completing the FracSTAT Setup Wizard with Launch FracSTAT checked" width="600" height="468" loading="lazy">
+                                <button type="button" class="figure-zoom-btn" style="z-index: 2;" aria-label="Enlarge setup step 5">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                                </button>
+                            </div>
+                        </figure>
+                    </li>
+                </ol>
+
+                <h2 id="source-install">Install from source code</h2>
 
                 <h2 id="prerequisites">Prerequisites (Before You Begin)</h2>
                 <ul>
