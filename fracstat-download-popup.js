@@ -16,8 +16,11 @@ window.FracSTATDownloadPopup = (function () {
               "where the software is being applied — it takes ten seconds."),
         badge: REG.badge || ("FracSTAT " + (CONFIG.downloadVersion || "v1.0.0")),
         submitLabel: REG.submitLabel || (PRE_REGISTERING ? "Pre-register" : "Register & download"),
-        note: REG.note || "Your details are used only for download statistics and to send you the " +
-            "download link. They are never sold or shared.",
+        note: REG.note || (PRE_REGISTERING
+            ? "Your details are used only for download statistics and to send you the " +
+              "download link. They are never sold or shared."
+            : "Your details are used only for anonymous download statistics. " +
+              "They are never sold or shared."),
         successTitle: REG.successTitle || (PRE_REGISTERING
             ? "Thank you — you are pre-registered"
             : "Thank you — your download is starting"),
@@ -26,10 +29,13 @@ window.FracSTATDownloadPopup = (function () {
             "as soon as FracSTAT v1.0.0 is released.",
         requireInstitution: CONFIG.requireInstitution !== false,
         requireConsent: REG.requireConsent !== false,
-        consentText: REG.consentText ||
-            'I agree that these details may be stored to produce anonymous download statistics ' +
-            'and used to email me the download link, as described in the ' +
-            '<a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.',
+        consentText: REG.consentText || (PRE_REGISTERING
+            ? 'I agree that these details may be stored to produce anonymous download statistics ' +
+              'and used to email me the download link, as described in the ' +
+              '<a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.'
+            : 'I agree that these details may be stored to produce anonymous download statistics, ' +
+              'as described in the ' +
+              '<a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.'),
         privacyUrl: REG.privacyUrl || "privacy-policy.html",
         closeOnBackdrop: REG.closeOnBackdrop !== false,
         onOpen: null,
@@ -636,22 +642,26 @@ window.FracSTATDownloadPopup = (function () {
         setStatus("");
     }
 
-    // Opens the installer without ever navigating away from the page. During
-    // pre-registration this always returns false: there is no link to open.
+    // Redirects to the installer download URL. Using window.location.assign for
+    // cross-origin release assets avoids popup blockers after the async
+    // registration call, while GitHub's attachment headers start the file
+    // download without replacing the current page.
     function triggerDownload() {
         const url = downloadUrl();
         if (!url) return false;
 
-        const link = document.createElement("a");
-        link.href = url;
-        link.rel = "noopener";
-        link.target = "_blank";
-        link.style.display = "none";
-        if (isSameOrigin(url) && CONFIG.downloadFileName) link.download = CONFIG.downloadFileName;
+        if (isSameOrigin(url) && CONFIG.downloadFileName) {
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = CONFIG.downloadFileName;
+            link.style.display = "none";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            return true;
+        }
 
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        window.location.assign(url);
         return true;
     }
 

@@ -1,7 +1,7 @@
 window.FRACSTAT_CONFIG = {
-    preRegistrationOnly: true,
-    downloadUrl: "",
-    downloadFileName: "FracSTAT_v1.0.0.zip",
+    preRegistrationOnly: false,
+    downloadUrl: "https://github.com/sachi5908/FracSTAT/releases/download/v1.0.0/FracSTAT-Setup-1.0-x64.exe",
+    downloadFileName: "FracSTAT-Setup-1.0-x64.exe",
     downloadVersion: "v1.0.0",
     dataUrl: "data/fracstat_downloads.json",
     geojsonUrl: "data/world-countries.geojson",
