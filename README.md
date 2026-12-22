@@ -3,7 +3,7 @@
 <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1784441778/zgskue8vqbh15i7pnnev.png" alt="FracSTAT Logo" width="280" />
 
 ### FracSTAT Documentation & Download Portal
-**Official website, User Manual v1.0.1, per-tab reference pages, video tutorials, and Windows `.exe` installer portal for [FracSTAT](https://github.com/sachi5908/FracSTAT).**
+**Official website, User Manual v1.0.2, per-tab reference pages, video tutorials, and Windows `.exe` installer portal for [FracSTAT](https://github.com/sachi5908/FracSTAT).**
 
 <p>
   <a href="https://sachi5908.github.io/FracSTAT_Documentation/">
@@ -27,11 +27,11 @@
 </p>
 
 <p>
-  <a href="https://github.com/sachi5908/FracSTAT/releases/download/v1.0.1/FracSTAT-Setup-1.0.1-x64.exe">
-    <img src="https://img.shields.io/badge/Download_Now-FracSTAT_v1.0.1_(.exe)-059669?style=for-the-badge&logo=windows&logoColor=white" alt="Download FracSTAT v1.0.1 Windows Installer" />
+  <a href="https://github.com/sachi5908/FracSTAT/releases/download/v1.0.2/FracSTAT-Setup-1.0.2-x64.exe">
+    <img src="https://img.shields.io/badge/Download_Now-FracSTAT_v1.0.2_(.exe)-059669?style=for-the-badge&logo=windows&logoColor=white" alt="Download FracSTAT v1.0.2 Windows Installer" />
   </a>
   <a href="https://sachi5908.github.io/FracSTAT_Documentation/introduction.html">
-    <img src="https://img.shields.io/badge/Read_the_Docs-User_Manual_v1.0.1-0284c7?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Read the Docs" />
+    <img src="https://img.shields.io/badge/Read_the_Docs-User_Manual_v1.0.2-0284c7?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Read the Docs" />
   </a>
 </p>
 
@@ -44,9 +44,9 @@
 ---
 
 > [!TIP]
-> **FracSTAT v1.0.1 Windows Installer (`.exe`) Is Now Available!**
+> **FracSTAT v1.0.2 Windows Installer (`.exe`) Is Now Available!**
 > Download the standalone Windows 10/11 (x64) installer directly — no Python installation required:
-> - **Direct Installer:** [`FracSTAT-Setup-1.0.1-x64.exe`](https://github.com/sachi5908/FracSTAT/releases/download/v1.0.1/FracSTAT-Setup-1.0.1-x64.exe)
+> - **Direct Installer:** [`FracSTAT-Setup-1.0.2-x64.exe`](https://github.com/sachi5908/FracSTAT/releases/download/v1.0.2/FracSTAT-Setup-1.0.2-x64.exe)
 > - **Download Portal (with quick registration):** [sachi5908.github.io/FracSTAT_Documentation](https://sachi5908.github.io/FracSTAT_Documentation/)
 > - **Setup Guide:** [installation.html](https://sachi5908.github.io/FracSTAT_Documentation/installation.html)
 
@@ -112,7 +112,7 @@ Deliberately dependency-free: hand-written HTML, one stylesheet, and modular van
 ├── index.html                       # Marketing landing page (animated fracture-network hero + download portal)
 ├── animated_logo_loader.html        # Animated logo, embedded by the index.html preloader
 │
-├── introduction.html                # User Manual v1.0.1 — rationale, comparison, references
+├── introduction.html                # User Manual v1.0.2 — rationale, comparison, references
 ├── installation.html                # Windows (.exe) / macOS / Linux install walkthrough
 ├── launcher.html                    # FracSTAT home screen and project workflow
 ├── projects.html                    # Recent projects, import, open and removal workflow
@@ -151,7 +151,7 @@ Deliberately dependency-free: hand-written HTML, one stylesheet, and modular van
 │   └── world-countries.geojson      # Country boundary outlines for the global download map
 ├── fracstat-stats.js                # Download config, registration store & aggregation
 ├── fracstat-worldmap.js             # Interactive world heatmap & country ranking list
-├── fracstat-download-popup.js       # Registration popup that redirects to the v1.0.1 installer
+├── fracstat-download-popup.js       # Registration popup that redirects to the v1.0.2 installer
 ├── script.js                        # Site-wide behaviour + navigation source of truth
 ├── style.css                        # Site-wide styles
 ├── LICENSE                          # CC BY 4.0 legal text (verbatim)
@@ -235,7 +235,7 @@ Contact addresses are listed on [contact.html](contact.html).
 
 If FracSTAT or this documentation supports your research, please cite the corresponding FracSTAT publication or software release:
 
-> Mahanta, S. N., Kumar, P. C., Kumar, J., & Sain, K. (2026). *FracSTAT: an integrated open-source platform for fracture statistics, stress-based and uncertainty analysis* (Version 1.0.1) [Computer software]. https://github.com/sachi5908/FracSTAT
+> Mahanta, S. N., Kumar, P. C., Kumar, J., & Sain, K. (2026). *FracSTAT: an integrated open-source platform for fracture statistics, stress-based and uncertainty analysis* (Version 1.0.2) [Computer software]. https://github.com/sachi5908/FracSTAT
 
 ---
 

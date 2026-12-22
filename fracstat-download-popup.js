@@ -10,11 +10,11 @@ window.FracSTATDownloadPopup = (function () {
     const DEFAULTS = {
         title: REG.title || (PRE_REGISTERING ? "Pre-register for FracSTAT" : "Register to download FracSTAT"),
         subtitle: REG.subtitle || (PRE_REGISTERING
-            ? "FracSTAT v1.0.1 is in final preparation and the download link is coming soon. " +
+            ? "FracSTAT v1.0.2 is in final preparation and the download link is coming soon. " +
               "Pre-register now and we will email you the link as soon as it is available."
             : "Tell us who is using FracSTAT. This helps the project report " +
               "where the software is being applied — it takes ten seconds."),
-        badge: REG.badge || ("FracSTAT " + (CONFIG.downloadVersion || "v1.0.1")),
+        badge: REG.badge || ("FracSTAT " + (CONFIG.downloadVersion || "v1.0.2")),
         submitLabel: REG.submitLabel || (PRE_REGISTERING ? "Pre-register" : "Register & download"),
         note: REG.note || (PRE_REGISTERING
             ? "Your details are used only for download statistics and to send you the " +
@@ -26,7 +26,7 @@ window.FracSTATDownloadPopup = (function () {
             : "Thank you — your download is starting"),
         emptyLinkText: REG.emptyLinkText || "The download link is coming soon — it has not been " +
             "published yet. Your pre-registration is saved and the link will be emailed to {email} " +
-            "as soon as FracSTAT v1.0.1 is released.",
+            "as soon as FracSTAT v1.0.2 is released.",
         requireInstitution: CONFIG.requireInstitution !== false,
         requireConsent: REG.requireConsent !== false,
         consentText: REG.consentText || (PRE_REGISTERING

@@ -553,7 +553,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // The Download button is owned by fracstat-download-popup.js: it asks for
     // the visitor's details (name, email, institution, position, country),
     // records them in the statistics store, and redirects to the FracSTAT
-    // v1.0.1 installer download URL configured in fracstat-stats.js. Do not
+    // v1.0.2 installer download URL configured in fracstat-stats.js. Do not
     // add a second click handler here, as it would fire before the modal and
     // bypass the registration step.
 
