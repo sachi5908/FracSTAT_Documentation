@@ -36,7 +36,7 @@
                 <p>
                     Located at <code>static_analyzer/tabs/static_rose_tab.py</code>, the <strong>Rose Plot</strong>
                     tab (implemented as the mixin class <code>StaticAnglesTab</code>) renders an equal-area,
-                    strike-frequency rose diagram — a polar histogram in which each fracture segment is binned by
+                    strike-frequency rose diagram - a polar histogram in which each fracture segment is binned by
                     its trend (strike) azimuth, and the resulting frequency, optionally weighted by segment length,
                     is displayed as a radially scaled petal. Rose diagrams have been a cornerstone visualisation in
                     structural geology for over a century, providing an immediate quantitative impression of
@@ -85,7 +85,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 1.1</strong> — Static Analyzer workspace showing the Rose Plot tab selected, with the settings sidebar on the left and the polar plot canvas on the right.</span>
+                    <span class="ph-caption"><strong>Figure 1.1</strong> - Static Analyzer workspace showing the Rose Plot tab selected, with the settings sidebar on the left and the polar plot canvas on the right.</span>
                 </figure>
 
                 <h3 id="1.1">1.1 Sidebar Card Structure</h3>
@@ -165,7 +165,7 @@
                 <h3 id="3.1">3.1 Plot Mode Card</h3>
                 <table>
                     <tbody><tr><th>Control</th><th>Default</th><th>Description</th></tr>
-                    <tr><td>Style</td><td>strike colour</td><td>Chooses between two rendering modes: <em>strike colour</em> (FracSTAT mode — petals coloured by bin midpoint via a colormap) and <em>Classic (solid colour)</em> (all petals in a single user-selected colour). The selected mode dispatches to either <code>_draw_fracSTAT_rose()</code> or <code>_draw_classic_rose()</code>.</td></tr>
+                    <tr><td>Style</td><td>strike colour</td><td>Chooses between two rendering modes: <em>strike colour</em> (FracSTAT mode - petals coloured by bin midpoint via a colormap) and <em>Classic (solid colour)</em> (all petals in a single user-selected colour). The selected mode dispatches to either <code>_draw_fracSTAT_rose()</code> or <code>_draw_classic_rose()</code>.</td></tr>
                     <tr><td>Colormap</td><td>Viridis</td><td>Selects the Matplotlib colormap used in FracSTAT mode. A live 104×28&nbsp;px gradient swatch is redrawn on selection. The resolved Matplotlib identifier is cached in <code>static_rose_cmap_resolved</code> to avoid repeated lookups on every redraw.</td></tr>
                     <tr><td>Petal colour (Classic mode)</td><td>#2563EB</td><td>Hex colour applied to every petal when Style is Classic. Exposed via the shared <code>_StaticColorButton</code> swatch/hex-entry widget.</td></tr>
                 </tbody></table>
@@ -179,7 +179,7 @@
                     <tr><td>Colorbar position</td><td>Bottom</td><td>Bottom | Top | Left | Right | None</td><td>Repositions or hides the colour-scale legend and adjusts the polar Axes bounding box to prevent overlap. Ignored in Classic mode.</td></tr>
                     <tr><td>Half rose (0–180° only)</td><td>Off</td><td>Boolean</td><td>When enabled, restricts the diagram to a semicircle spanning 0°–180°. When disabled, the histogram is mirrored into the 180°–360° half for the conventional full-circle axial rose.</td></tr>
                     <tr><td>Show % reference circles</td><td>Off</td><td>Boolean</td><td>Overlays three dashed concentric circles annotated with percentage-of-maximum labels calibrated to the equal-area (square-root) radius transform. See <a href="#maths">Section 4.5</a>.</td></tr>
-                    <tr><td>Update Rose (button)</td><td>—</td><td>—</td><td>Manually forces a redraw; provided for consistency even though most controls already redraw automatically.</td></tr>
+                    <tr><td>Update Rose (button)</td><td>-</td><td>-</td><td>Manually forces a redraw; provided for consistency even though most controls already redraw automatically.</td></tr>
                 </tbody></table>
 
                 <h3 id="3.3">3.3 Display Elements Card</h3>
@@ -198,8 +198,8 @@
                 <h3 id="3.4">3.4 Statistics Card (Read-Only)</h3>
                 <p>
                     The Statistics card is a read-only panel, recomputed on every redraw by
-                    <code>_rose_update_stats()</code> from the raw, unbinned observations — not from the
-                    discretised histogram — so its values are independent of the chosen Number of bins.
+                    <code>_rose_update_stats()</code> from the raw, unbinned observations - not from the
+                    discretised histogram - so its values are independent of the chosen Number of bins.
                 </p>
                 <table>
                     <tbody><tr><th>Field</th><th>Description</th></tr>
@@ -266,8 +266,8 @@ m_k = (e_k + e_{k+1}) / 2</div>
 
                 <h3 id="4.4">4.4 Equal-Area (Square-Root) Radius Transform</h3>
                 <p>
-                    A properly constructed rose diagram requires that the visual <em>area</em> of each petal —
-                    not its radial length — be proportional to the quantity it represents. Because the area of a
+                    A properly constructed rose diagram requires that the visual <em>area</em> of each petal -
+                    not its radial length - be proportional to the quantity it represents. Because the area of a
                     circular sector scales with the square of its radius, FracSTAT computes the plotted radius as
                     the square root of the weighted bin total:
                 </p>
@@ -289,7 +289,7 @@ r_k = √V_k</div>
                 <h3 id="4.5">4.5 Full-Circle Mirroring</h3>
                 <p>
                     Because strike is axial, a complete rose diagram must display the same frequency distribution
-                    twice — once in the 0°–180° half and once, by reflection, in the 180°–360° half. When
+                    twice - once in the 0°–180° half and once, by reflection, in the 180°–360° half. When
                     <em>Half rose</em> is unchecked, the module concatenates bin midpoints and radii with a 180°
                     angular offset:
                 </p>
@@ -316,7 +316,7 @@ c_k = Colormap( m_k / 180° ),     Norm: [0°, 180°] → [0, 1]</div>
                 <p>
                     Using a fixed 0°–180° normalisation (rather than normalising to the observed min/max strike)
                     ensures the same azimuth is always rendered in the same colour across different datasets and
-                    sessions — important when visually comparing rose diagrams from multiple outcrops or wells.
+                    sessions - important when visually comparing rose diagrams from multiple outcrops or wells.
                 </p>
                 <div class="note-box">
                     <strong>Choice of colormap.</strong> The colour here encodes an <em>angle</em>, which is a
@@ -346,7 +346,7 @@ Percentage_k = round( 100 · (k/3)² )</div>
                     The three default circles are therefore labelled approximately 11%, 44%, and 100% of the peak
                     weighted bin value, giving a calibrated visual scale for judging petal size without reading
                     exact numbers from an axis. Providing such a scale addresses a specific and frequently made
-                    criticism of published rose diagrams — that they are drawn without any indication of the
+                    criticism of published rose diagrams - that they are drawn without any indication of the
                     magnitude the petals represent, and so cannot be read quantitatively
                     <a class="cite" href="#ref-sanderson2020">(Sanderson and Peacock, 2020)</a>.
                     Enabling this option, and reporting <em>n</em> in the title, is recommended for any rose
@@ -362,9 +362,9 @@ Percentage_k = round( 100 · (k/3)² )</div>
                     that inspects <code>static_rose_mode_var</code> and routes to one of two independent drawing
                     algorithms. If the Style string begins with "Classic", control passes to
                     <code>_draw_classic_rose()</code>; otherwise it passes to <code>_draw_fracSTAT_rose()</code>.
-                    Both routines share an identical outer skeleton — clear axes, validate data, compute the
+                    Both routines share an identical outer skeleton - clear axes, validate data, compute the
                     weighted histogram, apply the equal-area transform, render petals, format the polar grid, set
-                    the title, configure the colorbar, update the statistics panel, and request a canvas redraw —
+                    the title, configure the colorbar, update the statistics panel, and request a canvas redraw -
                     but differ in how petal colour is derived.
                 </p>
 
@@ -393,7 +393,7 @@ Percentage_k = round( 100 · (k/3)² )</div>
                     the colormap resolution and per-bin colour-array step. Every petal is rendered with the single
                     solid colour held in <code>static_rose_color_var</code>, a 90% opacity, and a petal angular
                     width of 0.92&nbsp;× the full bin width to leave a visible gap between adjacent petals
-                    — a more traditional discretised rose-diagram appearance. Because Classic mode carries no
+                    - a more traditional discretised rose-diagram appearance. Because Classic mode carries no
                     data-dependent colour mapping, the colorbar Axes is always suppressed regardless of the
                     selected Colorbar position, and the polar Axes expands to fill the reclaimed space.
                 </p>
@@ -401,7 +401,7 @@ Percentage_k = round( 100 · (k/3)² )</div>
                 <h3 id="5.4">5.4 Shared Polar Grid Formatting</h3>
                 <table>
                     <tbody><tr><th>Step</th><th>Operation</th></tr>
-                    <tr><td>1</td><td>Fix the polar orientation convention: 0° at geographic North (<code>set_theta_zero_location("N")</code>), angles increasing clockwise (<code>set_theta_direction(-1)</code>) — the standard geological azimuth convention.</td></tr>
+                    <tr><td>1</td><td>Fix the polar orientation convention: 0° at geographic North (<code>set_theta_zero_location("N")</code>), angles increasing clockwise (<code>set_theta_direction(-1)</code>) - the standard geological azimuth convention.</td></tr>
                     <tr><td>2</td><td>If Half rose is active, restrict the visible angular sector to [0°, 180°] via <code>set_thetamin/thetamax</code>.</td></tr>
                     <tr><td>3</td><td>Generate angular tick positions every 30°; substitute N/E/S/W labels at 0°/90°/180°/270° when cardinal labels are enabled.</td></tr>
                     <tr><td>4</td><td>Hide radial tick labels (petal length is read qualitatively or via the optional percentage circles).</td></tr>
@@ -450,12 +450,12 @@ Percentage_k = round( 100 · (k/3)² )</div>
                 <h3 id="6.1">6.1 Weighted Axial (Circular) Mean</h3>
                 <p>
                     Ordinary arithmetic averaging is invalid for orientation data because of wrap-around
-                    discontinuities — for example, the arithmetic mean of 179° and 1° is 90°, which is
+                    discontinuities - for example, the arithmetic mean of 179° and 1° is 90°, which is
                     geometrically nonsensical for near-parallel fractures straddling the 0°/180° boundary.
                     The correct treatment is to average the observations as unit vectors and take the direction of
                     the resultant <a class="cite" href="#ref-fisher1993">(Fisher, 1993)</a>. For
                     axial (180°-periodic) data such as strike, the standard device is to double each angle before
-                    forming the resultant and halve the result afterwards — the doubling transform of
+                    forming the resultant and halve the result afterwards - the doubling transform of
                     <a class="cite" href="#ref-mardia2000">Mardia and Jupp (2000, §2.3.2)</a>,
                     introduced for two-dimensional geological orientation data by
                     <a class="cite" href="#ref-krumbein1939">Krumbein (1939)</a> and
@@ -471,15 +471,15 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                     Doubling each angle maps the 180°-periodic axial domain onto the standard 360°-periodic
                     circular domain, where conventional vector-resultant averaging is valid; halving the resultant
                     direction maps the answer back onto the physically meaningful 0°–180° range. The mean is
-                    always computed from the raw, unbinned observations — not the discretised histogram — so its
+                    always computed from the raw, unbinned observations - not the discretised histogram - so its
                     value is independent of the chosen Number of bins. The same weights
                     <em>w<sub>i</sub></em> defined in <a href="#4.2">Section 4.2</a> are used, so the reported mean
                     is a length-weighted mean whenever length weighting is active.
                 </p>
                 <div class="note-box">
                     <strong>Interpret the mean strike only for unimodal data.</strong> A resultant direction is a
-                    meaningful summary of a single preferred orientation. For a bimodal fabric — a conjugate set,
-                    for instance — the resultant falls between the two modes, at an azimuth along which few or no
+                    meaningful summary of a single preferred orientation. For a bimodal fabric - a conjugate set,
+                    for instance - the resultant falls between the two modes, at an azimuth along which few or no
                     fractures actually trend <a class="cite" href="#ref-mardia2000">(Mardia and
                     Jupp, 2000)</a>. FracSTAT reports the mean unconditionally and does not test for uniformity or
                     for multimodality, so the diagram itself must be inspected before the value is quoted. Formal
@@ -495,7 +495,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                     statistic is sensitive to the chosen bin count and edge alignment, and should be interpreted
                     as a discretised estimate of the peak of the underlying orientation distribution rather than
                     an exact value. Its resolution is bounded below by the class interval itself, 180°/<em>B</em>
-                    — 10° at the default setting — and for a peak that straddles a bin boundary the reported value
+                    - 10° at the default setting - and for a peak that straddles a bin boundary the reported value
                     can jump by one full interval in response to a change of a single bin
                     <a class="cite" href="#ref-wells2000">(Wells, 2000)</a>. Where a
                     bin-independent estimate of the modal orientation is required, a kernel-density or
@@ -520,7 +520,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                 </p>
                 <div class="note-box">
                     <strong>No dispersion statistic is reported.</strong> The Statistics card gives no measure of
-                    how tightly the fractures cluster about the mean strike — no circular standard deviation, and no
+                    how tightly the fractures cluster about the mean strike - no circular standard deviation, and no
                     normalised resultant length <em>R</em>. A mean strike derived from a near-uniform fabric is
                     presented in exactly the same way as one from a tightly clustered set. Standard circular
                     dispersion measures appropriate for axial data are given by
@@ -548,7 +548,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 7.1</strong> — Full-circle FracSTAT-mode rose diagram with a Viridis colormap, bottom colour bar, cardinal labels, and percentage reference circles enabled.</span>
+                    <span class="ph-caption"><strong>Figure 7.1</strong> - Full-circle FracSTAT-mode rose diagram with a Viridis colormap, bottom colour bar, cardinal labels, and percentage reference circles enabled.</span>
                 </figure>
 
                 <figure class="figure-block">
@@ -558,7 +558,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 7.2</strong> — Half-circle Classic-mode rose diagram with a solid blue petal colour and visible inter-petal gaps.</span>
+                    <span class="ph-caption"><strong>Figure 7.2</strong> - Half-circle Classic-mode rose diagram with a solid blue petal colour and visible inter-petal gaps.</span>
                 </figure>
 
                 <h3 id="7.2">7.2 Colour Legend / Colour Bar</h3>
@@ -575,7 +575,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                 <p>
                     Angular tick marks are placed every 30° around the full or half circle. When cardinal
                     labelling is enabled, the four principal directions are rendered as N / E / S / W in place of
-                    0° / 90° / 180° / 270°, while all remaining ticks continue to show numeric degree values —
+                    0° / 90° / 180° / 270°, while all remaining ticks continue to show numeric degree values -
                     a hybrid convention familiar from paper-based structural fabric diagrams.
                 </p>
 
@@ -601,7 +601,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                 <!-- ================================================= -->
                 <h2 id="workflow">8. Step-by-Step Example Workflows</h2>
 
-                <h3 id="8.1">8.1 Example 1 — Quick-Look Orientation Screening</h3>
+                <h3 id="8.1">8.1 Example 1 - Quick-Look Orientation Screening</h3>
                 <ol class="step-list">
                     <li>Load an SVG trace map (or Excel/CSV) via the workspace header's Load SVG or Load Excel button; the Fracture Map, Rose Plot, and all other tabs populate automatically.</li>
                     <li>Open the Rose Plot tab. With default settings (18 bins, Length weighting, FracSTAT strike-colour mode, full circle) the diagram immediately reveals one or more dominant petal directions.</li>
@@ -609,14 +609,14 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                     <li>Toggle <strong>Show % reference circles</strong> to gauge, at a glance, what fraction of the dominant petal's weighted length the secondary petals represent.</li>
                 </ol>
 
-                <h3 id="8.2">8.2 Example 2 — Comparing Count-Based and Length-Weighted Fabrics</h3>
+                <h3 id="8.2">8.2 Example 2 - Comparing Count-Based and Length-Weighted Fabrics</h3>
                 <p>
                     Switching <strong>Weight petals by</strong> from Length to Count on the same loaded dataset
                     can reveal a different dominant orientation. Count weighting treats every fracture equally
                     regardless of length; Length weighting emphasises the orientations carrying the greatest total
                     trace length. Running both modes and comparing the resulting Dominant Bin and Mean Strike
                     values is a standard diagnostic for distinguishing "many small" versus "few large" fracture
-                    populations — a meaningful distinction for flow-model permeability anisotropy inputs
+                    populations - a meaningful distinction for flow-model permeability anisotropy inputs
                     <a class="cite" href="#ref-odling1997">(Odling, 1997)</a>. Because fracture
                     length distributions in rock are typically heavy-tailed, often approximately power-law
                     <a class="cite" href="#ref-bonnet2001">(Bonnet et al., 2001)</a>, a small
@@ -624,10 +624,10 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                     modes can legitimately identify different dominant sets in the same dataset.
                 </p>
 
-                <h3 id="8.3">8.3 Example 3 — Publication-Quality Figure Preparation</h3>
+                <h3 id="8.3">8.3 Example 3 - Publication-Quality Figure Preparation</h3>
                 <p>
                     The steps below assemble a figure that carries the information a reader needs in order to
-                    interpret it — sample size, class interval, weighting mode, and a magnitude scale — which is
+                    interpret it - sample size, class interval, weighting mode, and a magnitude scale - which is
                     what distinguishes a usable rose diagram from a decorative one
                     <a class="cite" href="#ref-sanderson2020">(Sanderson and Peacock, 2020;</a>
                     <a class="cite" href="#ref-rougier2014">Rougier et al., 2014)</a>.
@@ -635,7 +635,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                 <ol class="step-list">
                     <li>Set <strong>Colorbar position</strong> to "Bottom" and choose a colour-blind-friendly colormap such as Viridis or Cividis (see <a href="#4.6">Section 4.6</a>).</li>
                     <li>Disable <strong>Show grid lines</strong> for a cleaner appearance, but enable <strong>Show cardinal labels</strong> and <strong>Show % reference circles</strong> for quantitative legibility.</li>
-                    <li>Enter a descriptive <strong>Custom title</strong> (e.g., "Joint set orientations, Outcrop A, n = 214"). Note that a custom title replaces the automatic one, which is where <em>n</em> would otherwise appear — so include <em>n</em> in the text you type.</li>
+                    <li>Enter a descriptive <strong>Custom title</strong> (e.g., "Joint set orientations, Outcrop A, n = 214"). Note that a custom title replaces the automatic one, which is where <em>n</em> would otherwise appear - so include <em>n</em> in the text you type.</li>
                     <li>Increase <strong>Border Width</strong> slightly (e.g., to 1.4) for improved visibility at reduced print size.</li>
                     <li>State the bin count and the weighting mode in the figure caption; neither is rendered on the plot itself.</li>
                     <li>Click <strong>Save Image</strong> to export a high-resolution PNG to the project's plot-exports folder.</li>
@@ -648,7 +648,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 8.1</strong> — Example workflow: Half-circle rose diagram prepared for publication with Cividis colormap, bottom colour bar, and percentage reference circles enabled.</span>
+                    <span class="ph-caption"><strong>Figure 8.1</strong> - Example workflow: Half-circle rose diagram prepared for publication with Cividis colormap, bottom colour bar, and percentage reference circles enabled.</span>
                 </figure>
 
                 <!-- ================================================= -->
@@ -660,7 +660,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 8.2a</strong> — Length-weighted equal-area rose for 2,023 segments, using 18 bins across the axial 0–180° domain and the saved north correction. Wedge area, rather than radius, represents summed segment length; opposing wedges repeat the same axial orientations. Colours encode strike. Compare with Figure 8.2b to see how weighting changes the relative prominence of the same orientation sets. Radial labels are hidden in this saved display configuration.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 8.2a</strong> - Length-weighted equal-area rose for 2,023 segments, using 18 bins across the axial 0–180° domain and the saved north correction. Wedge area, rather than radius, represents summed segment length; opposing wedges repeat the same axial orientations. Colours encode strike. Compare with Figure 8.2b to see how weighting changes the relative prominence of the same orientation sets. Radial labels are hidden in this saved display configuration.</figcaption>
                 </figure>
                 <!-- static-visual:rose-length:end -->
 
@@ -672,7 +672,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 8.2b</strong> — Count-weighted companion to Figure 8.2a, retaining the same dataset, 18 axial bins, north correction, and colour scale. Each segment contributes one count, so subdivision during digitisation can influence the rose even when the mapped trace geometry is unchanged. The similar dominant directions in these two views do not make segment count equivalent to total mapped length.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 8.2b</strong> - Count-weighted companion to Figure 8.2a, retaining the same dataset, 18 axial bins, north correction, and colour scale. Each segment contributes one count, so subdivision during digitisation can influence the rose even when the mapped trace geometry is unchanged. The similar dominant directions in these two views do not make segment count equivalent to total mapped length.</figcaption>
                 </figure>
                 <!-- static-visual:rose-count:end -->
 
@@ -682,7 +682,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                 <p>
                     A single sharply peaked petal (or symmetric petal pair in the full-circle presentation)
                     indicates a strongly unimodal fracture fabric, consistent with a single dominant regional
-                    stress orientation acting during fracture formation — such as joints formed perpendicular to a
+                    stress orientation acting during fracture formation - such as joints formed perpendicular to a
                     uniaxial extension direction or systematic joints related to a single tectonic episode. Two
                     petals separated by an acute angle (commonly 40°–70°) are the classic signature of a conjugate
                     shear-fracture pair, and their angular bisector approximates the orientation of the maximum
@@ -693,8 +693,8 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                 </p>
                 <div class="note-box">
                     <strong>The conjugate-bisector inference is not unconditional.</strong> It assumes the two sets
-                    are genuinely conjugate — coeval, with opposite senses of shear and a dihedral angle consistent
-                    with the rock's friction angle — rather than two unrelated sets formed in separate episodes.
+                    are genuinely conjugate - coeval, with opposite senses of shear and a dihedral angle consistent
+                    with the rock's friction angle - rather than two unrelated sets formed in separate episodes.
                     Coeval and non-coeval sets can be indistinguishable on a rose diagram alone; abutting and
                     cross-cutting relationships observed in the field or on the trace map are needed to establish
                     relative age <a class="cite" href="#ref-peacock2016">(Peacock et al., 2016)</a>.
@@ -717,13 +717,13 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
 
                 <h4 id="9.3">9.3 The Mean Strike as a Design Parameter</h4>
                 <p>
-                    The reported Mean Strike is frequently used as an input for downstream engineering workflows —
+                    The reported Mean Strike is frequently used as an input for downstream engineering workflows -
                     for example, orienting a horizontal wellbore trajectory to intersect the dominant fracture set
                     at a favourable angle for stimulation, or orienting a slope-stability kinematic analysis with
                     respect to the governing discontinuity set
                     <a class="cite" href="#ref-priest1993">(Priest, 1993)</a>. Because the statistic
                     uses the doubled-angle axial-mean method, it remains geometrically valid even when the underlying
-                    distribution straddles the 0°/180° boundary — a common pitfall when analysts instead average raw
+                    distribution straddles the 0°/180° boundary - a common pitfall when analysts instead average raw
                     azimuths arithmetically <a class="cite" href="#ref-mardia2000">(Mardia and Jupp,
                     2000)</a>. It remains a summary of a single mode, however, and the caution in
                     <a href="#6.1">Section 6.1</a> applies before the value is carried into a design calculation.
@@ -744,7 +744,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                 </p>
                 <div class="note-box">
                     <strong>No Terzaghi correction is applied in this tab.</strong> The weights used here are those
-                    of <a href="#4.2">Section 4.2</a> only — trace length or unit count — so the petals report the
+                    of <a href="#4.2">Section 4.2</a> only - trace length or unit count - so the petals report the
                     <em>sampled</em> orientation distribution, not a bias-corrected estimate of the true fabric.
                     Where the exposure geometry is strongly anisotropic (a single cliff face, a road cut, a core
                     scanline), the reported dominant orientation may be an artefact of that geometry. Users should
@@ -759,8 +759,8 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
 
                 <h3 id="10.1">10.1 Vectorised Histogram and Colour Computation</h3>
                 <p>
-                    All per-observation operations — modulo folding, weight resolution, and the weighted histogram
-                    itself — are performed with NumPy array operations (<code>np.histogram</code>, boolean
+                    All per-observation operations - modulo folding, weight resolution, and the weighted histogram
+                    itself - are performed with NumPy array operations (<code>np.histogram</code>, boolean
                     masking, <code>np.where</code>) rather than per-row Python loops
                     <a class="cite" href="#ref-harris2020">(Harris et al., 2020)</a>, giving
                     effectively linear-time performance in the number of fracture segments, which routinely numbers
@@ -787,8 +787,8 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
 
                 <h3 id="10.4">10.4 Shared Geometry Computation</h3>
                 <p>
-                    Because the Rose Plot tab performs no independent geometry recomputation — it consumes the
-                    DataFrame already computed once by the Fracture Map tab's geometry engine — reloading data or
+                    Because the Rose Plot tab performs no independent geometry recomputation - it consumes the
+                    DataFrame already computed once by the Fracture Map tab's geometry engine - reloading data or
                     changing the profile scale triggers only a single shared O(n) geometry pass, not a duplicated
                     per-tab recalculation. The Rose Plot tab's own per-redraw cost is limited to the histogram,
                     colour-mapping, and rendering steps.
@@ -801,7 +801,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                 <p>
                     The Colormap dropdown draws from the same 25-entry, application-wide colour-scale catalogue
                     used throughout FracSTAT, spanning perceptually uniform scientific colormaps (Viridis, Plasma,
-                    Inferno, Magma, Cividis), classic scales (Turbo, Jet, Parula — a bundled MATLAB-style
+                    Inferno, Magma, Cividis), classic scales (Turbo, Jet, Parula - a bundled MATLAB-style
                     approximation), diverging scales (Coolwarm, Spectral, Red-Yellow-Blue), cyclic scales (HSV,
                     Twilight, Rainbow&nbsp;(cyclic)) well suited to angular data, and several thematic/sequential
                     scales (Hot, Ocean, Terrain, Earth, and others). For the reasons set out in
@@ -824,7 +824,7 @@ strike_mean = ½ · atan2(S, C)  (mod 180°)</div>
                 <p>
                     Selecting a new Colorbar position does not merely relocate the legend graphic; the polar Axes'
                     own position rectangle is simultaneously recalculated via <code>_setup_rose_colorbar()</code>
-                    so that the two never overlap and the plot remains centred and appropriately sized —
+                    so that the two never overlap and the plot remains centred and appropriately sized -
                     Bottom/Top placements reserve a horizontal strip and shrink the plot's vertical extent, while
                     Left/Right placements reserve a vertical strip and shrink its horizontal extent.
                 </p>

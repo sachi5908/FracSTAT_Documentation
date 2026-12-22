@@ -50,7 +50,7 @@
             </div>
             
             <h1 class="gradient-text">Unified <em>Fracture Network</em> Analyzer</h1>
-            <p>Comprehensive, high-performance tools for static, dynamic, and uncertainty analysis of complex fracture networks.</p>
+            <p>Open-source desktop tools for static, dynamic, and uncertainty analysis of fracture networks.</p>
             
             <div class="hero-buttons">
                 <!-- data-fracstat-download is the hook fracstat-download-popup.js
@@ -85,7 +85,7 @@
                  [data-admin-root]) so the registration-before-download note
                  stays in sync with fracstat-download-popup.js. -->
             <p class="hero-soon-note">
-                <strong>Windows 10/11 (x64) installer — v1.0.2.</strong> Quick registration is
+                <strong>Windows 10/11 (x64) installer - v1.0.2.</strong> Quick registration is
                 required before downloading; you will be redirected to the installer
                 automatically right after you register.
             </p>
@@ -138,7 +138,7 @@
             <div class="feature-card reveal">
                 <div class="card-content">
                     <h3>Uncertainty Analyzer</h3>
-                    <p>Perform robust uncertainty quantification with Monte Carlo and LHS methods.</p>
+                    <p>Run Monte Carlo and Latin Hypercube uncertainty simulations for fault and fracture stability.</p>
                 </div>
                 <!-- Note: Using exact spelling provided in the prompt -->
                 <div class="lazy-wrap lazy-wrap--banner img-loaded">
@@ -175,19 +175,19 @@
     </div><!-- /.home-editable -->
 
     <!-- =====================================================================
-         Download statistics — where FracSTAT is being used
+         Download statistics - where FracSTAT is being used
          ---------------------------------------------------------------------
-         Deliberately kept OUTSIDE [data-admin-root]: the heatmap SVG is built
-         at runtime by fracstat-worldmap.js, and if this markup were part of
-         the admin editor's editable region a "Download / push to GitHub" run
-         would bake the generated paths into the HTML file.
+         Kept outside [data-admin-root]: the heatmap SVG is built at runtime
+         by fracstat-worldmap.js, and if this markup were part of the admin
+         editor's editable region a "Download / push to GitHub" run would bake
+         the generated paths into the HTML file.
 
          The three hosts below are filled by the modules loaded at the bottom
-         of this page, all of them from the same statistics snapshot
+         of this page, all from the same statistics snapshot
          (data/fracstat_downloads.json + this browser's queued submissions):
-           #statsMeta  — aggregate chips (total, countries, institutions, …)
-           #statsMap   — interactive world heatmap
-           #statsRank  — ranked country list (also the accessible alternative)
+           #statsMeta  - aggregate chips (total, countries, institutions, ...)
+           #statsMap   - interactive world heatmap
+           #statsRank  - ranked country list (also the accessible alternative)
          Append ?statsdemo=1 to the URL to preview it with sample numbers.
     ====================================================================== -->
     <section class="download-stats" id="download-stats">
@@ -195,8 +195,8 @@
             <small>Global reach</small>
             <h2>Where FracSTAT is being used</h2>
             <p>Each registration is counted once, by country and by institution. The map, the
-                ranking list and the figures above them are all built from the same public
-                statistics file — no tracking cookies, no third-party analytics.</p>
+                ranking list, and the counts above are all built from the same public
+                statistics file, with no tracking cookies or third-party analytics.</p>
         </div>
 
         <!-- Aggregate chips: rendered by FracSTATWorldMap.renderMeta(). -->
@@ -218,9 +218,9 @@
         </div>
 
         <p class="download-stats-foot">
-            Register to download FracSTAT v1.0.2 — you will be redirected to the installer
-            immediately after registration. Statistics are aggregated and stored without any
-            personal details being published.
+            Register to download FracSTAT v1.0.2; you will be redirected to the installer
+            immediately after submitting the form. Statistics are aggregated without publishing
+            any personal details.
             <button type="button" class="download-stats-cta" data-fracstat-download="true">
                 Download Now
             </button>
@@ -310,13 +310,13 @@
     <!-- The country outlines travel as a <script>, not as a fetch: a page
          opened straight from disk (file://) cannot fetch a sibling JSON file,
          which is how the heatmap used to fall back to a CDN copy drawn with the
-         de-facto India boundary. The ?v= stamp is the release marker — bump it
+         de-facto India boundary. The ?v= stamp is the release marker - bump it
          together with FRACSTAT_CONFIG.geojsonVersion so a cached copy can never
          outlive a boundary fix. -->
     <script src="data/world-countries.js?v=2"></script>
-    <script src="fracstat-stats.js?v=8"></script>
+    <script src="fracstat-stats.js?v=9"></script>
     <script src="fracstat-worldmap.js?v=4"></script>
-    <script src="fracstat-download-popup.js?v=7"></script>
+    <script src="fracstat-download-popup.js?v=8"></script>
     <script>
     /* ---------------------------------------------------------------------
        Home-page boot: wires the statistics section to the modules.
@@ -341,7 +341,7 @@
             var map = null;
             if (mapHost) {
                 try {
-                    // showLegendCaption: false — the swatch row ("0 / 1 – 1 /
+                    // showLegendCaption: false - the swatch row ("0 / 1 - 1 /
                     // > 2") stays and is centred under the map; only its
                     // "Registered downloads per country" caption is dropped,
                     // because the chips above the map and the Top countries list

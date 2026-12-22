@@ -207,8 +207,8 @@ window.FRACSTAT_CONFIG = {
     // ---------------------------------------------------------------------
     // Country outlines (shared with fracstat-worldmap.js)
     //
-    // The outlines normally arrive as a plain <script> — data/world-countries.js
-    // sets window.FRACSTAT_WORLD_GEOJSON — which index.html and admin.html
+    // The outlines normally arrive as a plain <script> - data/world-countries.js
+    // sets window.FRACSTAT_WORLD_GEOJSON - which index.html and admin.html
     // include before these modules. That is deliberate: a page opened straight
     // from disk (file://) cannot fetch a sibling JSON file at all, and the old
     // CDN fallback that covered for it drew the de-facto India boundary. The
@@ -436,7 +436,7 @@ window.FRACSTAT_CONFIG = {
     }
 
     // One read of the statistics web app. "answered" means the script itself
-    // replied — even a refusal is an answer, so only a request that never got
+    // replied - even a refusal is an answer, so only a request that never got
     // there is worth repeating.
     async function readBackendOnce() {
         try {
@@ -468,8 +468,8 @@ window.FRACSTAT_CONFIG = {
     // ---- Settling this browser's queue against the sheet ------------------
     // A submission is queued in localStorage before it is POSTed, and removed
     // again only once the answer arrives. When the row lands but the answer does
-    // not — Apps Script's edge answering with an HTML 404 that never reaches the
-    // script, a reload interrupting the request, a blocked redirect — the SAME
+    // not - Apps Script's edge answering with an HTML 404 that never reaches the
+    // script, a reload interrupting the request, a blocked redirect - the SAME
     // registration is in the sheet *and* still in the queue. Counting both is
     // what made the map read higher than the sheet's own rows, and because the
     // queue lives in localStorage the phantom copy survived every refresh.
@@ -532,7 +532,7 @@ window.FRACSTAT_CONFIG = {
 
         if (confirmed) {
             // The row is in the sheet but the snapshot in hand predates it, so
-            // read once more — otherwise the number would dip for the second
+            // read once more - otherwise the number would dip for the second
             // between dropping the queued copy and the next read.
             load(true).catch(function () { /* the previous snapshot stays */ });
         }
@@ -569,7 +569,7 @@ window.FRACSTAT_CONFIG = {
                 storeCache = remote;
                 notify();
                 // The sheet has just answered, so this is the moment to settle
-                // this browser's queue against it — in the background, so the
+                // this browser's queue against it - in the background, so the
                 // first paint never waits on a second round trip.
                 syncPending(remote).catch(function () { /* the queue keeps its entries */ });
                 return storeCache;
@@ -676,7 +676,7 @@ window.FRACSTAT_CONFIG = {
             }
         });
 
-        // Institutions registered by hand in the admin panel — listed even
+        // Institutions registered by hand in the admin panel - listed even
         // before they report a single download.
         source.institutionRegistry.forEach(function (item) {
             institutionEntry(item.name, item.country);
@@ -829,7 +829,7 @@ window.FRACSTAT_CONFIG = {
             res = await fetch(CONFIG.backendUrl, {
                 method: "POST",
                 // text/plain keeps the request "simple", so no CORS preflight is
-                // needed — Apps Script web apps cannot answer preflight requests.
+                // needed - Apps Script web apps cannot answer preflight requests.
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify({ action: CONFIG.backendRecordAction, record: stripPending(entry) })
             });
@@ -870,7 +870,7 @@ window.FRACSTAT_CONFIG = {
         writePending(queued);
 
         let synced = false;
-        let message = "Saved in this browser — the statistics dashboard will show it immediately.";
+        let message = "Saved in this browser - the statistics dashboard will show it immediately.";
 
         if (CONFIG.backendUrl) {
             let answer;
@@ -883,13 +883,13 @@ window.FRACSTAT_CONFIG = {
             if (synced) {
                 writePending(readPending().filter(r => r.id !== entry.id));
                 // The sheet is the source of the numbers now, and the snapshot
-                // in hand predates this registration, so it is read back — in
+                // in hand predates this registration, so it is read back - in
                 // the background: the file transfer must never wait for a
                 // second round trip.
                 load(true).catch(function () { /* the previous snapshot stays */ });
                 message = "Registered on the FracSTAT statistics server.";
             } else {
-                message = "Registered locally — the statistics server could not be reached.";
+                message = "Registered locally - the statistics server could not be reached.";
             }
         }
 

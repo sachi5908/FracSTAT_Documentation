@@ -42,8 +42,8 @@
                     geometric description of fracture orientation data. Unlike the Dynamic Analyzer's
                     stress‑resolved stereonet, the Static Analyzer's Stereonet Plot performs no mechanical
                     calculation whatsoever: it is a purely descriptive, geometry‑only tool intended to reveal the
-                    orientation fabric of a fracture population — preferred strikes, dip magnitudes, clustering,
-                    girdle patterns, and conjugate set relationships — independent of any assumed stress tensor.
+                    orientation fabric of a fracture population - preferred strikes, dip magnitudes, clustering,
+                    girdle patterns, and conjugate set relationships - independent of any assumed stress tensor.
                     Every fracture segment is rendered as a pole (the point representing the plane's normal vector),
                     optionally overlaid with the corresponding great‑circle trace of the plane itself, and
                     individual poles can be picked interactively to cross‑reference a specific fracture across the
@@ -75,7 +75,7 @@
                     The Stereonet Plot tab uses the same two‑column layout as every other Static Analyzer tab: a
                     scrollable control sidebar (fixed width, approximately 290&nbsp;px) on the left, and a plot card
                     occupying the remaining horizontal space on the right. The stereonet is drawn on a standard
-                    Cartesian Matplotlib Axes (not a polar Axes) sized 9&nbsp;×&nbsp;7 inches at 100&nbsp;DPI —
+                    Cartesian Matplotlib Axes (not a polar Axes) sized 9&nbsp;×&nbsp;7 inches at 100&nbsp;DPI -
                     the equal‑area transformation is computed manually in Python and the resulting Cartesian
                     (x, y) coordinates are plotted directly, giving the module full control over grid styling,
                     labelling, and the great‑circle plane curves that would be awkward to render on a native polar
@@ -89,7 +89,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 1.1</strong> — Full view of the Stereonet Plot tab, showing the left‑hand control sidebar (Plot Mode, Display, Dip Override, Options, Colours, Selected Pole, Statistics cards) and the right‑hand plot card containing the equal‑area stereonet and its colour bar.</span>
+                    <span class="ph-caption"><strong>Figure 1.1</strong> - Full view of the Stereonet Plot tab, showing the left‑hand control sidebar (Plot Mode, Display, Dip Override, Options, Colours, Selected Pole, Statistics cards) and the right‑hand plot card containing the equal‑area stereonet and its colour bar.</span>
                 </figure>
 
                 <h3 id="1.1">1.1 Sidebar Card Structure</h3>
@@ -108,8 +108,8 @@
                 <h3 id="1.2">1.2 Plot Card</h3>
                 <p>
                     The plot card contains a toolbar row (a caption reading "Lower‑hemisphere equal‑area
-                    projection" and a Save Image button), the Matplotlib canvas hosting the stereonet itself, and —
-                    depending on the selected colour‑bar position — an auxiliary colour‑bar axis fused into the
+                    projection" and a Save Image button), the Matplotlib canvas hosting the stereonet itself, and -
+                    depending on the selected colour‑bar position - an auxiliary colour‑bar axis fused into the
                     same figure.
                 </p>
 
@@ -141,7 +141,7 @@
                 <table>
                     <tbody><tr><th>Column</th><th>Required</th><th>Description</th></tr>
                     <tr><td><code>StrikeDeg</code></td><td>Yes</td><td>Fracture strike measured from North, stored as a fully‑directed value in the 0–360° domain. Folded to 0–180° internally for orientation statistics where direction of dip is irrelevant, but the full 0–360° value is retained wherever dip direction matters.</td></tr>
-                    <tr><td><code>DipDeg</code></td><td>No (defaults to 90°)</td><td>Dip angle of the fracture plane, 0–90°. If absent, every segment is treated as a vertical fracture (90°) — the typical situation for a two‑dimensional SVG trace map with no independently measured dip.</td></tr>
+                    <tr><td><code>DipDeg</code></td><td>No (defaults to 90°)</td><td>Dip angle of the fracture plane, 0–90°. If absent, every segment is treated as a vertical fracture (90°) - the typical situation for a two‑dimensional SVG trace map with no independently measured dip.</td></tr>
                     <tr><td><code>DipDirection</code></td><td>No</td><td>Optional dip‑azimuth column present in some legacy Excel fracture‑plane files. When populated for a row, it overrides that row's strike via the right‑hand‑rule relationship strike = (DipDirection − 90°) mod 360°.</td></tr>
                     <tr><td><code>ID</code></td><td>No</td><td>Integer segment identifier used to (a) match rows against an uploaded Dip Override file and (b) drive the cross‑tab pole‑selection mechanism.</td></tr>
                     <tr><td><code>Length_m</code></td><td>No</td><td>Real‑world segment length in the project's active display unit; used only for the "Length colour" plot mode and the Total Length statistic.</td></tr>
@@ -183,7 +183,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 2.1</strong> — The native Orientation-Data Limitation screen appears for SVG trace geometry without measured dips. Proceed with SVG data explicitly accepts vertical planes (dip = 90°) for exploratory viewing; it does not supply missing field measurements. The existing measured-orientation workflow should be used for orientation-based conclusions. This warning is preserved here rather than bypassed or edited out of the screenshot.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 2.1</strong> - The native Orientation-Data Limitation screen appears for SVG trace geometry without measured dips. Proceed with SVG data explicitly accepts vertical planes (dip = 90°) for exploratory viewing; it does not supply missing field measurements. The existing measured-orientation workflow should be used for orientation-based conclusions. This warning is preserved here rather than bypassed or edited out of the screenshot.</figcaption>
                 </figure>
                 <!-- static-visual:stereonet-svg:end -->
 
@@ -194,14 +194,14 @@
                     "apply" step.
                 </p>
 
-                <h3 id="3.1">3.1 Card 1 — Plot Mode</h3>
+                <h3 id="3.1">3.1 Card 1 - Plot Mode</h3>
                 <table>
                     <tbody><tr><th>Control</th><th>Widget</th><th>Default</th><th>Options / Range</th><th>Effect</th></tr>
                     <tr><td>Colour poles by</td><td>Dropdown</td><td>Solid colour</td><td>Strike colour, Dip colour, Length colour, Solid colour</td><td>Selects which quantity is mapped to pole colour. See <a href="#4.5">Section 4.5</a> for the exact value and normalisation used by each mode.</td></tr>
                     <tr><td>Colormap</td><td>Custom colour‑gradient dropdown with live 104×28&nbsp;px swatch preview</td><td>Viridis</td><td>Any of the 23 named colour scales in the shared colour‑scale catalogue (Turbo, Jet, Parula, Hot, Bone, Viridis, Plasma, Inferno, Magma, Cividis, Coolwarm, HSV, Seismic, Spectral, Red‑Yellow‑Blue, Ocean, Terrain, Earth, Twilight, Copper, Yellow‑Green‑Blue, Grayscale, Blue‑White‑Red, Pink‑Yellow‑Green)</td><td>Determines the Matplotlib colormap object used whenever the active plot mode is not Solid colour. The Parula entry is a bespoke six‑stop MATLAB‑style colormap reproduced without an external dependency.</td></tr>
                 </tbody></table>
 
-                <h3 id="3.2">3.2 Card 2 — Display</h3>
+                <h3 id="3.2">3.2 Card 2 - Display</h3>
                 <table>
                     <tbody><tr><th>Control</th><th>Widget</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Show poles</td><td>Checkbox</td><td>On</td><td>Toggles rendering of the pole‑point scatter layer. When off, the pick/selection scatter artist is set to <code>None</code> and picking is disabled.</td></tr>
@@ -211,15 +211,15 @@
                     <tr><td>Show N‑S / E‑W lines</td><td>Checkbox</td><td>On</td><td>Draws the two orthogonal diameters of the net (a simple crosshair) in the Grid Color at slightly higher opacity/width than the optional grid rings.</td></tr>
                     <tr><td>Show 30° labels</td><td>Checkbox</td><td>On</td><td>Draws tick marks and numeric/cardinal labels at every 30° increment around the boundary circle.</td></tr>
                     <tr><td>Show cardinal labels</td><td>Checkbox</td><td>On</td><td>When 30° labels are also on, substitutes N/E/S/W for the 0°/90°/180°/270° numeric labels. When 30° labels are off, this checkbox independently draws just the four cardinal letters at the circle's edge.</td></tr>
-                    <tr><td>Clear Selection</td><td>Button</td><td>—</td><td>Deselects the currently picked fracture across the Stereonet, Fracture Map, and any other tab that shares <code>selected_segment_id</code>, and redraws all affected views.</td></tr>
+                    <tr><td>Clear Selection</td><td>Button</td><td>-</td><td>Deselects the currently picked fracture across the Stereonet, Fracture Map, and any other tab that shares <code>selected_segment_id</code>, and redraws all affected views.</td></tr>
                 </tbody></table>
 
-                <h3 id="3.3">3.3 Card 3 — Dip Override</h3>
+                <h3 id="3.3">3.3 Card 3 - Dip Override</h3>
                 <p>
                     Because most fracture data enters FracSTAT as a two‑dimensional SVG trace map, every segment is
                     initially assigned a uniform default dip (typically 90°, i.e. vertical). The Dip Override
-                    mechanism allows a user to assign realistic, per‑segment dip values — for example, values
-                    digitised from field notes or a companion borehole‑image survey — without altering the source
+                    mechanism allows a user to assign realistic, per‑segment dip values - for example, values
+                    digitised from field notes or a companion borehole‑image survey - without altering the source
                     SVG or the shared results table used elsewhere in the application. The override is scoped to
                     the Stereonet Plot tab only; it does not affect the Fracture Map, Rose Plot, or the Dynamic
                     Analyzer's own independent dip‑override mechanism.
@@ -251,7 +251,7 @@
                     <li>The status label beneath the buttons is updated to read "Loaded dips for N IDs." on success.</li>
                 </ul>
 
-                <h3 id="3.4">3.4 Card 4 — Options</h3>
+                <h3 id="3.4">3.4 Card 4 - Options</h3>
                 <table>
                     <tbody><tr><th>Control</th><th>Widget</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Custom title (blank = auto)</td><td>Text entry</td><td>(empty)</td><td>When non‑empty, replaces the automatically generated title ("Static Stereonet: planes and poles (n=...)") with the user‑supplied text.</td></tr>
@@ -262,7 +262,7 @@
                     <tr><td>Plane opacity</td><td>Numeric entry (0–1)</td><td>0.35</td><td>Alpha transparency applied to plane traces; automatically clamped to the [0, 1] interval.</td></tr>
                 </tbody></table>
 
-                <h3 id="3.5">3.5 Card 5 — Colours</h3>
+                <h3 id="3.5">3.5 Card 5 - Colours</h3>
                 <p>
                     Every colour swatch in this card opens the shared FracSTAT colour‑picker dialog (a 40‑swatch
                     preset palette plus a live hex‑code entry with preview) and, when a new colour is confirmed,
@@ -282,17 +282,17 @@
                     <tr><td>Selected Pole</td><td>#00D4FF</td><td>Colour used for the highlight rings, the "P" marker, and (if enabled) the selected plane's great circle when a fracture is picked.</td></tr>
                 </tbody></table>
 
-                <h3 id="3.6">3.6 Card 6 — Selected Pole</h3>
+                <h3 id="3.6">3.6 Card 6 - Selected Pole</h3>
                 <p>
                     A read‑only, left‑justified text label reporting five fields for the most recently picked
                     fracture: ID, Plane strike (°), Plane dip (°), Pole trend (°), and Pole plunge (°). Before any
                     selection is made, or after Clear Selection is pressed, the label reads "No pole selected." The
                     pole trend and plunge reported here are the true orientation of the pole vector itself
-                    (trend = strike − 90°, mod 360°; plunge = 90° − dip), which is distinct from — and
-                    complementary to — the plane's own strike and dip.
+                    (trend = strike − 90°, mod 360°; plunge = 90° − dip), which is distinct from - and
+                    complementary to - the plane's own strike and dip.
                 </p>
 
-                <h3 id="3.7">3.7 Card 7 — Statistics</h3>
+                <h3 id="3.7">3.7 Card 7 - Statistics</h3>
                 <table>
                     <tbody><tr><th>Statistic</th><th>Computation</th></tr>
                     <tr><td>Planes</td><td>Count of valid rows surviving the validation pipeline of <a href="#2.4">Section 2.4</a> (n).</td></tr>
@@ -318,7 +318,7 @@
                     "projection hemisphere") used throughout structural geology to plot the orientation of lines and
                     planes. FracSTAT implements the equal‑area (Schmidt, or Lambert azimuthal equal‑area) variant
                     rather than the equal‑angle (Wulff) variant, because equal‑area projections preserve angular
-                    area — a critical property for any subsequent density‑contouring or population‑statistics work,
+                    area - a critical property for any subsequent density‑contouring or population‑statistics work,
                     since it guarantees that a uniformly random population of orientations produces a uniform point
                     density on the diagram
                     <a class="cite" href="#ref-ragan2009">(Ragan, 2009;</a>
@@ -382,8 +382,8 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                 <h3 id="4.3">4.3 Great‑Circle Trace of a Plane</h3>
                 <p>
                     When "Show planes" (or "Show selected plane only") is enabled, the module draws the complete
-                    great‑circle trace of each plane — the projected image of every point on the plane that
-                    intersects the reference sphere — rather than only its single pole point. The static method
+                    great‑circle trace of each plane - the projected image of every point on the plane that
+                    intersects the reference sphere - rather than only its single pole point. The static method
                     <code>_static_stereo_plane_curve</code> constructs this curve geometrically as follows, for a
                     plane of strike S and dip D:
                 </p>
@@ -440,9 +440,9 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                 <p>Depending on the active Plot Mode, pole colours are mapped through a Matplotlib <code>Normalize</code> object with one of the following fixed or data‑driven ranges:</p>
                 <table>
                     <tbody><tr><th>Plot Mode</th><th>Quantity Mapped</th><th>Normalisation Range</th></tr>
-                    <tr><td>Dip colour</td><td>DipDeg</td><td>Fixed [0°, 90°] — the full physically valid dip range, regardless of the actual data spread, so that colour comparisons remain meaningful across different datasets and sessions.</td></tr>
-                    <tr><td>Length colour</td><td>Length_m</td><td>Data‑driven [0, max(Length_m)] — rescaled to the current dataset's maximum observed length; degenerates gracefully to a minimum span of 1×10⁻⁹ if the maximum is zero or the column is missing.</td></tr>
-                    <tr><td>Strike colour</td><td>StrikeDeg mod 180°</td><td>Fixed [0°, 180°] — the full axial strike domain.</td></tr>
+                    <tr><td>Dip colour</td><td>DipDeg</td><td>Fixed [0°, 90°] - the full physically valid dip range, regardless of the actual data spread, so that colour comparisons remain meaningful across different datasets and sessions.</td></tr>
+                    <tr><td>Length colour</td><td>Length_m</td><td>Data‑driven [0, max(Length_m)] - rescaled to the current dataset's maximum observed length; degenerates gracefully to a minimum span of 1×10⁻⁹ if the maximum is zero or the column is missing.</td></tr>
+                    <tr><td>Strike colour</td><td>StrikeDeg mod 180°</td><td>Fixed [0°, 180°] - the full axial strike domain.</td></tr>
                     <tr><td>Solid colour</td><td>(none)</td><td>No colour bar; every pole uses the single configured Pole Color.</td></tr>
                 </tbody></table>
 
@@ -471,8 +471,8 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     human‑readable display name (e.g. "Viridis"); a companion callback
                     (<code>_on_cmap_change</code>), fired whenever the dropdown selection changes, resolves that
                     display name through the shared colour‑scale definition catalogue into (a) a genuine Matplotlib
-                    colormap identifier string and (b) — for the single special case of "Parula", which has no
-                    native Matplotlib equivalent — a bespoke <code>LinearSegmentedColormap</code> built from six
+                    colormap identifier string and (b) - for the single special case of "Parula", which has no
+                    native Matplotlib equivalent - a bespoke <code>LinearSegmentedColormap</code> built from six
                     manually specified hex‑colour control points. The resolved identifier is cached in
                     <code>self.static_stereo_cmap_resolved</code> so that subsequent redraws
                     (<code>_static_stereo_cmap</code>) can retrieve the ready‑made colormap object without
@@ -525,7 +525,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     the net. Clicking a pole fires Matplotlib's <code>pick_event</code>, handled by
                     <code>_on_static_stereonet_pick</code>, which verifies the picked artist matches the current
                     pick artist reference, reads the ID of the first matched index, and assigns it to
-                    <code>self.selected_segment_id</code> — the same shared attribute used by the Fracture Map tab
+                    <code>self.selected_segment_id</code> - the same shared attribute used by the Fracture Map tab
                     and (for orientation‑only Excel data) the Results tab. Immediately afterward, if the Fracture
                     Map's own draw method exists on the instance, it is invoked so the map's highlight ring updates
                     in lockstep with the stereonet's, and finally the stereonet itself is redrawn. Clear Selection
@@ -535,8 +535,8 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
 
                 <h3 id="5.6">5.6 Stereonet Frame Construction</h3>
                 <p>
-                    The frame — the fixed scaffold of circles, grid lines, and labels that gives the plot its
-                    stereonet appearance — is built by <code>_format_static_stereonet</code> and is invoked twice
+                    The frame - the fixed scaffold of circles, grid lines, and labels that gives the plot its
+                    stereonet appearance - is built by <code>_format_static_stereonet</code> and is invoked twice
                     per redraw: once at the start of <code>_draw_static_stereonet</code> (to establish axis limits
                     before any data is plotted) and once again at the end (so that frame elements such as the
                     bounding circle are guaranteed to sit visually above the pole/plane layers, since Matplotlib's
@@ -550,7 +550,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     <li>Render either full 30°‑spaced tick/label sets (optionally cardinal‑letter‑substituted at the four principal directions) or, when the 30°‑labels toggle is off but the cardinal toggle remains on, just the four N/E/S/W letters positioned outside the circle.</li>
                 </ol>
 
-                <h3 id="5.7">5.7 Main Draw Routine — Complete Sequence</h3>
+                <h3 id="5.7">5.7 Main Draw Routine - Complete Sequence</h3>
                 <p>The complete draw sequence executed by <code>_draw_static_stereonet</code>, in order, is:</p>
                 <ol class="step-list">
                     <li>Guard clause: if the Matplotlib Axes has not yet been created (tab not yet built), return immediately.</li>
@@ -600,7 +600,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     assumption at the wrap‑around boundary: 179° and 1° are numerically 178° apart but geologically
                     almost coincident (both describe an approximately N–S striking fracture set, once the 180°
                     axial periodicity is accounted for). Using an arithmetic mean on such data can produce a wildly
-                    misleading result — in the worst case, a mean strike diametrically opposed to the true dominant
+                    misleading result - in the worst case, a mean strike diametrically opposed to the true dominant
                     orientation. The doubling‑angle technique used here (<a href="#4.4">Section 4.4</a>) is the standard remedy from
                     directional statistics <a class="cite" href="#ref-fisher1993">(Fisher, 1993;</a>
                     <a class="cite" href="#ref-mardia2000">Mardia and Jupp, 2000)</a> and is used
@@ -666,7 +666,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     colour the poles, guaranteeing an exact, artifact‑free correspondence between marker colour and
                     the numeric scale. The colour‑bar label text is drawn using the module's muted text colour and
                     automatically reflects the active plot mode ("Strike (°)", "Dip (°)", or "Length (&lt;unit&gt;)",
-                    where &lt;unit&gt; is the Static Analyzer's currently selected display unit — m, cm, mm, or km).
+                    where &lt;unit&gt; is the Static Analyzer's currently selected display unit - m, cm, mm, or km).
                 </p>
 
                 <h3 id="7.4">7.4 Colour‑Bar Layout Management</h3>
@@ -694,7 +694,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                 <p>
                     If the Custom Title field is left blank, the module auto‑generates a title of the form "Static
                     Stereonet: planes and poles (n={count})", where {count} is the live number of valid, plotted
-                    fracture poles — giving the reader an immediate population‑size context without needing to
+                    fracture poles - giving the reader an immediate population‑size context without needing to
                     consult the separate Statistics card.
                 </p>
                 <div class="note-box">
@@ -721,7 +721,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                 <!-- ================================================= -->
                 <h2 id="workflow">8. Step‑by‑Step Example Workflows</h2>
 
-                <h3 id="8.1">8.1 Example 1 — Basic Orientation Review of an SVG Trace Map</h3>
+                <h3 id="8.1">8.1 Example 1 - Basic Orientation Review of an SVG Trace Map</h3>
                 <ol class="step-list">
                     <li>Load a digitised fracture trace map via the workspace header's Load SVG button. Every segment initially receives a default dip of 90°.</li>
                     <li>Open the Stereonet Plot tab. With Plot Mode left at its default Solid colour, every pole appears at the outer boundary circle (since dip = 90° corresponds to pole radius = 1), forming a ring pattern that directly visualises the strike distribution around the compass.</li>
@@ -731,7 +731,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
 
                 
 
-                <h3 id="8.2">8.2 Example 2 — Incorporating Field‑Measured Dips</h3>
+                <h3 id="8.2">8.2 Example 2 - Incorporating Field‑Measured Dips</h3>
                 <ol class="step-list">
                     <li>Prepare a two‑column spreadsheet with headers ID and DipDeg, where ID values match the segment identifiers shown in the Static Analyzer's Table/Results tab, and DipDeg holds field‑measured dip angles in the 0–90° range.</li>
                     <li>In the Dip Override card, click View Format to confirm the expected layout, then click Load Dip Override and select the prepared file.</li>
@@ -739,16 +739,16 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     <li>Switch Plot Mode to Dip colour to visually audit which segments received an override (moved inward, showing a graded colour) versus which retained the 90° default (fixed at the boundary colour extreme).</li>
                 </ol>
 
-                <h3 id="8.3">8.3 Example 3 — Identifying Conjugate Fracture Sets</h3>
+                <h3 id="8.3">8.3 Example 3 - Identifying Conjugate Fracture Sets</h3>
                 <ol class="step-list">
                     <li>With a fully dip‑populated dataset loaded, enable Show planes to overlay every great‑circle trace.</li>
                     <li>Visually identify two angularly separated pole clusters; enable Show selected plane only and click a representative pole from each cluster in turn (the module keeps only the most recently picked selection, so compare one set at a time) to isolate and inspect each set's individual great circle against the full population.</li>
                     <li>Record the two clusters' mean orientations (readable from the Selected Pole panel for a representative fracture in each, or by filtering the source data and re‑loading a subset) and compute their angular separation to assess whether the pattern is consistent with a conjugate shear‑fracture pair.</li>
                 </ol>
 
-                <h3 id="8.4">8.4 Example 4 — Publication‑Quality Figure Preparation</h3>
+                <h3 id="8.4">8.4 Example 4 - Publication‑Quality Figure Preparation</h3>
                 <ol class="step-list">
-                    <li>Set a Custom title describing the dataset (for example, "Outcrop A — Joint Set Orientation, n = 248").</li>
+                    <li>Set a Custom title describing the dataset (for example, "Outcrop A - Joint Set Orientation, n = 248").</li>
                     <li>In the Colours card, select a colour palette consistent with the target publication's style guide (for example, switching Outer BG and Plot BG to white, and choosing a colour‑blind‑friendly colormap such as Viridis or Cividis for Length colour mode).</li>
                     <li>Set Colorbar position to Right for a compact, journal‑column‑friendly layout, and adjust Pole size and Boundary width for the target print resolution.</li>
                     <li>Click Save Image to export a high‑resolution PNG at the project's configured export DPI directly into the project's plot‑exports folder.</li>
@@ -763,7 +763,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> — The same SVG dataset after acknowledging the dip = 90° assumption. Poles of the assumed vertical planes lie on the lower-hemisphere equal-area stereonet rim; coincident orientations overlap. No measured dip override is loaded, so this rim pattern is imposed by the input assumption, not evidence that the mapped fractures were measured as vertical. The native warning in Figure 2.1 explains the limitation.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> - The same SVG dataset after acknowledging the dip = 90° assumption. Poles of the assumed vertical planes lie on the lower-hemisphere equal-area stereonet rim; coincident orientations overlap. No measured dip override is loaded, so this rim pattern is imposed by the input assumption, not evidence that the mapped fractures were measured as vertical. The native warning in Figure 2.1 explains the limitation.</figcaption>
                 </figure>
                 <!-- static-visual:stereonet-poles:end -->
 
@@ -772,7 +772,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                 <h4 id="9.1">9.1 Reading Pole Clusters</h4>
                 <p>
                     A tight cluster of poles indicates a single, well‑defined fracture set with consistent
-                    orientation — the geological signature of a systematic joint set formed under a single,
+                    orientation - the geological signature of a systematic joint set formed under a single,
                     spatially homogeneous stress or strain event. Multiple, angularly separated clusters typically
                     indicate two or more distinct fracture sets, which may represent conjugate shear fractures
                     (commonly separated by roughly 60–90° depending on the internal friction angle of the rock
@@ -791,7 +791,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                 <p>
                     When poles are dispersed along a great‑circle arc rather than clustered at a point, the
                     population is described as a girdle distribution. Geologically, a girdle commonly indicates
-                    that the fracture planes share a common axis of rotation or intersection — for example,
+                    that the fracture planes share a common axis of rotation or intersection - for example,
                     fractures related to folding about a single fold axis, where the pole girdle's own great‑circle
                     axis (its π‑pole) closely approximates the plunge and trend of the fold hinge
                     <a class="cite" href="#ref-ragan2009">(Ragan, 2009)</a>. The Show planes
@@ -805,9 +805,9 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
 
                 <h4 id="9.3">9.3 Interpreting Colour‑Coded Attributes</h4>
                 <ul>
-                    <li><strong>Strike colour</strong> (0–180°, cyclic‑appearing but linearly mapped) highlights orientation domains within a single diagram — useful for visually separating conjugate or cross‑cutting sets without needing a second plot.</li>
+                    <li><strong>Strike colour</strong> (0–180°, cyclic‑appearing but linearly mapped) highlights orientation domains within a single diagram - useful for visually separating conjugate or cross‑cutting sets without needing a second plot.</li>
                     <li><strong>Dip colour</strong> (fixed 0–90° scale) is particularly informative for datasets combining vertical, SVG‑derived trace‑map fractures (typically defaulted to 90°) with dip‑override or directly measured fracture‑plane data, letting a user instantly distinguish which poles carry genuinely measured dip information versus assumed‑vertical defaults, since the latter will cluster tightly at the deep‑red or deep‑blue end of the fixed scale depending on the chosen colormap.</li>
-                    <li><strong>Length colour</strong> reveals whether the longest, most laterally persistent fractures in the network share a common orientation with the shorter, more numerous population — a pattern often associated with a hierarchy of fracture generations (e.g. long master joints versus short cross joints).</li>
+                    <li><strong>Length colour</strong> reveals whether the longest, most laterally persistent fractures in the network share a common orientation with the shorter, more numerous population - a pattern often associated with a hierarchy of fracture generations (e.g. long master joints versus short cross joints).</li>
                 </ul>
 
                 <h4 id="9.4">9.4 Relationship to the Dynamic Analyzer</h4>
@@ -820,8 +820,8 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     <a class="cite" href="#ref-zoback2007">Zoback, 2007)</a>,
                     whereas a poorly clustered or highly scattered population may indicate either genuine geological
                     complexity (multiple superposed events) or a data‑quality issue (digitisation noise, an
-                    inappropriate default dip assumption) that should be resolved — for example via the Dip
-                    Override mechanism — before committing to a quantitative stress analysis.
+                    inappropriate default dip assumption) that should be resolved - for example via the Dip
+                    Override mechanism - before committing to a quantitative stress analysis.
                 </p>
 
                 <h4 id="9.5">9.5 Caution Regarding Default (Assumed) Dips</h4>
@@ -841,8 +841,8 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
 
                 <h3 id="10.1">10.1 Vectorised NumPy Computation</h3>
                 <p>
-                    Every geometric transformation described in <a href="#maths">Section 4</a> — strike wrapping, dip‑override
-                    substitution, pole trend/radius computation, and coordinate projection — is expressed as
+                    Every geometric transformation described in <a href="#maths">Section 4</a> - strike wrapping, dip‑override
+                    substitution, pole trend/radius computation, and coordinate projection - is expressed as
                     array‑level NumPy operations (modulo, where, clip, sin, cos, sqrt) applied to the entire
                     fracture population simultaneously, rather than iterating row by row in pure Python. For
                     typical FracSTAT datasets (tens to a few thousand fracture segments), this reduces the
@@ -877,7 +877,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     As described in <a href="#5.2">Section 5.2</a>, the resolved Matplotlib colormap identifier is cached in
                     <code>self.static_stereo_cmap_resolved</code> after the dropdown's on‑change callback fires, so
                     the hot draw path (<code>_static_stereo_cmap</code>) never needs to re‑parse the display name
-                    or re‑touch the shared colour‑scale catalogue on every redraw — it performs, at most, a single
+                    or re‑touch the shared colour‑scale catalogue on every redraw - it performs, at most, a single
                     dictionary‑free conditional check and a call to <code>matplotlib.cm.get_cmap</code>.
                 </p>
 
@@ -887,7 +887,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     or hidden (an operation with non‑trivial overhead, since Axes creation touches the Figure's
                     internal layout engine), the module creates the colour‑bar Axes exactly once, at
                     tab‑construction time, and thereafter only toggles its visibility and repositions its bounding
-                    rectangle — consistent with the same pattern used across every other Static Analyzer plotting
+                    rectangle - consistent with the same pattern used across every other Static Analyzer plotting
                     tab. The Stereonet Plot tab also performs no file or network I/O during normal redraw
                     operation; the only I/O paths are the explicit, user‑initiated Load Dip Override file dialog
                     and the Save Image export, both one‑shot operations outside the interactive redraw loop.
@@ -922,10 +922,10 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                 <h3 id="11.3">11.3 Reset Defaults</h3>
                 <p>
                     The reset routine (<code>_static_stereonet_reset_defaults</code>) writes the factory value into
-                    every corresponding StringVar/BooleanVar in a single pass — Plot mode to Solid colour, Colorbar
+                    every corresponding StringVar/BooleanVar in a single pass - Plot mode to Solid colour, Colorbar
                     position to Bottom, all colour swatches to their documented defaults, Pole shape to Circle and
                     Pole size to 30, Plane width/opacity to 0.85/0.35, Show poles on with planes and selected‑plane
-                    off, grid rings off with crosshair/30°‑labels/cardinal‑labels on, and the Custom title cleared —
+                    off, grid rings off with crosshair/30°‑labels/cardinal‑labels on, and the Custom title cleared -
                     then performs one redraw.
                 </p>
 
@@ -948,7 +948,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     Analyzer's own, independently maintained dip‑override mechanism reads from when hydrating a
                     freshly opened or mode‑switched workspace, meaning a dip override uploaded here can, depending
                     on the exact sequence of workspace switches, become visible as a starting point in the Dynamic
-                    Analyzer as well — a convenience for users moving directly from geometric review to stress
+                    Analyzer as well - a convenience for users moving directly from geometric review to stress
                     analysis, though it should not be relied upon as the primary path for setting Dynamic Analyzer
                     dip overrides, which has its own dedicated upload control.
                 </p>
@@ -982,7 +982,7 @@ x = r · sin(pole trend)      y = r · cos(pole trend)</div>
                     <li id="ref-mardia2000">Mardia, K. V., &amp; Jupp, P. E. (2000). <em>Directional Statistics</em>. John Wiley &amp; Sons. <a href="https://doi.org/10.1002/9780470316979" target="_blank" rel="noopener">https://doi.org/10.1002/9780470316979</a></li>
                     <li id="ref-ragan2009">Ragan, D. M. (2009). <em>Structural Geology: An Introduction to Geometrical Techniques</em> (4th ed.). Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511816109" target="_blank" rel="noopener">https://doi.org/10.1017/CBO9780511816109</a></li>
                     <li id="ref-robin1986">Robin, P.-Y. F., &amp; Jowett, E. C. (1986). Computerized density contouring and statistical evaluation of orientation data using counting circles and continuous weighting functions. <em>Tectonophysics</em>, 121(2–4), 207–223. <a href="https://doi.org/10.1016/0040-1951(86)90044-2" target="_blank" rel="noopener">https://doi.org/10.1016/0040-1951(86)90044-2</a></li>
-                    <li id="ref-snyder1987">Snyder, J. P. (1987). <em>Map Projections — A Working Manual</em>. U.S. Geological Survey Professional Paper 1395. <a href="https://doi.org/10.3133/pp1395" target="_blank" rel="noopener">https://doi.org/10.3133/pp1395</a></li>
+                    <li id="ref-snyder1987">Snyder, J. P. (1987). <em>Map Projections - A Working Manual</em>. U.S. Geological Survey Professional Paper 1395. <a href="https://doi.org/10.3133/pp1395" target="_blank" rel="noopener">https://doi.org/10.3133/pp1395</a></li>
                     <li id="ref-vollmer1995">Vollmer, F. W. (1995). C program for automatic contouring of spherical orientation data using a modified Kamb method. <em>Computers &amp; Geosciences</em>, 21(1), 31–49. <a href="https://doi.org/10.1016/0098-3004(94)00058-3" target="_blank" rel="noopener">https://doi.org/10.1016/0098-3004(94)00058-3</a></li>
                     <li id="ref-woodcock1977">Woodcock, N. H. (1977). Specification of fabric shapes using an eigenvalue method. <em>Geological Society of America Bulletin</em>, 88(9), 1231–1236. <a href="https://doi.org/10.1130/0016-7606(1977)88&lt;1231:SOFSUA&gt;2.0.CO;2" target="_blank" rel="noopener">https://doi.org/10.1130/0016-7606(1977)88&lt;1231:SOFSUA&gt;2.0.CO;2</a></li>
                 </ul>

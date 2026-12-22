@@ -476,7 +476,7 @@ body {
 }
 
 /* ==========================================================================
-   Sidebar Footer Links — small plain-text row (Privacy Policy, License,
+   Sidebar Footer Links - small plain-text row (Privacy Policy, License,
    Disclaimer, Contact) pinned below every collapsible sidebar section.
    Deliberately not an accordion/section: just small, quiet inline text
    links, the way a page footer usually presents legal links.
@@ -518,7 +518,7 @@ body {
 
 /* ==========================================================================
    Standalone Sidebar Button (e.g. "Video Tutorials")
-   Used for a top-level sidebar entry with no dropdown/sub-links — just a
+   Used for a top-level sidebar entry with no dropdown/sub-links - just a
    single, directly-clickable, button-styled link. Rendered by script.js's
    renderSidebar() when a SIDEBAR_SECTIONS entry has isButton: true.
    ========================================================================== */
@@ -763,7 +763,7 @@ body {
        label, at every mobile width (not just very small phones).
        Selector must be at least as specific as ".docs-navbar .nav-links a"
        above (2 classes + 1 element) or that rule's font-size wins instead
-       and the text stays visible — hence "a.github-link" here, not just
+       and the text stays visible - hence "a.github-link" here, not just
        ".github-link". */
     .docs-navbar .nav-links a.github-link {
         gap: 0;
@@ -948,7 +948,7 @@ body {
 
 /* Footer navigation columns. The mega-footer now links to the pages and
    sections of the site instead of repeating author names, emails and
-   institution details — those are presented once each in the Contributors
+   institution details - those are presented once each in the Contributors
    grid and the "In Collaboration With" banner on index.html. */
 .footer-nav a {
     color: #94a3b8;
@@ -1047,7 +1047,7 @@ body {
 /* ==========================================================================
    Documentation Page Components (figure placeholders, tables, formula
    blocks, note/tip boxes, in-page table of contents)
-   Lives here — rather than in a per-page <style> tag — because the
+   Lives here - rather than in a per-page <style> tag - because the
    sidebar's AJAX router (see script.js loadPage()) only swaps out
    .docs-content-inner's HTML when navigating between docs pages; anything
    placed in an individual page's <head> would be lost on that kind of
@@ -1085,7 +1085,7 @@ body {
     line-height: 1.5;
 }
 
-/* Filled figure — a real screenshot + caption, once an image is available.
+/* Filled figure - a real screenshot + caption, once an image is available.
    Kept separate from .image-placeholder (the dashed empty-state box) so a
    full-resolution screenshot is always constrained to the content column
    width instead of spilling past its container. */
@@ -1116,7 +1116,7 @@ body {
 
 /* ---- Zoom-to-enlarge affordance on figure screenshots, plus a
    shimmering "skeleton" placeholder shown while each image loads
-   (matches loading="lazy" — the shimmer covers the gap until the
+   (matches loading="lazy" - the shimmer covers the gap until the
    browser actually fetches the image, instead of a blank/white box) ---- */
 .figure-img-wrap {
     position: relative;
@@ -1178,7 +1178,7 @@ body {
    .figure-img-wrap system (index.html hero screenshot, card banners,
    institute logos). This has to be a wrapper (not styling the <img>
    directly) because opacity on the <img> itself would hide its own
-   background too — wrapping lets the real photo fade in over a
+   background too - wrapping lets the real photo fade in over a
    background that keeps shimmering underneath, which is what makes the
    placeholder visible even when the image resolves almost instantly
    (e.g. already cached). Reuses the skeleton-shimmer keyframes above. ---- */
@@ -1225,7 +1225,7 @@ body {
     }
 }
 
-/* Sizing per usage context — the wrapper needs a placeholder size
+/* Sizing per usage context - the wrapper needs a placeholder size
    before the image's real dimensions are known */
 .lazy-wrap--hero {
     width: 100%;
@@ -1387,7 +1387,7 @@ body.lightbox-open {
     font-size: 0.95rem;
 }
 
-/* Responsive tables — on narrow viewports, wide tables (in particular the
+/* Responsive tables - on narrow viewports, wide tables (in particular the
    multi-column Excel import format tables) would otherwise overflow the
    content column and get clipped. Instead of shrinking columns illegibly,
    let each table scroll horizontally within its own bounds. */
@@ -1548,7 +1548,7 @@ body.lightbox-open {
 /* In-page Table of Contents box.
    Explicitly resets list-style/margins here because the generic
    `.docs-content li` rule earlier in this file adds a disc bullet and a
-   1.5rem left margin to every <li> — without this override the TOC shows
+   1.5rem left margin to every <li> - without this override the TOC shows
    a bullet dot in front of each entry. */
 .toc-box {
     background-color: #f8fafc;
@@ -1716,7 +1716,7 @@ body.lightbox-open {
        on this panel and on the cream rank card alike. --map-land is the colour
        of a country with no downloads yet; it is also the empty legend swatch,
        so both live here. The ocean is a shade deeper than the page cream on
-       purpose — that is what gives the parchment land something to sit against
+       purpose - that is what gives the parchment land something to sit against
        (dE ~11) while both stay light, and the ink alphas below are set so all
        three still clear 4.5:1 against it. */
     --map-ocean: #c9e0d9;
@@ -2003,7 +2003,7 @@ body::before {
         inset 0 2px 6px rgba(60, 20, 5, 0.35);
 }
 
-/* Focus is a solid ink ring — 16.6:1 against the cream page and 3.4:1 against
+/* Focus is a solid ink ring - 16.6:1 against the cream page and 3.4:1 against
    the button itself, so it is unmissable from either side. */
 .primary-btn:focus-visible,
 .secondary-btn:focus-visible,
@@ -2364,7 +2364,7 @@ body::before {
     border-radius: 50%;
 }
 
-/* Scroll reveal (see script.js) — shared by the home-page sections. */
+/* Scroll reveal (see script.js) - shared by the home-page sections. */
 .reveal {
     opacity: 0;
     transform: translateY(22px);
@@ -2701,7 +2701,7 @@ body::before {
     color: var(--teal);
 }
 
-/* Citation system — theme-token overrides (see base rules above) */
+/* Citation system - theme-token overrides (see base rules above) */
 .docs-content a.cite {
     color: var(--teal);
     border-bottom-color: rgba(31, 133, 119, 0.5);
@@ -2988,7 +2988,7 @@ body::before {
     }
 }
 /* ==========================================================================
-   Video Tutorials Page (tutorial.html) — scoped styles
+   Video Tutorials Page (tutorial.html) - scoped styles
    Moved here from tutorial.html's own <style> block because the AJAX docs
    router (see script.js loadPage()) only swaps .docs-content-inner's HTML
    when navigating between pages; a page-specific <style> tag sitting in
@@ -2998,7 +2998,7 @@ body::before {
    reached (hard load, sidebar click, or Back/Forward).
    ========================================================================== */
         /* ============================================================
-           Tutorial page — scoped styles
+           Tutorial page - scoped styles
            All variable references resolve against :root tokens already
            defined in style.css so colours stay in sync site-wide.
         ============================================================ */
@@ -3202,7 +3202,7 @@ body::before {
             display: none;
         }
 
-        /* Expand-to-fullscreen button — only shown once a video is playing */
+        /* Expand-to-fullscreen button - only shown once a video is playing */
         .tut-expand-btn {
             position: absolute;
             top: 10px;
@@ -3609,7 +3609,7 @@ body::before {
 
 /* Compact release & registration note beneath the hero download buttons.
    The selector is heavier than the generic `.hero-content p` above on purpose
-   — the note keeps its own compact size and quiet colour instead of picking up
+   - the note keeps its own compact size and quiet colour instead of picking up
    the hero lead's 1.25rem. */
 .hero-content p.hero-soon-note {
     display: inline-block;
@@ -3853,7 +3853,7 @@ body::before {
 }
 
 /* ==========================================================================
-   PDF User Manual page (manual.html) — download row, metadata chips and the
+   PDF User Manual page (manual.html) - download row, metadata chips and the
    embedded Cloudinary PDF viewer.
    Lives here rather than in a per-page <style> tag for the same reason as
    every other docs component: the AJAX router (script.js loadPage()) only
@@ -3920,7 +3920,7 @@ body::before {
 
 /* The generic docs link rule (.docs-content a:not(.nav-btn):not(.figure-zoom-btn))
    scores (0,3,1) and (0,4,1) on hover, so it outranks the plain .pdf-action-btn*
-   classes above and would repaint this filled button teal — then rust on hover,
+   classes above and would repaint this filled button teal - then rust on hover,
    making the label vanish against its own background. These selectors match that
    score exactly and come later in the file, so they win the cascade and keep the
    label white in both states. */
@@ -3929,7 +3929,7 @@ body::before {
     color: #fff;
 }
 
-/* Small mono "spec" chips under the buttons — format, version, host. */
+/* Small mono "spec" chips under the buttons - format, version, host. */
 .pdf-meta {
     display: flex;
     flex-wrap: wrap;
@@ -3995,14 +3995,14 @@ body::before {
 
 
 /* ==========================================================================
-   Download statistics — public section (index.html)
+   Download statistics - public section (index.html)
    --------------------------------------------------------------------------
    The heatmap, the ranking list and the chip row are built at runtime by
    fracstat-worldmap.js, so every class below either belongs to this section's
    static markup (index.html, outside [data-admin-root]) or to a widget that
    module creates.
 
-   The map keeps the site's light surface — a pale sea-glass panel (--map-ocean)
+   The map keeps the site's light surface - a pale sea-glass panel (--map-ocean)
    rather than the cream page itself, so a country with no downloads (--map-land,
    warm parchment) still reads as a shape. The six heat steps mirror
    DEFAULT_COLORS in fracstat-worldmap.js and are all mid-tone on purpose: each
@@ -4122,7 +4122,7 @@ body::before {
 }
 
 /* The same download action as the hero button, at the size a sentence can
-   carry — as an underlined teal link it was almost invisible. */
+   carry - as an underlined teal link it was almost invisible. */
 .download-stats-cta {
     display: inline-flex;
     align-items: center;
@@ -4201,7 +4201,7 @@ body::before {
     opacity: 0.5;
 }
 
-/* Hover/selection is a near-black outline — the one colour on the panel that no
+/* Hover/selection is a near-black outline - the one colour on the panel that no
    heat step uses, so it can never be mistaken for data. */
 .fs-map-country.is-active {
     stroke: var(--map-ink);
@@ -4450,7 +4450,7 @@ body::before {
 }
 
 /* Registrations recorded in this browser that the published file does not
-   contain yet — shown, but visibly provisional. */
+   contain yet - shown, but visibly provisional. */
 .fs-stat-chip.is-note {
     border-color: rgba(193, 100, 47, 0.35);
     background: rgba(193, 100, 47, 0.09);
@@ -4461,7 +4461,7 @@ body::before {
 }
 
 /* --------------------------------------------------------------------------
-   Statistics section — narrow screens
+   Statistics section - narrow screens
    -------------------------------------------------------------------------- */
 @media (max-width: 980px) {
     .download-stats-grid {
@@ -4938,7 +4938,7 @@ select.fs-input {
     }
 
     /* The note's `flex: 1 1 240px` is a WIDTH basis in the row layout above, but
-       once the foot stacks, that 240px becomes the note's HEIGHT — which left a
+       once the foot stacks, that 240px becomes the note's HEIGHT - which left a
        ~210px hole between the note and the button on phones. Size it to its own
        text again, and let the gap do the spacing. */
     .fs-form-note {

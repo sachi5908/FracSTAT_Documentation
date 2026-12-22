@@ -49,8 +49,8 @@
                     Unlike the Static Analyzer's Rose Plot tab, which characterises fracture-network geometry alone
                     (see <code>static_rose_tab.py</code>), the Dynamic Analyzer's Rose Tab is a stress-resolved
                     diagram: it fuses the purely geometric distribution of strike orientations with the mechanical
-                    behaviour of each fracture under a user-specified in-situ stress tensor. This dual encoding —
-                    petal length for frequency (or cumulative length) and petal colour for mechanical response —
+                    behaviour of each fracture under a user-specified in-situ stress tensor. This dual encoding -
+                    petal length for frequency (or cumulative length) and petal colour for mechanical response -
                     allows an analyst to identify, at a glance, which strike orientations are both abundant in the
                     dataset and mechanically favourable for slip, dilation, or Coulomb failure under the current
                     stress field.
@@ -133,15 +133,15 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.1</strong> — Overall layout of the Rose Tab: polar rose diagram (left) with toolbar, and the scrollable settings panel (right) topped by the fracture-state classification table and grouped below it into five labelled cards.</span>
+                    <span class="ph-caption"><strong>Figure 2.1</strong> - Overall layout of the Rose Tab: polar rose diagram (left) with toolbar, and the scrollable settings panel (right) topped by the fracture-state classification table and grouped below it into five labelled cards.</span>
                 </figure>
 
                 <h3 id="2.1">2.1 Plot Card</h3>
                 <ul>
-                    <li><strong>Toolbar label</strong> — a muted caption reading "Equal-area Rose Plot" identifying the diagram type.</li>
-                    <li><strong>Save Image button</strong> — invokes <code>self.save_plot_image("rose", self.rose_fig)</code>, writing a high-resolution PNG (DPI controlled by the application-wide export setting) to the project's <code>FracSTAT_plot_exports</code> folder.</li>
-                    <li><strong>Polar Matplotlib canvas</strong> — a single polar Axes (<code>self.rose_ax</code>) embedded via <code>FigureCanvasTkAgg</code>, on which the rose petals, reference circles, compass labels, and title are drawn.</li>
-                    <li><strong>Colour-bar axes</strong> — a dedicated, independently positioned Axes (<code>self.rose_cbar_ax</code>) reserved for the colour scale legend; its rectangle is recomputed on every redraw according to the chosen colour-bar position.</li>
+                    <li><strong>Toolbar label</strong> - a muted caption reading "Equal-area Rose Plot" identifying the diagram type.</li>
+                    <li><strong>Save Image button</strong> - invokes <code>self.save_plot_image("rose", self.rose_fig)</code>, writing a high-resolution PNG (DPI controlled by the application-wide export setting) to the project's <code>FracSTAT_plot_exports</code> folder.</li>
+                    <li><strong>Polar Matplotlib canvas</strong> - a single polar Axes (<code>self.rose_ax</code>) embedded via <code>FigureCanvasTkAgg</code>, on which the rose petals, reference circles, compass labels, and title are drawn.</li>
+                    <li><strong>Colour-bar axes</strong> - a dedicated, independently positioned Axes (<code>self.rose_cbar_ax</code>) reserved for the colour scale legend; its rectangle is recomputed on every redraw according to the chosen colour-bar position.</li>
                 </ul>
 
                 <h3 id="2.2">2.2 Settings Panel</h3>
@@ -175,20 +175,20 @@
                     <a href="#2.2">Section 2.2</a>, is a fixed four-row summary table (built by
                     <code>_build_rose_classification_table()</code>) with columns "Classification state",
                     "Fractures (percentage)", and "Dominant trends". Unlike the rest of the settings panel, this
-                    table is not a set of input controls — it is a read-only summary that is refreshed on every
+                    table is not a set of input controls - it is a read-only summary that is refreshed on every
                     redraw (<code>_update_rose_classification_table()</code>, called from <code>_draw_rose()</code>
                     with the diagram's current bin count) and is always visible regardless of which Map Display
                     metric is currently selected for petal colouring.
                 </p>
                 <p>
-                    For each of the five states — Stable, Near Critical, Critical, Unstable, Non-compressive, colour-coded to
-                    match the palette used elsewhere in the app — the table reports:
+                    For each of the five states - Stable, Near Critical, Critical, Unstable, Non-compressive, colour-coded to
+                    match the palette used elsewhere in the app - the table reports:
                 </p>
                 <ul>
-                    <li><strong>Fractures (percentage)</strong> — the count and percentage of all loaded
+                    <li><strong>Fractures (percentage)</strong> - the count and percentage of all loaded
                     segments (regardless of orientation) whose <code>CriticalState</code> string column equals
                     that state, e.g. "34.2% (128)".</li>
-                    <li><strong>Dominant trends</strong> — among just the segments in that state, the strikes
+                    <li><strong>Dominant trends</strong> - among just the segments in that state, the strikes
                     are folded to 0–180° and binned into the same number of angular bins as the current
                     rose diagram; the modal bin's centre and its axial conjugate (offset by 180°) are reported
                     as a "NNN° / NNN°" pair. This identifies which strike orientation is most represented
@@ -212,7 +212,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 2.2</strong> — Rose controls and fracture-state summary for the existing SVG dataset. With 36 bins and Length weighting, the table reports 184 Stable segments (9.1%) and 1,839 Near Critical segments (90.9%); Critical and Unstable counts are zero. The table summarises segment states independently of the slip-tendency colours on the petals. Angular labels are enabled and duplicate compass labels disabled for readability.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 2.2</strong> - Rose controls and fracture-state summary for the existing SVG dataset. With 36 bins and Length weighting, the table reports 184 Stable segments (9.1%) and 1,839 Near Critical segments (90.9%); Critical and Unstable counts are zero. The table summarises segment states independently of the slip-tendency colours on the petals. Angular labels are enabled and duplicate compass labels disabled for readability.</figcaption>
                 </figure>
                 <!-- dynamic-visual:rose-classification-controls:end -->
 
@@ -256,7 +256,7 @@
                 <p>
                     When Weight by = Length is selected but the <code>Length_m</code> column is entirely absent,
                     all-zero, non-finite, or negative, the module falls back transparently to an equal weight of
-                    1.0 per segment — identical to the Static Analyzer's own Rose Plot tab fallback behaviour (see
+                    1.0 per segment - identical to the Static Analyzer's own Rose Plot tab fallback behaviour (see
                     the code comment preserved in <code>dynamic_rose_tab.py</code> referencing
                     <code>static_angles.py</code>). This prevents the diagram from silently rendering as blank when
                     Excel-sourced orientation-only data (no true geometric length) is loaded, while still weighting
@@ -310,7 +310,7 @@
                 <div class="note-box">
                     <strong>Note:</strong> "Show reference circles" governs the single bold outer boundary (the
                     polar spine), whereas "Show radial grid" governs the internal concentric/radial gridlines. Both
-                    draw circular geometry but are independent toggles with independent colour/width sources — the
+                    draw circular geometry but are independent toggles with independent colour/width sources - the
                     boundary always uses <code>rose_boundary_color_var</code> / <code>rose_boundary_width_var</code>
                     (Background Colours card), while the internal grid always uses
                     <code>rose_circle_color_var</code> / <code>rose_circle_lw_var</code> (this card).
@@ -382,7 +382,7 @@
                     where θ_raw is the <code>StrikeDeg</code> column value as stored (0–360°, fully directed). When
                     the diagram is drawn in full-rose mode (Half rose unchecked), the folded population is mirrored
                     by adding 180° to obtain a second, duplicate copy, so that the resulting circular histogram
-                    visually fills all four quadrants while still representing purely axial statistics — the
+                    visually fills all four quadrants while still representing purely axial statistics - the
                     diagram is symmetric about the origin by construction, not because of any new physical
                     information.
                 </p>
@@ -390,8 +390,8 @@
                 <h3 id="5.2">5.2 Weighted Angular Histogram</h3>
                 <p>
                     Let φᵢ be the strike (in radians, after folding and optional mirroring) of segment i, and wᵢ
-                    its associated weight (<a href="#6.2">Section 6.2</a>). For a chosen bin count n, the angular domain [0, Φ] — with
-                    Φ = π for a half rose or 2π for a full rose — is partitioned into n equal-width bins with edges
+                    its associated weight (<a href="#6.2">Section 6.2</a>). For a chosen bin count n, the angular domain [0, Φ] - with
+                    Φ = π for a half rose or 2π for a full rose - is partitioned into n equal-width bins with edges
                 </p>
                 <div class="formula-block">e_k = k·Φ/n,  k = 0, 1, ..., n</div>
                 <p>The weighted count assigned to bin k is</p>
@@ -443,7 +443,7 @@
                     finite data-driven minimum and maximum, with a small symmetric padding applied when the data
                     range collapses to a single value (to avoid a degenerate colour scale). Note that
                     <code>FractureSusceptibilityNorm</code> is <em>inverted</em> at source in
-                    <code>core/calculator.py</code> — 1 − (S_f − min) / (max − min) —
+                    <code>core/calculator.py</code> - 1 − (S_f − min) / (max − min) -
                     because a lower S_f means a smaller remaining pore-pressure margin; on this tab that means a
                     petal at the top of the [0, 1] colour domain contains the <em>least</em> stable fractures, and
                     the scale is relative to the loaded dataset rather than to a failure threshold. The
@@ -473,8 +473,8 @@
                 <table>
                     <tbody><tr><th>Mode</th><th>Weight construction</th><th>Fallback condition</th></tr>
                     <tr><td>Length</td><td>w_i = Length_m_i (metres, or the active display unit)</td><td>If Length_m is absent, or every value is non-finite/≤0, w_i = 1.0 for all i (equal weighting).</td></tr>
-                    <tr><td>Count</td><td>w_i = 1.0</td><td>None — always uniform.</td></tr>
-                    <tr><td>Equal</td><td>w_i = 1.0</td><td>None — identical numerical result to Count in the current implementation.</td></tr>
+                    <tr><td>Count</td><td>w_i = 1.0</td><td>None - always uniform.</td></tr>
+                    <tr><td>Equal</td><td>w_i = 1.0</td><td>None - identical numerical result to Count in the current implementation.</td></tr>
                 </tbody></table>
 
                 <h3 id="6.3">6.3 Mirroring for Full-Rose Display</h3>
@@ -568,7 +568,7 @@ color_values = np.array(color_values)</code></pre>
                 <h2 id="workflow">7. Internal Workflow</h2>
                 <p>
                     This section summarises the end-to-end control flow triggered whenever the Rose Tab must be
-                    (re)drawn — on initial tab construction, whenever a setting changes, whenever new stress
+                    (re)drawn - on initial tab construction, whenever a setting changes, whenever new stress
                     results are calculated, and whenever a fracture segment is selected/deselected elsewhere in the
                     workspace.
                 </p>
@@ -636,7 +636,7 @@ color_values = np.array(color_values)</code></pre>
                     Selecting Weight by = Length converts the diagram from a simple strike-frequency histogram
                     (each fracture contributes equally regardless of size) into a length-weighted orientation
                     histogram, which more closely approximates the areal or volumetric fracture intensity
-                    contributed by each strike set — a metric of direct relevance to fluid-flow anisotropy and
+                    contributed by each strike set - a metric of direct relevance to fluid-flow anisotropy and
                     fracture-network connectivity assessments. Selecting Count or Equal instead answers a purely
                     frequency-based question ("how many fractures strike in this direction"), which is less
                     sensitive to a small number of unusually long fractures dominating the diagram.
@@ -645,7 +645,7 @@ color_values = np.array(color_values)</code></pre>
                 <h3 id="8.3">8.3 Per-Bin Attribute Aggregation as a Simple Statistical Estimator</h3>
                 <p>
                     The colour value assigned to each petal, Ā_k (<a href="#5.4">Section 5.4</a>), is an unweighted arithmetic mean of
-                    the selected mechanical attribute over all segments in that bin — it is not weighted by the
+                    the selected mechanical attribute over all segments in that bin - it is not weighted by the
                     same length/count weighting used for the petal radius. Analysts should therefore interpret
                     petal colour as "the typical stress-attribute value among fractures at this orientation" and
                     petal size as "how much of the population (by count or length) occurs at this orientation";
@@ -684,9 +684,9 @@ color_values = np.array(color_values)</code></pre>
 
                 <h3 id="9.3">9.3 Reference Geometry</h3>
                 <ul>
-                    <li><strong>Outer boundary spine</strong> — the polar plot's circular frame, colour/width controlled by the Background Colours card, visibility by the Reference Circles card's "Show reference circles" toggle.</li>
-                    <li><strong>Internal angular/radial grid</strong> — matplotlib's native polar grid, colour/width from the Reference Circles card, visibility from "Show radial grid".</li>
-                    <li><strong>Compass annotations</strong> — bold N/E/S/W text placed at 1.10× the maximum bar radius, shown only for full (not half) roses.</li>
+                    <li><strong>Outer boundary spine</strong> - the polar plot's circular frame, colour/width controlled by the Background Colours card, visibility by the Reference Circles card's "Show reference circles" toggle.</li>
+                    <li><strong>Internal angular/radial grid</strong> - matplotlib's native polar grid, colour/width from the Reference Circles card, visibility from "Show radial grid".</li>
+                    <li><strong>Compass annotations</strong> - bold N/E/S/W text placed at 1.10× the maximum bar radius, shown only for full (not half) roses.</li>
                 </ul>
 
                 <h3 id="9.4">9.4 Colour Bar</h3>
@@ -719,7 +719,7 @@ color_values = np.array(color_values)</code></pre>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 9.2</strong> — Half-rose diagram (0–180°) length-weighted, coloured by fracture susceptibility, with radial grid labels enabled.</span>
+                    <span class="ph-caption"><strong>Figure 9.2</strong> - Half-rose diagram (0–180°) length-weighted, coloured by fracture susceptibility, with radial grid labels enabled.</span>
                 </figure>
 
                 <!-- ================================================= -->
@@ -740,7 +740,7 @@ color_values = np.array(color_values)</code></pre>
                     The <code>Length_m</code> column already reflects the workspace's active display unit
                     conversion pipeline (the profile width/height and unit selector in the sidebar), so switching
                     the display unit (m, cm, mm, km) does not require any additional handling inside the Rose Tab
-                    — the weighted histogram automatically reflects lengths in whichever unit is currently active,
+                    - the weighted histogram automatically reflects lengths in whichever unit is currently active,
                     though the colour-bar and axis labels for the rose diagram itself carry no unit text since the
                     y-axis (radius) has no numeric meaning beyond relative area.
                 </p>
@@ -761,8 +761,8 @@ color_values = np.array(color_values)</code></pre>
                     Font sizes for the title, tick labels, and colour-bar text are never hard-coded; they are read
                     live from matplotlib's global rcParams (<code>axes.titlesize</code>, <code>xtick.labelsize</code>)
                     at draw time, which are themselves driven by the workspace header's Font, Font Size, Bold, and
-                    Colour controls. This design keeps every plot in the Dynamic Analyzer — Map, Rose, Mohr,
-                    Stereonet — visually consistent without requiring the Rose Tab to know about the header's
+                    Colour controls. This design keeps every plot in the Dynamic Analyzer - Map, Rose, Mohr,
+                    Stereonet - visually consistent without requiring the Rose Tab to know about the header's
                     implementation.
                 </p>
 
@@ -789,18 +789,18 @@ color_values = np.array(color_values)</code></pre>
                 <!-- ================================================= -->
                 <h2 id="examples">12. Practical Examples</h2>
 
-                <h3 id="12.1">12.1 Example 1 — Identifying the Dominant, Critically-Stressed Fracture Set</h3>
+                <h3 id="12.1">12.1 Example 1 - Identifying the Dominant, Critically-Stressed Fracture Set</h3>
                 <ol class="step-list">
                     <li>Load an SVG trace map or Excel orientation table and click Calculate with a representative in-situ stress tensor.</li>
                     <li>In the sidebar, set Map Display to "Critical fractures".</li>
                     <li>Switch to the Rose tab; set Weight by = Length and Bins = 36 for a balanced angular resolution.</li>
-                    <li>Observe which petal(s) are both large (abundant/long fractures at that strike) and coloured with the "Critical" or "Unstable" swatch — these represent the strike orientations most likely to be actively slipping or on the verge of Coulomb failure under the assumed stress state.</li>
+                    <li>Observe which petal(s) are both large (abundant/long fractures at that strike) and coloured with the "Critical" or "Unstable" swatch - these represent the strike orientations most likely to be actively slipping or on the verge of Coulomb failure under the assumed stress state.</li>
                 </ol>
 
-                <h3 id="12.2">12.2 Example 2 — Comparing Frequency- vs. Length-Weighted Orientation Distributions</h3>
+                <h3 id="12.2">12.2 Example 2 - Comparing Frequency- vs. Length-Weighted Orientation Distributions</h3>
                 <ol class="step-list">
                     <li>Draw the rose with Weight by = Count to see which strike bins contain the most individual fracture segments.</li>
-                    <li>Redraw with Weight by = Length; note any change in the dominant petal — a strike bin with few but very long fractures may become dominant under length weighting even though it was subordinate under count weighting.</li>
+                    <li>Redraw with Weight by = Length; note any change in the dominant petal - a strike bin with few but very long fractures may become dominant under length weighting even though it was subordinate under count weighting.</li>
                     <li>Use this comparison to decide whether a proposed fracture set is genuinely volumetrically significant or is merely numerically prevalent due to digitisation of many short segments.</li>
                 </ol>
 
@@ -812,7 +812,7 @@ color_values = np.array(color_values)</code></pre>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 12.1a</strong> — Count-weighted SVG rose: each of the 2,023 calculated segments contributes equally to its strike bin. Petal area represents relative segment frequency, while colour represents the bin&#x27;s normalised slip tendency. Compare with Figure 12.1b using the same 36-bin setting and stress state (100/50/25 MPa; cohesion and pore pressure 0 MPa; friction 0.6). Opposite petals represent the same axial orientation.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 12.1a</strong> - Count-weighted SVG rose: each of the 2,023 calculated segments contributes equally to its strike bin. Petal area represents relative segment frequency, while colour represents the bin&#x27;s normalised slip tendency. Compare with Figure 12.1b using the same 36-bin setting and stress state (100/50/25 MPa; cohesion and pore pressure 0 MPa; friction 0.6). Opposite petals represent the same axial orientation.</figcaption>
                 </figure>
                 <!-- dynamic-visual:rose-count-weighting:end -->
 
@@ -824,13 +824,13 @@ color_values = np.array(color_values)</code></pre>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 12.1b</strong> — Length-weighted SVG rose with the data, bin count, and stresses unchanged from Figure 12.1a. Each segment now contributes its physical length, so changes in petal area reveal the influence of longer traces rather than a change in stress. For this dataset the dominant axial orientation remains near 120°/300°; the differences in secondary petals are modest.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 12.1b</strong> - Length-weighted SVG rose with the data, bin count, and stresses unchanged from Figure 12.1a. Each segment now contributes its physical length, so changes in petal area reveal the influence of longer traces rather than a change in stress. For this dataset the dominant axial orientation remains near 120°/300°; the differences in secondary petals are modest.</figcaption>
                 </figure>
                 <!-- dynamic-visual:rose-length-weighting:end -->
 
-                <h3 id="12.3">12.3 Example 3 — Publication-Quality Export</h3>
+                <h3 id="12.3">12.3 Example 3 - Publication-Quality Export</h3>
                 <ol class="step-list">
-                    <li>Set the desired custom title via the Custom title field (e.g., "Well A-1 — Fracture Rose Coloured by Normalized Slip Tendency").</li>
+                    <li>Set the desired custom title via the Custom title field (e.g., "Well A-1 - Fracture Rose Coloured by Normalized Slip Tendency").</li>
                     <li>Adjust Outer/Inner background colours, boundary width, and petal edge colour to match the target journal's figure style.</li>
                     <li>Set Colour Bar → Position to Right and Length to approximately 0.6 for a compact vertical legend suitable for a two-column layout.</li>
                     <li>Click Save Image; the resulting PNG is written at the application-configured export DPI to the project's <code>FracSTAT_plot_exports</code> directory, ready for direct inclusion in a manuscript or report.</li>
@@ -863,7 +863,7 @@ color_values = np.array(color_values)</code></pre>
                 <p>
                     When Map Display is set to Dilation tendency, petals coloured toward high Td highlight strike
                     sets that are mechanically favoured to open (dilate) rather than shear under the current stress
-                    field — these orientations are of particular interest for identifying preferential fluid-flow
+                    field - these orientations are of particular interest for identifying preferential fluid-flow
                     pathways or high-permeability fracture corridors in naturally fractured reservoirs, since
                     dilated fractures typically exhibit enhanced hydraulic aperture relative to shear-dominated
                     sets <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003;</a>
@@ -993,11 +993,11 @@ color_values = np.array(color_values)</code></pre>
                     axial domain <a class="cite" href="#ref-mardia2000">(Mardia and Jupp, 2000)</a>, computed with
                     <em>B</em> equal-width bins and weighted by trace length (or by count, as stated) from <em>n</em>
                     observations, drawn as a half or mirrored full rose as stated. Petals coloured by the bin-mean
-                    value of the selected stress-tendency metric — slip tendency
+                    value of the selected stress-tendency metric - slip tendency
                     <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>, dilation tendency
                     <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>, fracture susceptibility
                     <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>, or the modal
-                    critical-state code — for σ₁/σ₂/σ₃ = … MPa,
+                    critical-state code - for σ₁/σ₂/σ₃ = … MPa,
                     P_f = … MPa, C₀ = … MPa and μ = …
                     <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>. Implemented in NumPy
                     <a class="cite" href="#ref-harris2020">(Harris et al., 2020)</a> and rendered with Matplotlib

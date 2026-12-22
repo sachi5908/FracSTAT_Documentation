@@ -84,80 +84,75 @@
                 </div>
 
                 <h2 id="why">Why We Need FracSTAT</h2>
-                <p>Quantitative characterization of fracture networks has become an indispensable component of
-                    structural geology, rock mechanics, and reservoir characterization. These networks exert
-                    fundamental control over the mechanical, hydraulic, and transport properties of rocks
-                    <a class="cite" href="#ref-nrc1996">(National Research Council, 1996)</a>, which in turn
-                    influences critical factors like fluid migration
-                    <a class="cite" href="#ref-berkowitz2002">(Berkowitz, 2002)</a>, reservoir productivity,
-                    geothermal circulation, groundwater flow, mineralization, and the long-term integrity of
-                    subsurface engineering systems. Because fracture populations are commonly scale-dependent, their
-                    length, spacing, and aperture distributions must be characterized statistically rather than
-                    described by single representative values
+                <p>Quantitative fracture network characterization is a core part of structural geology,
+                    rock mechanics, and reservoir evaluation. Fracture networks strongly control the
+                    mechanical, hydraulic, and transport properties of rocks
+                    <a class="cite" href="#ref-nrc1996">(National Research Council, 1996)</a>, influencing
+                    fluid migration <a class="cite" href="#ref-berkowitz2002">(Berkowitz, 2002)</a>,
+                    reservoir productivity, geothermal circulation, groundwater flow, mineralization, and
+                    subsurface engineering stability. Because fracture populations are typically
+                    scale-dependent, their length, spacing, and aperture distributions need to be evaluated
+                    statistically rather than reduced to single representative values
                     <a class="cite" href="#ref-bonnet2001">(Bonnet et al., 2001)</a>, and both mechanical and
-                    chemical processes contribute to the patterns that are ultimately measured
+                    chemical processes shape the patterns observed in outcrop and core
                     <a class="cite" href="#ref-laubach2019">(Laubach et al., 2019)</a>.</p>
                 
                 <h3 id="fragmentation">The Fragmentation Problem</h3>
-                <p>Despite significant advancements in software development over the past decade, the process of
-                    analyzing fracture networks often remains fragmented across multiple environments. Existing
-                    open tools each cover part of the problem well — trace-pattern quantification in FracPaQ
+                <p>Although geological software has advanced considerably over the past decade, fracture
+                    network analysis still tends to be split across separate tools. Existing open tools each
+                    handle part of the workflow well (trace-pattern quantification in FracPaQ
                     <a class="cite" href="#ref-healy2017">(Healy et al., 2017)</a>, topological and geometric
                     network analysis in NetworkGT
                     <a class="cite" href="#ref-nyberg2018">(Nyberg et al., 2018)</a>, and spherical projection in
-                    OSXStereonet <a class="cite" href="#ref-cardozo2013">(Cardozo &amp; Allmendinger, 2013)</a> —
-                    but no single environment carries a dataset through all of them. This creates several
-                    bottlenecks for researchers and engineers:</p>
+                    OSXStereonet <a class="cite" href="#ref-cardozo2013">(Cardozo &amp; Allmendinger, 2013)</a>),
+                    but no single program carries a dataset from digitization all the way through stress
+                    and uncertainty analysis. That split causes several practical bottlenecks:</p>
                 <ul>
-                    <li>Digitization, topological analysis, statistical analysis, stress evaluation, and uncertainty quantification are frequently performed in entirely different software packages or through custom scripts.</li>
-                    <li>This disjointed workflow requires unnecessary data transfer, repeated preprocessing, and leads to inconsistent parameter handling.</li>
-                    <li>It severely limits reproducibility and creates a steep learning curve, especially for students or researchers without extensive scientific programming experience.</li>
-                    <li>Many of these fragmented workflows rely on proprietary software environments, making comprehensive fracture characterization both technically demanding and time-consuming.</li>
+                    <li>Digitization, topological analysis, statistical fitting, stress evaluation, and uncertainty modeling often require separate software packages or custom scripts.</li>
+                    <li>Moving data between tools introduces extra reformatting, repeated preprocessing, and inconsistent parameter handling.</li>
+                    <li>It reduces reproducibility and creates a steep learning curve, especially for students or geologists without a programming background.</li>
+                    <li>Many existing workflows depend on proprietary packages, making full fracture characterization slow and hard to share.</li>
                 </ul>
 
                 <h3 id="solution">The FracSTAT Solution</h3>
-                <p>FracSTAT is not designed to simply replace existing software, but to provide a cohesive, open-source, and user-oriented computational framework that unifies these critical analytical components into a single application. Key benefits include:</p>
+                <p>FracSTAT brings these separate steps together into one open-source desktop application designed for practical geological work. Key advantages include:</p>
                 
                 <ul>
-                    <li><strong>Integrated Workflow:</strong> It combines geometric analysis, statistical
-                        characterization, spatial analysis, network topology
-                        <a class="cite" href="#ref-sanderson2015">(Sanderson &amp; Nixon, 2015)</a>, visualization,
+                    <li><strong>Integrated Workflow:</strong> Combines geometric analysis, statistical fitting,
+                        spatial mapping, network topology
+                        <a class="cite" href="#ref-sanderson2015">(Sanderson &amp; Nixon, 2015)</a>,
                         stress-based fracture assessment
                         <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>, and uncertainty
-                        quantification into a consistent, reproducible pipeline.</li>
-                    <li><strong>Seamless Data Utilization:</strong> Information generated in one module is smoothly transferred and utilized by subsequent modules, minimizing manual intervention and ensuring methodological consistency.</li>
-                    <li><strong>Open-Source Accessibility:</strong> FracSTAT is completely Python-based and
-                        open-source, building on NumPy
+                        modeling inside one reproducible workflow.</li>
+                    <li><strong>Shared Project Data:</strong> Outputs created in one module carry directly into the next, cutting down manual file conversion and keeping parameters consistent across analyses.</li>
+                    <li><strong>Open-Source Accessibility:</strong> Built in Python on top of NumPy
                         <a class="cite" href="#ref-harris2020">(Harris et al., 2020)</a>, SciPy
                         <a class="cite" href="#ref-virtanen2020">(Virtanen et al., 2020)</a>, pandas
                         <a class="cite" href="#ref-mckinney2010">(McKinney, 2010)</a>, and Matplotlib
-                        <a class="cite" href="#ref-hunter2007">(Hunter, 2007)</a>, which removes the reliance on
-                        proprietary tools. It features a graphical user interface (GUI) that allows for advanced
-                        analysis without requiring deep programming expertise.</li>
-                    <li><strong>Extensible Architecture:</strong> While accessible to beginners, its modular design provides advanced users with the flexibility to extend the software's capabilities as new research challenges arise.</li>
-                    <li><strong>Uncertainty Quantification:</strong> Modern geological investigations require more
-                        than deterministic measurements. FracSTAT answers this by incorporating rigorous
-                        quantification of uncertainties through Monte Carlo and Latin hypercube sampling
+                        <a class="cite" href="#ref-hunter2007">(Hunter, 2007)</a>, removing the need for
+                        proprietary licenses while offering a graphical interface that requires no coding.</li>
+                    <li><strong>Modular Architecture:</strong> Straightforward for beginners to use through the GUI, while remaining modular enough for advanced users to inspect or extend the Python code.</li>
+                    <li><strong>Uncertainty Quantification:</strong> Goes beyond deterministic estimates by
+                        supporting Monte Carlo and Latin hypercube sampling
                         <a class="cite" href="#ref-mckay1979">(McKay et al., 1979)</a>;
-                        <a class="cite" href="#ref-helton2003">Helton &amp; Davis (2003)</a>, with global
-                        sensitivity measures <a class="cite" href="#ref-saltelli2008">(Saltelli et al., 2008)</a>,
-                        and evaluating their implications for geomechanical interpretation directly within the
-                        workflow.</li>
+                        <a class="cite" href="#ref-helton2003">Helton &amp; Davis (2003)</a>, along with
+                        global sensitivity measures <a class="cite" href="#ref-saltelli2008">(Saltelli et al., 2008)</a>,
+                        directly within the geomechanical workflow.</li>
                 </ul>
 
-                <p>Ultimately, FracSTAT serves as an integrated analytical platform intended to bridge the gap between conventional fracture characterization and modern quantitative structural analysis. It delivers a transparent, extensible framework to investigate all facets of a fracture network within one unified environment.</p>
+                <p>In short, FracSTAT keeps fracture digitization, geometric statistics, stress evaluation, and uncertainty analysis inside one open-source desktop workspace.</p>
                 
                 <h3 id="ui-technology">User Interface Technology</h3>
                 <p>FracSTAT's desktop interface is built on <strong>PySide6</strong> (Qt for Python). Plots are native Matplotlib figures embedded through Matplotlib's <code>backend_qtagg</code> Qt canvas.</p>
                 <div class="note-box">
                     <strong>Note for readers of the module pages:</strong> the widget classes named throughout this
-                    documentation — <code>CTkFrame</code>, <code>CTkTabview</code>, <code>CTkScrollableFrame</code>,
+                    documentation (<code>CTkFrame</code>, <code>CTkTabview</code>, <code>CTkScrollableFrame</code>,
                     <code>FigureCanvasTkAgg</code>, <code>StringVar</code>, <code>ttk.Treeview</code>, and the
-                    <code>after()</code> scheduling calls — are provided by FracSTAT's own
-                    <code>ui_common.qtk</code> layer. This layer keeps a familiar Tk-style API surface while
+                    <code>after()</code> scheduling calls) come from FracSTAT's own
+                    <code>ui_common.qtk</code> layer. This layer keeps a familiar Tk-style API while
                     implementing every widget on top of PySide6 (for example, <code>ttk.Treeview</code> is a
                     <code>QTreeWidget</code> subclass and <code>after()</code> is driven by <code>QTimer</code>).
-                    These names therefore describe Qt widgets, not CustomTkinter or Tkinter ones.
+                    These names therefore refer to Qt widgets, not CustomTkinter or Tkinter ones.
                 </div>
 
                 <!-- ================================================= -->
@@ -208,7 +203,7 @@
                     <a href="https://github.com/sachi5908/FracSTAT" target="_blank" rel="noopener">https://github.com/sachi5908/FracSTAT</a></p>
                     <p>Also state the FracSTAT version (shown as the badge below the launcher logo, and in full on
                     the in-app <em>About</em> page), the Python version, and whether the analysis was run from source
-                    or from the standalone desktop build &mdash; the version number is what fixes the algorithms and
+                    or from the standalone desktop build - the version number is what fixes the algorithms and
                     defaults a reader would need to reproduce a figure. Each tab page carries its own methods
                     statement naming the estimators, conventions and parameter values that page's plots depend on;
                     cite those in the methods section rather than citing this page alone.</p>

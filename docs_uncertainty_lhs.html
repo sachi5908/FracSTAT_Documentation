@@ -147,7 +147,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 2.1</strong> — LHS workspace after running Sample_Data.xlsx, Sheet1: 1,000 realizations per fault, seed 42, and All Faults (21 faults; 21,000 rows). The reverse/thrust example uses principal-stress means 60/40/25 MPa with standard deviations 5/4/3 MPa, friction 0.60 ± 0.05, and cohesion and pore pressure each 10 ± 2 MPa, sampled as Truncated Normal inputs. Effective stress is enabled and sampled cohesion is included in the displayed envelopes. The Mohr view draws 900 representative circles rather than every row; the sidebar continues below the visible area. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 2.1</strong> - LHS workspace after running Sample_Data.xlsx, Sheet1: 1,000 realizations per fault, seed 42, and All Faults (21 faults; 21,000 rows). The reverse/thrust example uses principal-stress means 60/40/25 MPa with standard deviations 5/4/3 MPa, friction 0.60 ± 0.05, and cohesion and pore pressure each 10 ± 2 MPa, sampled as Truncated Normal inputs. Effective stress is enabled and sampled cohesion is included in the displayed envelopes. The Mohr view draws 900 representative circles rather than every row; the sidebar continues below the visible area. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
                 </figure>
                 <!-- uncertainty-visual:lhs-workspace-cohesion:end -->
 
@@ -209,7 +209,7 @@
 </p>
 
 <h2 id="settings">4. Settings and Controls</h2>
-<h3 id="4.1">4.1 Geomechanics — uncertainty inputs</h3>
+<h3 id="4.1">4.1 Geomechanics - uncertainty inputs</h3>
 <table>
 <tbody><tr><th>Section</th><th>Inputs</th><th>Distribution choices</th><th>Notes</th></tr>
 <tr><td>Principal stresses</td><td>σ1, σ2, σ3 (MPa)</td><td>Normal, Truncated Normal, Gaussian, Lognormal, Gamma</td><td>Ordered positive means, σ1 &gt; σ2 &gt; σ3. Enter any feasible nonnegative SD for each stress.</td></tr>
@@ -264,7 +264,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 4.1</strong> — LHS Statistics module with the pooled slip-tendency histogram and descriptive statistics. The dashed line marks the mean and the shaded band spans P10–P90; that band is a central outcome range, not the separate 95% confidence interval of the mean shown in the sidebar. All Faults combines orientation differences between faults with uncertainty within each fault; select a single fault for its individual distribution. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 4.1</strong> - LHS Statistics module with the pooled slip-tendency histogram and descriptive statistics. The dashed line marks the mean and the shaded band spans P10–P90; that band is a central outcome range, not the separate 95% confidence interval of the mean shown in the sidebar. All Faults combines orientation differences between faults with uncertainty within each fault; select a single fault for its individual distribution. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
                 </figure>
                 <!-- uncertainty-visual:lhs-statistics:end -->
 
@@ -287,7 +287,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 4.2</strong> — LHS sensitivity of effective slip tendency: signed SRC bars are shown beside the SRC/PRCC table. This population analysis uses 1,000 paired realizations, not 21,000 independent observations. Fault dip and principal stresses dominate this example. Friction and cohesion are not ranked because they are absent from the Ts formula. Correlated inputs mean SRC bars are conditional regression weights, not additive shares of variance. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 4.2</strong> - LHS sensitivity of effective slip tendency: signed SRC bars are shown beside the SRC/PRCC table. This population analysis uses 1,000 paired realizations, not 21,000 independent observations. Fault dip and principal stresses dominate this example. Friction and cohesion are not ranked because they are absent from the Ts formula. Correlated inputs mean SRC bars are conditional regression weights, not additive shares of variance. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
                 </figure>
                 <!-- uncertainty-visual:lhs-sensitivity:end -->
 
@@ -387,7 +387,7 @@ Var[X] = σ² · [ 1 + (α·φ(α) − β·φ(β))/Z − ((φ(α) − φ(β))/Z)
 <div class="note-box">
     <strong>What passing the moments through directly did:</strong> a cohesion entered as mean 2.0 MPa,
     SD 3.0 MPa with a lower bound of 0 was actually sampled with mean <strong>3.2821</strong> MPa,
-    SD 2.1891 MPa — the mean <strong>64% above</strong> the value typed into the table. The bias grows as the
+    SD 2.1891 MPa - the mean <strong>64% above</strong> the value typed into the table. The bias grows as the
     requested mean approaches a bound relative to the spread, so the most tightly bounded inputs (cohesion
     and pore pressure near zero, friction near 0 or 1) were the worst affected.
 </div>
@@ -443,8 +443,8 @@ Var[X] = σ² · [ 1 + (α·φ(α) − β·φ(β))/Z − ((φ(α) − φ(β))/Z)
 </tbody></table>
 <div class="note-box">
     <strong>The remap permutes inputs, not geometry.</strong> <code>calculate_fault_stability</code> hard-codes
-    one geometric assignment — its first argument onto the horizontal axis parallel to SHmax, its second onto
-    the other horizontal axis, its third onto the vertical — and does not infer a regime. Inside the
+    one geometric assignment - its first argument onto the horizontal axis parallel to SHmax, its second onto
+    the other horizontal axis, its third onto the vertical - and does not infer a regime. Inside the
     calculator the argument names therefore denote <em>slots</em>, not the global maximum and minimum;
     only the reverse/thrust case preserves both identities. The displayed and exported ensemble always keeps
     the sampled σ1 &gt; σ2 &gt; σ3 columns. Unrecognised regime settings raise a validation error.
@@ -456,8 +456,8 @@ Var[X] = σ² · [ 1 + (α·φ(α) − β·φ(β))/Z − ((φ(α) − φ(β))/Z)
 <h3 id="5.5">5.5 Fault-stability equations</h3>
 <p>
     For every realization, the downward-directed unit normal (pole) of the fault plane is constructed from
-    strike and dip in an (East, North, Up) frame under the right-hand rule — dip direction = strike + 90°, so
-    the pole trends strike − 90° and plunges 90° − dip — and then projected onto the horizontal principal
+    strike and dip in an (East, North, Up) frame under the right-hand rule - dip direction = strike + 90°, so
+    the pole trends strike − 90° and plunges 90° − dip - and then projected onto the horizontal principal
     axes defined by the SHmax azimuth:
 </p>
 <div class="code-window">
@@ -473,12 +473,12 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 </div>
 <div class="note-box">
     <strong>Why the signs matter even though the scalars did not change.</strong> The projection uses the fact
-    that a unit vector at azimuth A is (sin A, cos A) in (East, North). The previously used pair — with the
-    sine and cosine of the strike exchanged in <em>n</em>, and the two horizontal projections swapped —
+    that a unit vector at azimuth A is (sin A, cos A) in (East, North). The previously used pair - with the
+    sine and cosine of the strike exchanged in <em>n</em>, and the two horizontal projections swapped -
     describes a left-hand-rule plane whose pole trends −strike, and projects onto azimuth 90° − SHmax. It
     reproduces σn, τ and Ts to within <strong>2.3 × 10<sup>−15</sup></strong>, because only <em>squared</em>
     direction cosines enter those scalars and one principal axis is vertical. Every <em>signed</em> use of the
-    normal — the pole stereonet, the slip direction, the rake — was nevertheless wrong, which is why the
+    normal - the pole stereonet, the slip direction, the rake - was nevertheless wrong, which is why the
     convention is fixed here and independently cross-checked against a full stress tensor
     (<a href="#8.4">Section 8.4</a>).
 </div>
@@ -486,7 +486,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <tbody><tr><th>Metric</th><th>Formula</th><th>Interpretation</th></tr>
 <tr><td>Slip Tendency (Ts)</td><td>Ts = τ / σ<sub>used</sub></td><td>Ratio of resolved shear to normal stress; a plane is expected to slip as Ts approaches μ <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>.</td></tr>
 <tr><td>Dilation Tendency (Td)</td><td>Td = (σ1<sub>used</sub> − σ<sub>used</sub>) / (σ1<sub>used</sub> − σ3<sub>used</sub>)</td><td>Normalized tendency for extensional dilation/opening <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>. Evaluated from the <em>unpermuted</em> sampled σ1 and σ3 (both reduced by Pp when the effective-stress switch is on), so it is a property of the stress state rather than of the calculator's slot assignment.</td></tr>
-<tr><td>Fracture Susceptibility (Sf)</td><td>Sf = σ′<sub>n</sub> − (τ − C0) / μ = (σ<sub>n</sub> − Pp) − (τ − C0) / μ</td><td>The <em>sustainable pore-pressure increase</em> before the fault reaches the Coulomb criterion, in MPa <a class="cite" href="#ref-mildren2002">(Mildren et al., 2002;</a> <a class="cite" href="#ref-streit2004">Streit and Hillis, 2004)</a>. Always on effective normal stress — see below.</td></tr>
+<tr><td>Fracture Susceptibility (Sf)</td><td>Sf = σ′<sub>n</sub> − (τ − C0) / μ = (σ<sub>n</sub> − Pp) − (τ − C0) / μ</td><td>The <em>sustainable pore-pressure increase</em> before the fault reaches the Coulomb criterion, in MPa <a class="cite" href="#ref-mildren2002">(Mildren et al., 2002;</a> <a class="cite" href="#ref-streit2004">Streit and Hillis, 2004)</a>. Always on effective normal stress - see below.</td></tr>
 <tr><td>Coulomb Failure Index (Fsi)</td><td>Fsi = τ / (C0 + μ(σ<sub>n</sub> − Pp))</td><td>Fsi ≥ 1 indicates predicted shear failure on the linear Mohr–Coulomb envelope <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007, ch. 4)</a>.</td></tr>
 </tbody></table>
 <p>
@@ -503,7 +503,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
     σ′<sub>n</sub> <a class="cite" href="#ref-mildren2002">(Mildren, Hillis and Kaldi, 2002;</a>
     <a class="cite" href="#ref-streit2004">Streit and Hillis, 2004)</a>. There is no total-stress form of it. When Sf was allowed to follow the switch, the
     default total-stress mode dropped Pp entirely and the reported margin became statistically independent of
-    pore pressure — measured correlation <strong>−0.005168</strong> with an SRC of <strong>−0.0005</strong>,
+    pore pressure - measured correlation <strong>−0.005168</strong> with an SRC of <strong>−0.0005</strong>,
     i.e. the one control an operator can actually manipulate registered as having no influence on the metric
     designed to constrain it. Sf is undefined (NaN) when σ′<sub>n</sub> ≤ 0 or μ ≤ 0.
 </div>
@@ -519,8 +519,8 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 </div>
 <div class="note-box">
     <strong>Why the third state is necessary.</strong> In IEEE-754 arithmetic <code>np.nan &lt;= 0</code> is
-    <code>False</code>, so a plain comparison silently reclassifies every non-evaluable realization — tensile
-    effective normal stress, zero or negative friction — as "did not fail". Probability of failure, computed as
+    <code>False</code>, so a plain comparison silently reclassifies every non-evaluable realization - tensile
+    effective normal stress, zero or negative friction - as "did not fail". Probability of failure, computed as
     a mean over the flag, is then biased <em>downwards</em>: the unsafe direction. With the nullable dtype
     those rows are excluded from the denominator instead of counted as successes.
 </div>
@@ -546,21 +546,21 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
     <strong>Why the collapse is not cosmetic.</strong> Every fault in a realization is evaluated on the same
     sampled stress state, so the nine input columns repeat identically within a realization and only the target
     varies across its faults. Fitting the un-aggregated rows replicates each input vector n<sub>faults</sub>
-    times and folds purely within-realization scatter — variation no input can explain, since the inputs are
-    constant across it — into a model whose unit of observation is really the realization, inflating the
+    times and folds purely within-realization scatter - variation no input can explain, since the inputs are
+    constant across it - into a model whose unit of observation is really the realization, inflating the
     apparent sample size and deflating R² <a class="cite" href="#ref-efron1993">(Efron and Tibshirani, 1993, ch. 8;</a>
     <a class="cite" href="#ref-field2007">Field and Welsh, 2007)</a>. The
     sidebar therefore reports paired samples (realizations), not rows.
 </div>
 <p>
-    Squared SRCs partition the output variance — that is, they satisfy <strong>ΣSRC² = R²</strong> and may be
-    read as variance shares — <em>only</em> when the inputs are mutually uncorrelated and the response is
+    Squared SRCs partition the output variance - that is, they satisfy <strong>ΣSRC² = R²</strong> and may be
+    read as variance shares - <em>only</em> when the inputs are mutually uncorrelated and the response is
     linear in them <a class="cite" href="#ref-iman1988">(Iman and Helton, 1988;</a>
     <a class="cite" href="#ref-saltelli2008">Saltelli et al., 2008, ch. 1;</a>
     <a class="cite" href="#ref-marino2008">Marino et al., 2008, sec. 2)</a>. Neither
     condition is guaranteed here: the order-conditioned sampling of <a href="#5.4">Section 5.4</a> can draw σ1,
-    σ2 and σ3 with strong mutual correlation. The module therefore reports three diagnostics with every run —
-    <strong>model R²</strong>, <strong>ΣSRC²</strong>, and the <strong>largest |r| between inputs</strong> —
+    σ2 and σ3 with strong mutual correlation. The module therefore reports three diagnostics with every run -
+    <strong>model R²</strong>, <strong>ΣSRC²</strong>, and the <strong>largest |r| between inputs</strong> -
     and adds a warning when |r| &gt; 0.1 and |ΣSRC² − R²| &gt; 0.05 (read the SRCs as conditional regression
     weights and rank with PRCC instead), or when R² &lt; 0.6 (the response is not well described by a linear
     model).
@@ -568,7 +568,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <div class="note-box">
     <strong>The measured case this guards against.</strong> On a correlated-stress run the pairwise input
     correlations reached 0.7977, 0.6027 and 0.7529, and ΣSRC² reached <strong>1.6294</strong> against an R² of
-    <strong>0.9513</strong> — the squared coefficients summed to 171% of the variance they were being read as
+    <strong>0.9513</strong> - the squared coefficients summed to 171% of the variance they were being read as
     dividing up. With none of the three numbers displayed, that tornado chart was indistinguishable on screen
     from a valid variance decomposition.
 </div>
@@ -585,24 +585,24 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <p>
     Strike (period 180°, axial) and the SHmax azimuth (period 360°, directional) wrap, so neither has a
     meaningful arithmetic mean or standard deviation. When one of them is the displayed variable, the location
-    and spread are computed on the circle instead — the mean resultant vector of the angles mapped onto the
+    and spread are computed on the circle instead - the mean resultant vector of the angles mapped onto the
     full circle, with mean = atan2(S, C) and s.d. = √(−2·ln R), scaled back by period/360°
     <a class="cite" href="#ref-mardia2000">(Mardia and Jupp, 2000, sec. 2.2.1, 2.3.2 and 2.3.4;</a>
     <a class="cite" href="#ref-fisher1993">Fisher, 1993, sec. 2.3.1)</a>. The P10/mean/P90 overlay on those two inputs
     is likewise taken on the angular residual about the circular mean, and a band that straddles the wrap point
     is drawn as the two arcs it actually occupies.
     Measured on a von Mises sample centred on a true strike of
-    0.04°, the linear arithmetic mean read <strong>89.89°</strong> — the perpendicular orientation; an SHmax
+    0.04°, the linear arithmetic mean read <strong>89.89°</strong> - the perpendicular orientation; an SHmax
     azimuth concentrated on 359.98° read <strong>180.28°</strong>. Dip is a plunge confined to 0–90° and does
     not wrap, so it keeps the linear summary.
 </p>
 <div class="note-box">
     <strong>The s/√n interval assumes independent, identically distributed rows.</strong> Neither holds exactly
-    for an LHS ensemble pooled across faults: the design is deliberately stratified rather than independent
+    for an LHS ensemble pooled across faults: the design is stratified rather than independent
     (which is what makes it more efficient than plain Monte Carlo), and in a multi-fault run every fault of a
     realization shares one stress state, so rows come in correlated clusters. The card interval is therefore a
-    quick indication of precision, not a calibrated bound. Where a standard error is used to make a decision —
-    the convergence test of <a href="#8.4">Section 8.4</a> — it comes from a bootstrap that resamples whole
+    quick indication of precision, not a calibrated bound. Where a standard error is used to make a decision -
+    the convergence test of <a href="#8.4">Section 8.4</a> - it comes from a bootstrap that resamples whole
     realizations rather than from this formula.
 </div>
 
@@ -683,8 +683,8 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <p>
     SRC and PRCC populate the numeric sensitivity table and tornado chart. The tornado can be sorted
     by ascending or descending absolute magnitude or left in input-declaration order. The sidebar note beneath
-    the table always carries the three diagnostics of <a href="#5.6">Section 5.6</a> — model R², ΣSRC², and the
-    largest |r| between inputs — together with the number of paired samples the fit used.
+    the table always carries the three diagnostics of <a href="#5.6">Section 5.6</a> - model R², ΣSRC², and the
+    largest |r| between inputs - together with the number of paired samples the fit used.
 </p>
 
 <h3 id="8.3">8.3 Fault-level quantile envelopes</h3>
@@ -701,14 +701,14 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> — Native LHS Fault-Level Uncertainty Envelopes: blue bands show P10–P90 and red markers show P50 for each fault. Fault Index is the plot&#x27;s sequential index, not the original Excel fault ID or a spatial coordinate. Green lines are the application&#x27;s metric-specific reference thresholds, not a common probability cutoff. The final panel shows the native probable-behaviour classification; all displayed points are Moderately Stable. A stable summary or central band does not exclude rare failures in the distribution tails. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> - Native LHS Fault-Level Uncertainty Envelopes: blue bands show P10–P90 and red markers show P50 for each fault. Fault Index is the plot&#x27;s sequential index, not the original Excel fault ID or a spatial coordinate. Green lines are the application&#x27;s metric-specific reference thresholds, not a common probability cutoff. The final panel shows the native probable-behaviour classification; all displayed points are Moderately Stable. A stable summary or central band does not exclude rare failures in the distribution tails. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
                 </figure>
                 <!-- uncertainty-visual:lhs-envelopes:end -->
 
 <h3 id="8.4">8.4 Validation diagnostics</h3>
 <table>
 <tbody><tr><th>Check</th><th>Method</th><th>Pass criterion</th></tr>
-<tr><td>Nested convergence</td><td>Progressively larger nested subsets are evaluated for Ts mean/P50/P90, Sf mean and failure probability. Each checkpoint carries a bootstrap standard error alongside its estimate.</td><td><strong>Both</strong> conditions, per metric: <em>precision</em> — 1.96 × SEM at the largest level within 2% of the final value (1 percentage point for failure probability); and <em>stability</em> — the last <strong>two</strong> successive increments both within the same tolerance. Fewer than two levels, or a non-finite SEM, fails.</td></tr>
+<tr><td>Nested convergence</td><td>Progressively larger nested subsets are evaluated for Ts mean/P50/P90, Sf mean and failure probability. Each checkpoint carries a bootstrap standard error alongside its estimate.</td><td><strong>Both</strong> conditions, per metric: <em>precision</em> - 1.96 × SEM at the largest level within 2% of the final value (1 percentage point for failure probability); and <em>stability</em> - the last <strong>two</strong> successive increments both within the same tolerance. Fewer than two levels, or a non-finite SEM, fails.</td></tr>
 <tr><td>Analytical benchmarks</td><td>Principal-axis edge cases are checked against analytically expected values, including Sf on effective normal stress.</td><td>Absolute tolerance 1×10<sup>−10</sup>.</td></tr>
 <tr><td>Independent tensor reference</td><td>Vectorized results are compared with a separate per-row implementation that builds the full stress tensor σ = R·diag(σ1,σ2,σ3)·R<sup>T</sup>, forms the traction t = σ·n, and takes σn = n·t and τ = ‖t − σn·n‖.</td><td>Maximum absolute difference ≤1×10<sup>−10</sup>.</td></tr>
 </tbody></table>
@@ -718,9 +718,9 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
     On heavy-tailed synthetic ensembles (Pareto Ts, normal Sf, 40 runs per size) the old final-increment-only
     rule "passed" 10 of 40 runs at 512 realizations, and <strong>8 of those 10 were still more than 2% away</strong>
     from a 400,000-realization reference; the true remaining error reached <strong>1.9×</strong> the increment
-    that had been inspected. The precision condition supplies the missing piece — a Monte&nbsp;Carlo standard
+    that had been inspected. The precision condition supplies the missing piece - a Monte&nbsp;Carlo standard
     error is the actual measure of sampling precision <a class="cite" href="#ref-helton2003">(Helton and Davis, 2003;</a>
-    <a class="cite" href="#ref-saltelli2008">Saltelli et al., 2008, ch. 2)</a> —
+    <a class="cite" href="#ref-saltelli2008">Saltelli et al., 2008, ch. 2)</a> -
     while the two-increment stability requirement is the standard successive-refinement check
     <a class="cite" href="#ref-roache1998">(Roache, 1998, ch. 5)</a>.
 </p>
@@ -735,7 +735,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
     reduces to the ordinary bootstrap.
 </p>
 <p>
-    <strong>The reference is deliberately built a different way.</strong> The vectorized path uses squared
+    <strong>The reference is implemented independently.</strong> The vectorized path uses squared
     direction cosines, and that shortcut is exactly what concealed the pole-convention error of
     <a href="#5.5">Section 5.5</a>; a reference sharing the same algebra could not have detected it. The tensor
     path also computes Sf unconditionally on effective normal stress, matching the calculator. When the
@@ -750,8 +750,8 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <div class="note-box">
     <strong>Interpretation of convergence:</strong> a passed convergence check indicates numerical stability
     and adequate sampling precision of the five reported summary statistics at the selected sample size. It does
-    not extend to every downstream statistic — an extreme tail percentile or a per-fault probability may need
-    considerably more realizations — and it does not prove that the assumed input distributions, means,
+    not extend to every downstream statistic - an extreme tail percentile or a per-fault probability may need
+    considerably more realizations - and it does not prove that the assumed input distributions, means,
     standard deviations or physical model are correct.
 </div>
 
@@ -763,7 +763,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 8.2</strong> — LHS Validation &amp; Export after 1,000 samples per fault. The analytical benchmarks (2/2) and scalar reference pass, but convergence is Not yet converged: the Ts mean&#x27;s relative increment is about 2.12%, above the 2% criterion. Increase SAMPLES and rerun before treating the estimates as converged. The preview contains 21,000 rows with 19 fields; only the first page and left-hand columns are visible. Export Excel/CSV retains the full results and validation metadata.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 8.2</strong> - LHS Validation &amp; Export after 1,000 samples per fault. The analytical benchmarks (2/2) and scalar reference pass, but convergence is Not yet converged: the Ts mean&#x27;s relative increment is about 2.12%, above the 2% criterion. Increase SAMPLES and rerun before treating the estimates as converged. The preview contains 21,000 rows with 19 fields; only the first page and left-hand columns are visible. Export Excel/CSV retains the full results and validation metadata.</figcaption>
                 </figure>
                 <!-- uncertainty-visual:lhs-validation:end -->
 
@@ -806,7 +806,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 9.1</strong> — LHS Spatial Probability Map in Point Mode, joining the 21 fault IDs to the X/Y coordinates in the same Excel workbook; both coordinate units are metres. Colours show per-fault P(Fsi ≥ 1) as a fraction, not a percentage. The upper colour-scale value 0.001 corresponds to 0.1%. These are sampled estimates at fault locations, not an interpolated probability surface; zero observed failures does not prove zero risk. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 9.1</strong> - LHS Spatial Probability Map in Point Mode, joining the 21 fault IDs to the X/Y coordinates in the same Excel workbook; both coordinate units are metres. Colours show per-fault P(Fsi ≥ 1) as a fraction, not a percentage. The upper colour-scale value 0.001 corresponds to 0.1%. These are sampled estimates at fault locations, not an interpolated probability surface; zero observed failures does not prove zero risk. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
                 </figure>
                 <!-- uncertainty-visual:lhs-spatial:end -->
 
@@ -844,7 +844,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 9.2</strong> — Native LHS Response Metric Distributions layout. Each column pairs a histogram (top) with an empirical cumulative distribution in percent (bottom) for Ts, Td, Sf, or Fsi across 21,000 fault-realization rows. Red dashed lines mark sample means; Sf is in MPa and the other metrics are dimensionless. The wider native export keeps all eight panel titles readable; use Enlarge to inspect labels. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 9.2</strong> - Native LHS Response Metric Distributions layout. Each column pairs a histogram (top) with an empirical cumulative distribution in percent (bottom) for Ts, Td, Sf, or Fsi across 21,000 fault-realization rows. Red dashed lines mark sample means; Sf is in MPa and the other metrics are dimensionless. The wider native export keeps all eight panel titles readable; use Enlarge to inspect labels. This 1,000-sample LHS example is not yet converged; increase SAMPLES and review validation before drawing conclusions.</figcaption>
                 </figure>
                 <!-- uncertainty-visual:lhs-responses-wide:end -->
 
@@ -1017,7 +1017,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
     <li>The stability model assumes planar faults with one strike/dip and does not model curvature, roughness or heterogeneous strength along a single fault.</li>
     <li>Cohesion, friction and pore pressure are spatially uniform per fault or population; depth-dependent and spatially varying property models are not implemented.</li>
     <li>Convergence checks combine a bootstrap precision bound with a two-increment stability test on five named metrics (<a href="#8.4">Section 8.4</a>); they are a practical stopping rule for those statistics, not a formal confidence statement about every derived quantity.</li>
-    <li>SRC/PRCC can under-represent strongly non-monotonic input-output relationships, and squared SRCs are a variance decomposition only when the inputs are uncorrelated and the response is linear — read the reported R², ΣSRC² and largest input |r| alongside the tornado chart.</li>
+    <li>SRC/PRCC can under-represent strongly non-monotonic input-output relationships, and squared SRCs are a variance decomposition only when the inputs are uncorrelated and the response is linear - read the reported R², ΣSRC² and largest input |r| alongside the tornado chart.</li>
     <li>Fracture susceptibility is always computed on effective normal stress and is exempt from the Effective-Stress switch, because a sustainable pore-pressure increase has no total-stress form; it is undefined where σ′<sub>n</sub> ≤ 0 or μ ≤ 0, and those realizations are excluded from the failure probability rather than counted as non-failures.</li>
     <li>Stress regimes are realised by permuting which sampled magnitude enters each slot of a fixed geometry (<a href="#5.4">Section 5.4</a>), not by re-deriving the geometry; unrecognised regime settings raise a validation error.</li>
     <li>A truncated normal cannot reach every (mean, SD) pair: its SD ceiling is (b − a)/√12 on a finite range (lower away from the midpoint), and SD/mean &lt; 1 on [0, ∞). Consider Lognormal or Gamma for positive unbounded inputs, or Beta or a feasible Uniform law for friction on [0,1]; changing the law does not remove its support constraints.</li>
@@ -1061,7 +1061,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
     <li id="ref-efron1993">Efron, B., &amp; Tibshirani, R. J. (1993). <em>An Introduction to the Bootstrap</em>. Chapman &amp; Hall. <a href="https://doi.org/10.1007/978-1-4899-4541-9" target="_blank" rel="noopener">https://doi.org/10.1007/978-1-4899-4541-9</a> (Ch. 8: bootstrapping clustered and non-iid data.)</li>
     <li id="ref-field2007">Field, C. A., &amp; Welsh, A. H. (2007). Bootstrapping clustered data. <em>Journal of the Royal Statistical Society: Series B</em>, 69(3), 369–390. <a href="https://doi.org/10.1111/j.1467-9868.2007.00593.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.1467-9868.2007.00593.x</a></li>
     <li id="ref-helton2003">Helton, J. C., &amp; Davis, F. J. (2003). Latin hypercube sampling and the propagation of uncertainty in analyses of complex systems. <em>Reliability Engineering &amp; System Safety</em>, 81(1), 23–69. <a href="https://doi.org/10.1016/S0951-8320(03)00058-9" target="_blank" rel="noopener">https://doi.org/10.1016/S0951-8320(03)00058-9</a></li>
-    <li id="ref-iman1982">Iman, R. L., &amp; Conover, W. J. (1982). A distribution-free approach to inducing rank correlation among input variables. <em>Communications in Statistics — Simulation and Computation</em>, 11(3), 311–334. <a href="https://doi.org/10.1080/03610918208812265" target="_blank" rel="noopener">https://doi.org/10.1080/03610918208812265</a></li>
+    <li id="ref-iman1982">Iman, R. L., &amp; Conover, W. J. (1982). A distribution-free approach to inducing rank correlation among input variables. <em>Communications in Statistics - Simulation and Computation</em>, 11(3), 311–334. <a href="https://doi.org/10.1080/03610918208812265" target="_blank" rel="noopener">https://doi.org/10.1080/03610918208812265</a></li>
     <li id="ref-iman1988">Iman, R. L., &amp; Helton, J. C. (1988). An investigation of uncertainty and sensitivity analysis techniques for computer models. <em>Risk Analysis</em>, 8(1), 71–90. <a href="https://doi.org/10.1111/j.1539-6924.1988.tb01155.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.1539-6924.1988.tb01155.x</a></li>
     <li id="ref-marino2008">Marino, S., Hogue, I. B., Ray, C. J., &amp; Kirschner, D. E. (2008). A methodology for performing global uncertainty and sensitivity analysis in systems biology. <em>Journal of Theoretical Biology</em>, 254(1), 178–196. <a href="https://doi.org/10.1016/j.jtbi.2008.04.011" target="_blank" rel="noopener">https://doi.org/10.1016/j.jtbi.2008.04.011</a></li>
     <li id="ref-mckay1979">McKay, M. D., Beckman, R. J., &amp; Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. <em>Technometrics</em>, 21(2), 239–245. <a href="https://doi.org/10.2307/1268522" target="_blank" rel="noopener">https://doi.org/10.2307/1268522</a></li>

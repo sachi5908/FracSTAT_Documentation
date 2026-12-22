@@ -47,7 +47,7 @@
                     This module digitizes the classical field scanline survey: a straight scanline is laid across
                     an outcrop and the fractures crossing it are logged together with their spacing, orientation,
                     and length, yielding a one-dimensional statistical sample of an otherwise two-dimensional
-                    fracture network — the basis of fracture-intensity metrics such as P10, P21, and P20
+                    fracture network - the basis of fracture-intensity metrics such as P10, P21, and P20
                     <a class="cite" href="#ref-priest1993">(Priest, 1993;</a>
                     <a class="cite" href="#ref-dershowitz1992">Dershowitz and Herda, 1992)</a>. The module
                     operates exclusively within the Static Analyzer workspace, performing purely geometric analysis
@@ -80,7 +80,7 @@
                 <p>
                     Once a fracture-trace map has been imported into the Static Analyzer (via an SVG trace file or a
                     spatial Excel/CSV coordinate table), the user positions a two-point reference line anywhere
-                    across the mapped area — either by typing coordinates or by clicking directly on the map — and
+                    across the mapped area - either by typing coordinates or by clicking directly on the map - and
                     the module computes, for every fracture segment or trace that the reference line crosses or
                     lies near:
                 </p>
@@ -102,9 +102,9 @@
                 <!-- ================================================= -->
                 <h2 id="position">1. Position within the FracSTAT Architecture</h2>
                 <p>
-                    FracSTAT is organised into two principal analytical workspaces — the Static Analyzer (geometric
+                    FracSTAT is organised into two principal analytical workspaces - the Static Analyzer (geometric
                     fracture-network characterisation) and the Dynamic Analyzer (stress-based slip/dilation tendency
-                    analysis) — plus a placeholder Uncertainty Analyzer workspace. The Static Analyzer itself is a
+                    analysis) - plus a placeholder Uncertainty Analyzer workspace. The Static Analyzer itself is a
                     tabbed workspace comprising nine tabs: Fracture Map, Histogram, CDF, Rose Plot, Stereonet Plot,
                     Connectivity, Intensity &amp; Density, Profile Cross-section, and Results.
                 </p>
@@ -120,7 +120,7 @@
                     <tbody><tr><th>Attribute</th><th>Role in the Profile Cross-section module</th></tr>
                     <tr><td><code>self.results</code></td><td>Master per-segment geometry/attribute table (X1, Y1, X2, Y2, Length_m, StrikeDeg, Trace, Segment, ID …) shared by every Static Analyzer tab.</td></tr>
                     <tr><td><code>self._static_map_unit_var</code></td><td>Currently selected display unit (m, cm, mm, km); used to label every distance axis and statistic in this module.</td></tr>
-                    <tr><td><code>self.graph_fig</code> / <code>self.graph_map_ax</code> / <code>self.graph_plot_ax</code></td><td>The Matplotlib Figure and its two subplots — the reference-line map (left) and the derived cross-section plot (right).</td></tr>
+                    <tr><td><code>self.graph_fig</code> / <code>self.graph_map_ax</code> / <code>self.graph_plot_ax</code></td><td>The Matplotlib Figure and its two subplots - the reference-line map (left) and the derived cross-section plot (right).</td></tr>
                     <tr><td><code>self.graph_canvas</code></td><td>The Qt/Matplotlib canvas embedding the Figure and receiving mouse-click events for interactive endpoint selection.</td></tr>
                 </tbody></table>
                 <p>
@@ -137,7 +137,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 1.1</strong> — Static Analyzer tab bar showing the Profile Cross-section tab in context alongside the Fracture Map, Histogram, CDF, Rose Plot, Stereonet Plot, Connectivity, Intensity &amp; Density, and Results tabs.</span>
+                    <span class="ph-caption"><strong>Figure 1.1</strong> - Static Analyzer tab bar showing the Profile Cross-section tab in context alongside the Fracture Map, Histogram, CDF, Rose Plot, Stereonet Plot, Connectivity, Intensity &amp; Density, and Results tabs.</span>
                 </figure>
 
                 <!-- ================================================= -->
@@ -145,22 +145,22 @@
                 <p>
                     The Profile Cross-section tab is divided into three regions arranged left to right: a tabbed
                     sidebar ("Info" and "Settings" sub-tabs) hosting all analysis and appearance controls, a plot
-                    card containing two side-by-side Matplotlib axes — the reference-line map on the left and the
-                    derived output plot on the right — and a toolbar above the plot card offering a descriptive
+                    card containing two side-by-side Matplotlib axes - the reference-line map on the left and the
+                    derived output plot on the right - and a toolbar above the plot card offering a descriptive
                     label and a Save Image button.
                 </p>
 
-                <h3 id="2.1">2.1 Left Sidebar — Info Tab</h3>
+                <h3 id="2.1">2.1 Left Sidebar - Info Tab</h3>
                 <p>The Info tab is the primary analysis-configuration panel and is organised into four stacked cards:</p>
                 <ul>
-                    <li><strong>Distance ALONG the line</strong> — five checkboxes selecting which along-line attributes to compute and plot, plus a numeric field controlling the number of circular scan windows used for the intensity/density calculation.</li>
-                    <li><strong>Distance FROM the line</strong> — three checkboxes selecting which perpendicular-offset attributes to compute and plot.</li>
-                    <li><strong>Plot Options</strong> — a single checkbox controlling whether output series are connected by a line.</li>
-                    <li><strong>Line End Points</strong> — four numeric entries (X1, Y1, X2, Y2) defining the reference line, an interactive "Select end points" button for on-map digitizing, and a live status label.</li>
+                    <li><strong>Distance ALONG the line</strong> - five checkboxes selecting which along-line attributes to compute and plot, plus a numeric field controlling the number of circular scan windows used for the intensity/density calculation.</li>
+                    <li><strong>Distance FROM the line</strong> - three checkboxes selecting which perpendicular-offset attributes to compute and plot.</li>
+                    <li><strong>Plot Options</strong> - a single checkbox controlling whether output series are connected by a line.</li>
+                    <li><strong>Line End Points</strong> - four numeric entries (X1, Y1, X2, Y2) defining the reference line, an interactive "Select end points" button for on-map digitizing, and a live status label.</li>
                 </ul>
                 <p>An <strong>Update Graphs</strong> button at the foot of the Info tab forces an immediate redraw using whatever combination of checkboxes and coordinates is currently set.</p>
 
-                <h3 id="2.2">2.2 Left Sidebar — Settings Tab</h3>
+                <h3 id="2.2">2.2 Left Sidebar - Settings Tab</h3>
                 <p>
                     The Settings tab controls the cosmetic appearance of both the map and the output plot: a custom
                     title override, independent legend-position selectors for the map and the output plot, numeric
@@ -190,7 +190,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.1</strong> — Full Profile Cross-section tab layout: tabbed Info/Settings sidebar (left), fracture map with scan line (centre), and derived cross-section plot (right).</span>
+                    <span class="ph-caption"><strong>Figure 2.1</strong> - Full Profile Cross-section tab layout: tabbed Info/Settings sidebar (left), fracture map with scan line (centre), and derived cross-section plot (right).</span>
                 </figure>
 
                 
@@ -215,8 +215,8 @@
                 <p>
                     If the currently loaded dataset originates from an orientation-only spreadsheet format (legacy
                     Strike/Dip fracture-plane tables or Trend/Plunge pole tables) that carries no genuine spatial
-                    coordinates, the module detects this condition — using the same <code>_has_map_geometry</code>
-                    flag consulted by the Fracture Map, Connectivity, and Intensity &amp; Density tabs — and displays
+                    coordinates, the module detects this condition - using the same <code>_has_map_geometry</code>
+                    flag consulted by the Fracture Map, Connectivity, and Intensity &amp; Density tabs - and displays
                     an explanatory empty-state message instructing the user to load an SVG or a spatial Excel/CSV
                     file with X1, Y1, X2, Y2 columns, rather than attempting a meaningless synthetic-geometry plot.
                 </p>
@@ -268,7 +268,7 @@
                     silently keeping its old numeric value in the new unit.
                 </div>
 
-                <h3 id="4.4">4.4 Settings Tab — Display and Appearance</h3>
+                <h3 id="4.4">4.4 Settings Tab - Display and Appearance</h3>
                 <table>
                     <tbody><tr><th>Control</th><th>Type</th><th>Effect</th></tr>
                     <tr><td>Custom title (blank = auto)</td><td>Text entry</td><td>Overrides the automatically generated titles of both the map ("Selected Scan Line") and the output plot ("Selected Graphs") with a single user-supplied string.</td></tr>
@@ -286,16 +286,16 @@
                     <tr><td>Enable custom dimensions</td><td>Checkbox</td><td><code>graph_use_custom_size_var</code>, default off. When checked, enables the four Plot Dimensions entry fields below and applies them on the next redraw; when unchecked, the fields are disabled (greyed out) and both subplots instead use Matplotlib's normal automatic subplot layout.</td></tr>
                     <tr><td>Map (W x H)</td><td>Numeric entries (px)</td><td>Explicit pixel width and height for the map subplot (<code>graph_map_w_var</code> / <code>graph_map_h_var</code>), applied only while "Enable custom dimensions" is checked. Together with the Graph dimensions below, these directly set each subplot's Matplotlib <code>set_position()</code> rectangle (computed from the figure's pixel size), giving pixel‑exact control over subplot size that the default automatic layout cannot offer.</td></tr>
                     <tr><td>Graph (W x H)</td><td>Numeric entries (px)</td><td>Explicit pixel width and height for the output-plot subplot (<code>graph_plot_w_var</code> / <code>graph_plot_h_var</code>), applied only while "Enable custom dimensions" is checked.</td></tr>
-                    <tr><td>Show scale</td><td>Checkbox</td><td><code>graph_show_scale_var</code>, default off. Toggles a data‑accurate scale bar in the lower‑right corner of the map subplot — see <a href="#9.4">Section 9.4</a>.</td></tr>
+                    <tr><td>Show scale</td><td>Checkbox</td><td><code>graph_show_scale_var</code>, default off. Toggles a data‑accurate scale bar in the lower‑right corner of the map subplot - see <a href="#9.4">Section 9.4</a>.</td></tr>
                     <tr><td>Scale colour</td><td>Colour picker</td><td><code>graph_color_scale</code>, default #1F2933. Colour used to draw the scale bar (and its label/ticks).</td></tr>
-                    <tr><td>Scale style</td><td>Dropdown</td><td><code>graph_scale_style_var</code>, default "Solid bar". Chooses how the scale bar is rendered — Solid bar (single filled block), Segmented bar (alternating filled/unfilled quarters), or Ticked line (a plain line with end ticks and no fill).</td></tr>
+                    <tr><td>Scale style</td><td>Dropdown</td><td><code>graph_scale_style_var</code>, default "Solid bar". Chooses how the scale bar is rendered - Solid bar (single filled block), Segmented bar (alternating filled/unfilled quarters), or Ticked line (a plain line with end ticks and no fill).</td></tr>
                     <tr><td>Show real photo behind map</td><td>Checkbox</td><td>Enables a calibrated background raster image beneath the fracture traces on the map subplot (see <a href="#10.2">Section 10.2</a>).</td></tr>
                     <tr><td>Change Image…</td><td>Button</td><td>Opens a file-selection dialog to choose or replace the background photograph.</td></tr>
                     <tr><td>Image opacity (0–1)</td><td>Numeric entry</td><td>Alpha blending value applied to the background photograph.</td></tr>
-                    <tr><td>Reset Defaults</td><td>Button</td><td>Restores every setting in this tab — title, legend positions, widths, all seven colours, the scale-bar toggle/style, the background-image toggle/path/opacity, and the custom plot-dimensions toggle/values — to its factory default via a full reinitialisation of the tab's settings (<code>_init_graph_settings()</code>), then rebuilds the Settings tab UI and redraws.</td></tr>
+                    <tr><td>Reset Defaults</td><td>Button</td><td>Restores every setting in this tab - title, legend positions, widths, all seven colours, the scale-bar toggle/style, the background-image toggle/path/opacity, and the custom plot-dimensions toggle/values - to its factory default via a full reinitialisation of the tab's settings (<code>_init_graph_settings()</code>), then rebuilds the Settings tab UI and redraws.</td></tr>
                 </tbody></table>
                 <div class="tip-box">
-                    <strong>Tip:</strong> all numeric colour and width fields fail safely — an invalid entry (non-numeric text, or a malformed hex colour) is silently replaced by the previously valid default rather than raising an error, so a mistyped value can never crash the redraw.
+                    <strong>Tip:</strong> all numeric colour and width fields fail safely - an invalid entry (non-numeric text, or a malformed hex colour) is silently replaced by the previously valid default rather than raising an error, so a mistyped value can never crash the redraw.
                 </div>
 
                 <!-- ================================================= -->
@@ -337,7 +337,7 @@ D = (x₁−x₂)(y₃−y₄) − (y₁−y₂)(x₃−x₄)</div>
 
                 <h3 id="5.3">5.3 Signed Perpendicular Distance (Distance From)</h3>
                 <p>
-                    For a point (x, y) — typically a segment or trace midpoint — its signed perpendicular distance
+                    For a point (x, y) - typically a segment or trace midpoint - its signed perpendicular distance
                     from the infinite line through P₁ and P₂ is computed via the two-dimensional cross-product form:
                 </p>
                 <div class="formula-block">d_from = [ (x₂−x₁)(y₁−y) − (x₁−x)(y₂−y₁) ] / L</div>
@@ -346,7 +346,7 @@ D = (x₁−x₂)(y₃−y₄) − (y₁−y₂)(x₃−x₄)</div>
                     with a right-hand rule relative to the line's direction from P₁ to P₂); its magnitude is the
                     shortest Euclidean distance from the point to the line. Because this formula treats the
                     reference line as infinite, contributions may originate from anywhere in the mapped domain, not
-                    only from the finite segment between P₁ and P₂ — appropriate for a "from-the-line" transect
+                    only from the finite segment between P₁ and P₂ - appropriate for a "from-the-line" transect
                     statistic, where the line represents an axis of reference rather than a bounded sampling window.
                 </p>
 
@@ -417,7 +417,7 @@ P21 = N_int / (4r)
 P20 = m / (2πr²)          m = trace tips inside the circle</div>
                 <p>
                     A trace's two tips are the start of its first segment and the end of its last segment. Interior
-                    polyline vertices — the joins between consecutive segments of the same trace — are deliberately
+                    polyline vertices - the joins between consecutive segments of the same trace - are deliberately
                     excluded, because they are an artefact of how finely the trace was digitised rather than real
                     fracture terminations.
                 </p>
@@ -431,7 +431,7 @@ P20 = m / (2πr²)          m = trace tips inside the circle</div>
                     fracture density: re-digitising the same map more finely would inflate the reported density
                     without any change in the geology. FracSTAT therefore builds the tip list once per dataset
                     (grouping by <code>Trace</code>, ordered by <code>Segment</code>) and tests only those points for
-                    containment. N_int, and hence P21, is unaffected — it is a boundary-crossing count, which is
+                    containment. N_int, and hence P21, is unaffected - it is a boundary-crossing count, which is
                     already invariant to how a trace is subdivided.
                 </div>
                 <p>
@@ -439,7 +439,7 @@ P20 = m / (2πr²)          m = trace tips inside the circle</div>
                     (i.e., areal fracture intensity); P20 has units of [length⁻²] and estimates the number of
                     fracture terminations/nodes per unit sampled area (areal fracture density). Both are evaluated
                     independently at every one of the N scan-window positions along the reference line, producing a
-                    one-dimensional profile of intensity/density as a function of position — directly analogous to
+                    one-dimensional profile of intensity/density as a function of position - directly analogous to
                     logging fracture intensity along a physical scanline traverse in the field.
                 </p>
 
@@ -555,7 +555,7 @@ P20 = m / (2πr²)          m = trace tips inside the circle</div>
 def _graphs_trace_tips(df):
     """
     The two tips of every trace: start of its first segment and end of its
-    last.  Interior polyline vertices are deliberately excluded - they are
+    last.  Interior polyline vertices are excluded - they are
     an artefact of digitisation, not fracture terminations.
     """
     if df is None or df.empty or "Trace" not in df.columns:
@@ -581,11 +581,11 @@ def _graphs_trace_tips(df):
                     clear visual indicator that picking mode is live, and updates the status label to request the
                     first click. The first accepted click stores its scene coordinates and draws a temporary,
                     unfilled <code>"X"</code>‑shaped scatter marker (in the same cyan‑blue, #0891B2, used for the
-                    finalized Point 1 marker — see <a href="#9.1">Section 9.1</a>) plus an adjacent "Point 1" text
+                    finalized Point 1 marker - see <a href="#9.1">Section 9.1</a>) plus an adjacent "Point 1" text
                     label directly onto the map axis, then updates the status label to request the second click.
                     The second accepted click completes the pair: both points are written into the four coordinate
                     StringVars, picking mode is deactivated, the cursor is restored, and a full redraw is triggered
-                    automatically — which replaces the temporary "X" marker with the permanent, colour‑coded square
+                    automatically - which replaces the temporary "X" marker with the permanent, colour‑coded square
                     endpoint markers described in Section 9.1. Clicks that land outside the map subplot
                     (<code>event.inaxes</code> mismatch) or that occur while picking mode is inactive are ignored.
                 </p>
@@ -597,16 +597,16 @@ def _graphs_trace_tips(df):
                     rendered output, proceeds through the following ordered stages on every redraw request:
                 </p>
                 <ol class="step-list">
-                    <li><strong>Trigger</strong> — a control change (checkbox toggle, Enter/FocusOut on a numeric field, colour selection, map click completing a pair, or the Update Graphs button) invokes the module's central draw routine.</li>
-                    <li><strong>Axis reset</strong> — both the map axis and the output-plot axis are cleared and their background colours re-applied from the current colour-picker state.</li>
-                    <li><strong>Data availability check</strong> — the shared <code>self.results</code> table is inspected; an empty or missing table, or an Excel/CSV source lacking real spatial coordinates, produces an explanatory empty-state message and the workflow halts.</li>
-                    <li><strong>Default-line seeding</strong> — if no coordinates have ever been entered, the bounding-box diagonal default line (<a href="#6.2">Section 6.2</a>) is computed and written into the coordinate fields.</li>
-                    <li><strong>Line resolution</strong> — the four coordinate fields are parsed and validated (<a href="#6.1">Section 6.1</a>); failure again halts the workflow with an explanatory message.</li>
-                    <li><strong>Map rendering</strong> — the full fracture-trace network is drawn as a LineCollection, the reference line is drawn on top in the selected scan-line colour, endpoint markers are added, and — if the intensity/density checkboxes are active — every scan-circle outline is drawn faintly for visual reference. The optional calibrated background photograph is drawn beneath all vector content.</li>
-                    <li><strong>Output collection</strong> — each enabled checkbox invokes its corresponding computation routine (Sections <a href="#6.3">6.3</a>–<a href="#6.5">6.5</a>); results are assembled into a list of (label, x-values, y-values, colour, marker) tuples.</li>
-                    <li><strong>Output rendering</strong> — each collected series is scatter-plotted on the output axis in its assigned colour and marker shape; the intensity/density series are always also line-connected (since they represent a continuous function), while other series are connected only if Join Line is enabled — in which case points are first sorted by X to guarantee a directionally coherent line.</li>
-                    <li><strong>Cosmetic finishing</strong> — titles (custom or automatic), axis labels using the active display unit, legends at their configured positions, grid lines, and axis-spine styling are applied to both subplots.</li>
-                    <li><strong>Canvas draw</strong> — both subplots are redrawn to the screen via the Matplotlib TkAgg canvas's <code>draw_idle()</code> call, and the parent Figure's <code>tight_layout()</code> is invoked to avoid label clipping.</li>
+                    <li><strong>Trigger</strong> - a control change (checkbox toggle, Enter/FocusOut on a numeric field, colour selection, map click completing a pair, or the Update Graphs button) invokes the module's central draw routine.</li>
+                    <li><strong>Axis reset</strong> - both the map axis and the output-plot axis are cleared and their background colours re-applied from the current colour-picker state.</li>
+                    <li><strong>Data availability check</strong> - the shared <code>self.results</code> table is inspected; an empty or missing table, or an Excel/CSV source lacking real spatial coordinates, produces an explanatory empty-state message and the workflow halts.</li>
+                    <li><strong>Default-line seeding</strong> - if no coordinates have ever been entered, the bounding-box diagonal default line (<a href="#6.2">Section 6.2</a>) is computed and written into the coordinate fields.</li>
+                    <li><strong>Line resolution</strong> - the four coordinate fields are parsed and validated (<a href="#6.1">Section 6.1</a>); failure again halts the workflow with an explanatory message.</li>
+                    <li><strong>Map rendering</strong> - the full fracture-trace network is drawn as a LineCollection, the reference line is drawn on top in the selected scan-line colour, endpoint markers are added, and - if the intensity/density checkboxes are active - every scan-circle outline is drawn faintly for visual reference. The optional calibrated background photograph is drawn beneath all vector content.</li>
+                    <li><strong>Output collection</strong> - each enabled checkbox invokes its corresponding computation routine (Sections <a href="#6.3">6.3</a>–<a href="#6.5">6.5</a>); results are assembled into a list of (label, x-values, y-values, colour, marker) tuples.</li>
+                    <li><strong>Output rendering</strong> - each collected series is scatter-plotted on the output axis in its assigned colour and marker shape; the intensity/density series are always also line-connected (since they represent a continuous function), while other series are connected only if Join Line is enabled - in which case points are first sorted by X to guarantee a directionally coherent line.</li>
+                    <li><strong>Cosmetic finishing</strong> - titles (custom or automatic), axis labels using the active display unit, legends at their configured positions, grid lines, and axis-spine styling are applied to both subplots.</li>
+                    <li><strong>Canvas draw</strong> - both subplots are redrawn to the screen via the Matplotlib TkAgg canvas's <code>draw_idle()</code> call, and the parent Figure's <code>tight_layout()</code> is invoked to avoid label clipping.</li>
                 </ol>
 
                 <!-- ================================================= -->
@@ -651,7 +651,7 @@ def _graphs_trace_tips(df):
                     limits are padded by five percent of the data range on each side (with a minimum one-unit pad)
                     so traces are never clipped at the figure edge, and the aspect ratio is fixed to "equal" so
                     that geometric distances and angles are not visually distorted. An optional scale bar can also
-                    be drawn in the lower-right corner of this subplot — see <a href="#9.4">Section 9.4</a>.
+                    be drawn in the lower-right corner of this subplot - see <a href="#9.4">Section 9.4</a>.
                 </p>
 
                 <h3 id="9.2">9.2 Output Plot (Right Subplot)</h3>
@@ -660,10 +660,10 @@ def _graphs_trace_tips(df):
                     using Matplotlib's automatic colour-differentiated markers (circle, square, triangle, and
                     diamond markers are assigned per series in the implementation) so that multiple simultaneously
                     enabled series remain visually distinguishable. The horizontal axis is always labelled
-                    "Distance along/from line (unit)"; the vertical axis is deliberately left as a generic "Value"
+                    "Distance along/from line (unit)"; the vertical axis is left as a generic "Value"
                     label, since the module may display several physically distinct quantities (length in display
                     units; angle in degrees; intensity in unit⁻¹; density in unit⁻²) simultaneously on a shared
-                    axis — the legend, not the axis label, is the authoritative key to each series' physical
+                    axis - the legend, not the axis label, is the authoritative key to each series' physical
                     meaning in that situation.
                 </p>
 
@@ -686,8 +686,8 @@ def _graphs_trace_tips(df):
                     When "Show scale" is enabled, <code>_add_graphs_scale_bar()</code> adds a data‑accurate
                     <code>mpl_toolkits.axes_grid1.anchored_artists.AnchoredSizeBar</code> anchored to the
                     lower‑right corner of the map subplot (<code>loc="lower right"</code>). The bar's physical
-                    length is chosen by a "nice number" heuristic — the largest value of the form
-                    <em>1, 2, or 5 × 10ⁿ</em> that does not exceed 22% of the map's current X‑axis span — so the
+                    length is chosen by a "nice number" heuristic - the largest value of the form
+                    <em>1, 2, or 5 × 10ⁿ</em> that does not exceed 22% of the map's current X‑axis span - so the
                     labelled length is always a round, easily read figure rather than an arbitrary fraction of the
                     map width. If the project's display unit is metres and the computed length is 1000 or
                     greater, the label is shown in kilometres (e.g. "2 km") instead of an unwieldy metre value; for
@@ -719,9 +719,9 @@ def _graphs_trace_tips(df):
 
                 <h3 id="10.2">10.2 Calibrated Background Photograph Overlay</h3>
                 <p>
-                    The Settings tab's Background Image sub-section allows a real-world photograph — typically the
+                    The Settings tab's Background Image sub-section allows a real-world photograph - typically the
                     same calibrated image used to establish the map's pixel-to-real-world scale via the Scale
-                    Calibration tool — to be displayed beneath the fracture-trace network and reference line. The
+                    Calibration tool - to be displayed beneath the fracture-trace network and reference line. The
                     module automatically searches for a suitable image in the following priority order: a path
                     explicitly already stored for this tab, the Fracture Map tab's own calibrated background image
                     path, the Trace Map tool's saved sidecar PNG file (co-located with the source SVG), and
@@ -750,10 +750,10 @@ def _graphs_trace_tips(df):
 
                 <h3 id="10.4">10.4 Save Image Export</h3>
                 <p>
-                    The Save Image button exports the full two-panel Figure — map and output plot together, with
+                    The Save Image button exports the full two-panel Figure - map and output plot together, with
                     legends, titles, and any manual layout adjustments (including elements moved outside the plot
                     axes, preserved via <code>save_figure_tight()</code> and
-                    <code>collect_export_extra_artists()</code> in <code>ui_common/plot_text.py</code>) — as a PNG
+                    <code>collect_export_extra_artists()</code> in <code>ui_common/plot_text.py</code>) - as a PNG
                     raster at the application-wide configured export resolution (Settings page "Plot export DPI",
                     default 300&nbsp;dpi). The exported filename is automatically constructed from the current project
                     name, a fixed "static_graphs" tag, and a timestamp, and is written into the project's
@@ -770,7 +770,7 @@ def _graphs_trace_tips(df):
                 </p>
                 <p>
                     The circular-scan intensity/density sweep (<a href="#6.5">Section 6.5</a>) is inherently O(N × M), because every
-                    one of the N scan circles must be tested against every one of the M segments independently —
+                    one of the N scan circles must be tested against every one of the M segments independently -
                     there is no shared geometric pre-filtering between different circles in the current
                     implementation. Because N (the scan-circle count) is user-controlled and bounded by the
                     interface to at most 200, and because this calculation is only performed at all when the
@@ -789,8 +789,8 @@ def _graphs_trace_tips(df):
                     P21/P20 mapping already provided by the dedicated Intensity &amp; Density tab.
                 </p>
                 <div class="note-box">
-                    <strong>Note:</strong> redraws that do not touch the fracture-segment geometry itself — for
-                    example, changing a colour, grid width, or legend position — are inexpensive, since no
+                    <strong>Note:</strong> redraws that do not touch the fracture-segment geometry itself - for
+                    example, changing a colour, grid width, or legend position - are inexpensive, since no
                     recomputation of intersections, midpoints, or scan-circle sweeps is required; only the
                     already-collected numeric series need to be re-rendered.
                 </div>
@@ -798,7 +798,7 @@ def _graphs_trace_tips(df):
                 <!-- ================================================= -->
                 <h2 id="examples">12. Practical Examples</h2>
 
-                <h3 id="12.1">12.1 Worked Example — Along-Line Intensity Profile Across a Fault Damage Zone</h3>
+                <h3 id="12.1">12.1 Worked Example - Along-Line Intensity Profile Across a Fault Damage Zone</h3>
                 <p>Scenario: a fracture-trace SVG has been digitized from an outcrop photograph spanning a mapped fault trace, with the fault oriented roughly northeast–southwest across the centre of the image.</p>
                 <ol class="step-list">
                     <li>Load the SVG file via the workspace header's Load SVG button, and confirm the profile scale using the Scale tool so that real-world distances are correctly calibrated.</li>
@@ -809,7 +809,7 @@ def _graphs_trace_tips(df):
                     <li>Optionally enable "Segment angle along" simultaneously to check whether fracture orientation also changes systematically within the damage zone (e.g. rotation toward parallelism with the fault as the fault core is approached).</li>
                 </ol>
 
-                <h3 id="12.2">12.2 Worked Example — Bedding-Perpendicular Asymmetry Check</h3>
+                <h3 id="12.2">12.2 Worked Example - Bedding-Perpendicular Asymmetry Check</h3>
                 <p>Scenario: the user suspects that fracture length differs systematically above versus below a particular bedding contact visible in the mapped image.</p>
                 <ol class="step-list">
                     <li>Set the reference line to run exactly along the bedding contact, either by typing its two endpoint coordinates directly or by clicking along it on a calibrated background photograph.</li>
@@ -826,7 +826,7 @@ def _graphs_trace_tips(df):
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> — Native Profile Cross-section using endpoints (0, 0) and (257.862075, 194.154974) cm and 12 circles along the line. The left map locates the transect and sampling circles; the right panel plots P21 and P20 against distance along it. The shared Value axis displays quantities with different dimensions: P21 is cm⁻¹ and P20 is cm⁻², so their heights are not directly comparable. Peaks describe this sampling transect, not a depth section or a continuous measured property field.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> - Native Profile Cross-section using endpoints (0, 0) and (257.862075, 194.154974) cm and 12 circles along the line. The left map locates the transect and sampling circles; the right panel plots P21 and P20 against distance along it. The shared Value axis displays quantities with different dimensions: P21 is cm⁻¹ and P20 is cm⁻², so their heights are not directly comparable. Peaks describe this sampling transect, not a depth section or a continuous measured property field.</figcaption>
                 </figure>
                 <!-- static-visual:profile-scanline:end -->
 
@@ -837,10 +837,10 @@ def _graphs_trace_tips(df):
                     outputs support several standard interpretive workflows:
                 </p>
                 <ul>
-                    <li><strong>Damage-zone characterisation</strong> — a local increase in P21/P20 intensity and/or a systematic rotation of fracture strike toward the along-line position of a mapped fault is the standard diagnostic signature of a fault damage zone <a class="cite" href="#ref-faulkner2010">(Faulkner et al., 2010)</a>, and the half-width of the elevated-intensity interval provides a first-order estimate of damage-zone width for comparison with regional fault-scaling relationships <a class="cite" href="#ref-savage2011">(Savage and Brodsky, 2011)</a>.</li>
-                    <li><strong>Stratigraphic (bed-thickness) control on fracture length</strong> — fracture length and spacing are frequently observed to correlate with mechanical layer thickness in layered sedimentary sequences <a class="cite" href="#ref-ladeira1981">(Ladeira and Price, 1981;</a> <a class="cite" href="#ref-narr1991">Narr and Suppe, 1991;</a> <a class="cite" href="#ref-bai2000">Bai and Pollard, 2000)</a>. Running the reference line parallel to bedding and inspecting the "Segment/Trace length from" plots on either side of a bed boundary can reveal whether fracture populations terminate systematically at that boundary, consistent with bed-confined ("layer-bound") fracturing.</li>
-                    <li><strong>Anisotropy-independent intensity estimation</strong> — because straight-scanline (P10) sampling is well known to be biased against fracture sets sub-parallel to the scanline <a class="cite" href="#ref-terzaghi1965">(Terzaghi, 1965)</a>, the circular-window P21/P20 estimator implemented here removes this orientation bias <a class="cite" href="#ref-mauldon2001">(Mauldon et al., 2001;</a> <a class="cite" href="#ref-rohrbaugh2002">Rohrbaugh et al., 2002)</a>, making the reported intensity/density profile more representative of the true areal fracture population than a simple count of scanline crossings would be.</li>
-                    <li><strong>Spatial-trend screening</strong> — because the reference line can be placed anywhere and reoriented freely, the module functions as a rapid, exploratory tool for screening a mapped area for spatial trends in any measured fracture attribute before committing to a more elaborate grid-based analysis in the dedicated Intensity &amp; Density tab.</li>
+                    <li><strong>Damage-zone characterisation</strong> - a local increase in P21/P20 intensity and/or a systematic rotation of fracture strike toward the along-line position of a mapped fault is the standard diagnostic signature of a fault damage zone <a class="cite" href="#ref-faulkner2010">(Faulkner et al., 2010)</a>, and the half-width of the elevated-intensity interval provides a first-order estimate of damage-zone width for comparison with regional fault-scaling relationships <a class="cite" href="#ref-savage2011">(Savage and Brodsky, 2011)</a>.</li>
+                    <li><strong>Stratigraphic (bed-thickness) control on fracture length</strong> - fracture length and spacing are frequently observed to correlate with mechanical layer thickness in layered sedimentary sequences <a class="cite" href="#ref-ladeira1981">(Ladeira and Price, 1981;</a> <a class="cite" href="#ref-narr1991">Narr and Suppe, 1991;</a> <a class="cite" href="#ref-bai2000">Bai and Pollard, 2000)</a>. Running the reference line parallel to bedding and inspecting the "Segment/Trace length from" plots on either side of a bed boundary can reveal whether fracture populations terminate systematically at that boundary, consistent with bed-confined ("layer-bound") fracturing.</li>
+                    <li><strong>Anisotropy-independent intensity estimation</strong> - because straight-scanline (P10) sampling is well known to be biased against fracture sets sub-parallel to the scanline <a class="cite" href="#ref-terzaghi1965">(Terzaghi, 1965)</a>, the circular-window P21/P20 estimator implemented here removes this orientation bias <a class="cite" href="#ref-mauldon2001">(Mauldon et al., 2001;</a> <a class="cite" href="#ref-rohrbaugh2002">Rohrbaugh et al., 2002)</a>, making the reported intensity/density profile more representative of the true areal fracture population than a simple count of scanline crossings would be.</li>
+                    <li><strong>Spatial-trend screening</strong> - because the reference line can be placed anywhere and reoriented freely, the module functions as a rapid, exploratory tool for screening a mapped area for spatial trends in any measured fracture attribute before committing to a more elaborate grid-based analysis in the dedicated Intensity &amp; Density tab.</li>
                 </ul>
                 <div class="note-box">
                     <strong>Note:</strong> practitioners should bear in mind that all statistics computed by this

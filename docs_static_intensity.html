@@ -39,12 +39,12 @@
                     Located at <code>static_analyzer/tabs/static_intensity_tab.py</code>, the <strong>Intensity
                     &amp; Density</strong> tab (implemented as the mixin class <code>TraceIntensityTab</code>) is
                     one of nine analytical workspaces within the FracSTAT Static Analyzer module. It implements a
-                    circular scanline sampling procedure — commonly attributed to Mauldon and co‑workers (Mauldon,
-                    1998; Mauldon et al., 2001) — for the unbiased estimation of two fundamental fracture‑network
+                    circular scanline sampling procedure - commonly attributed to Mauldon and co‑workers (Mauldon,
+                    1998; Mauldon et al., 2001) - for the unbiased estimation of two fundamental fracture‑network
                     descriptors used throughout structural geology, reservoir characterization, and rock‑mass
-                    engineering: <strong>P21</strong> (areal fracture intensity — cumulative trace length per unit
+                    engineering: <strong>P21</strong> (areal fracture intensity - cumulative trace length per unit
                     sampling area, units [length]/[length]² = [length]⁻¹) and <strong>P20</strong> (areal fracture
-                    density — number of fracture <em>traces</em> per unit sampling area, units [length]⁻²,
+                    density - number of fracture <em>traces</em> per unit sampling area, units [length]⁻²,
                     in the P<sub>ij</sub> notation of Dershowitz &amp; Herda, 1992). P20 counts whole traces, never
                     the straight segments a polyline trace happens to be digitised into: a single trace drawn with
                     fifty vertices is one fracture, not fifty. Locally, the circular‑window estimator reaches the
@@ -62,7 +62,7 @@
                 <p>
                     Within the broader FracSTAT workflow, this tab consumes the same segment‑level geometry (X1,
                     Y1, X2, Y2, Length_m) produced by the Fracture Map tab's geometry engine, and therefore requires
-                    that a project already contain fracture trace data with real spatial coordinates — either
+                    that a project already contain fracture trace data with real spatial coordinates - either
                     digitized from an SVG trace map or imported from a spatially‑referenced Excel/CSV file. It
                     complements the Connectivity tab (topological I‑Y‑X node analysis) and the Histogram/CDF tabs
                     (length‑distribution statistics) by adding a spatially explicit measure of how fracture
@@ -126,7 +126,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.1</strong> — Full view of the Intensity &amp; Density tab, showing the five sidebar cards (Settings, Plot Options, Map Elements, Background Image, Global Results) on the left and the rendered heatmap/contour plot on the right.</span>
+                    <span class="ph-caption"><strong>Figure 2.1</strong> - Full view of the Intensity &amp; Density tab, showing the five sidebar cards (Settings, Plot Options, Map Elements, Background Image, Global Results) on the left and the rendered heatmap/contour plot on the right.</span>
                 </figure>
 
                 <h3 id="2.1">2.1 Sidebar Cards</h3>
@@ -155,22 +155,22 @@
                     (<code>self.p21_fig</code>) at 9×6 inches / 100&nbsp;DPI. Depending on the selected style, the
                     axes displays a <code>pcolormesh</code> heatmap, a filled/line contour plot (optionally kriged),
                     the fracture trace network as a <code>LineCollection</code>, scan‑circle outlines, an optional
-                    scale bar in the lower‑right corner, and — if enabled — a background photograph. A colour bar is
+                    scale bar in the lower‑right corner, and - if enabled - a background photograph. A colour bar is
                     attached via <code>fig.colorbar(..., location=...)</code>, but its position is then explicitly
                     overridden by a custom alignment routine, <code>_align_colorbar_to_plot()</code>, rather than
-                    being left at Matplotlib's default constrained‑layout slot — see the note below.
+                    being left at Matplotlib's default constrained‑layout slot - see the note below.
                 </p>
                 <div class="note-box">
                     <strong>Canvas layout synchronisation:</strong> because this tab's plot card is hosted inside a
                     <code>CTkTabview</code> page, the canvas widget only receives its final, real‑world pixel
-                    dimensions from Qt after the page is actually shown — an initial draw performed while the
+                    dimensions from Qt after the page is actually shown - an initial draw performed while the
                     page is still hidden uses provisional (often zero‑sized) bounds, which would leave the
                     equal‑aspect plot clipped and the colour bar misaligned. To correct this, the tab binds both
                     <code>&lt;Configure&gt;</code> and <code>&lt;Map&gt;</code> events on the canvas widget to
                     <code>_schedule_p21_layout_sync()</code>, which debounces via <code>after_idle()</code> and
                     calls <code>_sync_p21_layout()</code> once Qt settles. <code>_sync_p21_layout()</code> re‑runs
-                    only the inexpensive layout portion — <code>fig.tight_layout()</code> followed by
-                    <code>_align_colorbar_to_plot()</code> — rather than the full, potentially expensive redraw, so
+                    only the inexpensive layout portion - <code>fig.tight_layout()</code> followed by
+                    <code>_align_colorbar_to_plot()</code> - rather than the full, potentially expensive redraw, so
                     the plot and colour bar snap into correct alignment the moment the tab becomes visible or is
                     resized, without re‑running the scan‑circle calculation or kriging.
                 </div>
@@ -198,8 +198,8 @@
                     Because circular scanline sampling requires genuine spatial geometry, the tab explicitly
                     rejects orientation‑only Excel/CSV inputs. When the active data source is Excel and the
                     underlying Segment objects carry a non‑null <code>_preset_strike</code> attribute (the internal
-                    marker used by <code>excel_loader.py</code> for the legacy fracture‑plane format — ID/Strike/Dip
-                    — and the Trend/Plunge pole‑orientation format), the tab displays the explanatory message:
+                    marker used by <code>excel_loader.py</code> for the legacy fracture‑plane format - ID/Strike/Dip
+                    - and the Trend/Plunge pole‑orientation format), the tab displays the explanatory message:
                 </p>
                 <div class="note-box">
                     <strong>Note:</strong> "Circular scanlines require coordinate geometry. Load an SVG or a
@@ -247,8 +247,8 @@
 
                 <h4 id="sec-4-1-1">4.1.1 Layer Stacking and Opacity Logic</h4>
                 <p>
-                    The two overlay layers — the coloured intensity/density surface ("grid") and the fracture‑trace
-                    LineCollection ("traces") — are drawn with fractional Matplotlib z‑order values (1.5 and 2.5, or
+                    The two overlay layers - the coloured intensity/density surface ("grid") and the fracture‑trace
+                    LineCollection ("traces") - are drawn with fractional Matplotlib z‑order values (1.5 and 2.5, or
                     2.5 and 1.5, depending on <code>layer_order_var</code>) chosen so that whichever layer the user
                     places "on top" always renders above the other while both remain safely below axis text
                     (z‑order 3.0) and above the canvas background (z‑order 1.0). The opacity slider always applies
@@ -261,7 +261,7 @@
                     <tbody><tr><th>Control</th><th>Widget</th><th>Variable</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Custom title (blank = auto)</td><td>Text entry</td><td><code>title_var</code></td><td>""</td><td>Overrides the automatically generated plot title (e.g. "Estimated P21 (Grid Heatmap)") with user‑supplied text when non‑empty.</td></tr>
                     <tr><td>Colour scale</td><td>Custom dropdown (CustomColorDropdown)</td><td><code>cmap_var</code> / <code>_cmap_resolved</code></td><td>"Viridis"</td><td>Selects the Matplotlib colormap applied to the heatmap/contour fill. A 104×28&nbsp;px live gradient swatch previews the selected colormap. Internally resolved to a matplotlib colormap id (or the bundled Parula approximation) and cached in <code>_cmap_resolved</code> to avoid re‑parsing the display name on every redraw.</td></tr>
-                    <tr><td>Colorbar position</td><td>Dropdown</td><td><code>colorbar_pos_var</code></td><td>"Right"</td><td>Bottom / Top / Left / Right / None — passed to Matplotlib's <code>fig.colorbar(..., location=...)</code>. Selecting None suppresses colour‑bar rendering entirely.</td></tr>
+                    <tr><td>Colorbar position</td><td>Dropdown</td><td><code>colorbar_pos_var</code></td><td>"Right"</td><td>Bottom / Top / Left / Right / None - passed to Matplotlib's <code>fig.colorbar(..., location=...)</code>. Selecting None suppresses colour‑bar rendering entirely.</td></tr>
                 </tbody></table>
 
                 <h3 id="4.3">4.3 Map Elements Card</h3>
@@ -273,9 +273,9 @@
                     <tr><td>Trace Color</td><td><code>trace_color_var</code></td><td>#1E3A8A</td><td>Colour of the fracture‑trace LineCollection overlay.</td></tr>
                     <tr><td>Contour Line Color</td><td><code>contour_line_color_var</code></td><td>#000000</td><td>Colour of contour isolines (and their inline numeric labels) in either contour rendering style.</td></tr>
                     <tr><td>Show grid lines</td><td><code>grid_var</code></td><td>True</td><td>Toggles <code>ax.grid()</code> with the configured colour and 0.6 alpha.</td></tr>
-                    <tr><td>Show scale</td><td><code>show_scale_var</code></td><td>False</td><td>Toggles a data‑accurate scale bar in the lower‑right of the map — see <a href="#sec-4-3-1">Section 4.3.1</a>.</td></tr>
+                    <tr><td>Show scale</td><td><code>show_scale_var</code></td><td>False</td><td>Toggles a data‑accurate scale bar in the lower‑right of the map - see <a href="#sec-4-3-1">Section 4.3.1</a>.</td></tr>
                     <tr><td>Scale Color</td><td><code>scale_color_var</code></td><td>#1F2933</td><td>Colour used to draw the scale bar (and its label/ticks).</td></tr>
-                    <tr><td>Scale style</td><td><code>scale_style_var</code></td><td>"Solid bar"</td><td>Chooses how the scale bar is rendered — Solid bar (single filled block), Segmented bar (alternating filled/unfilled quarters), or Ticked line (a plain line with end ticks and no fill).</td></tr>
+                    <tr><td>Scale style</td><td><code>scale_style_var</code></td><td>"Solid bar"</td><td>Chooses how the scale bar is rendered - Solid bar (single filled block), Segmented bar (alternating filled/unfilled quarters), or Ticked line (a plain line with end ticks and no fill).</td></tr>
                     <tr><td>Border Color</td><td><code>border_color_var</code></td><td>#475569</td><td>Colour applied to all four Matplotlib Axes spines.</td></tr>
                     <tr><td>Border Width</td><td><code>border_width_var</code></td><td>"1.0"</td><td>Line width (points) applied to all spines; invalid entries silently fall back to 1.0.</td></tr>
                     <tr><td>Contour Line Width</td><td><code>contour_line_width_var</code></td><td>"0.5"</td><td>Line width used for contour isolines; invalid entries fall back to 0.5.</td></tr>
@@ -286,8 +286,8 @@
                     When "Show scale" is enabled, <code>_add_intensity_scale_bar()</code> adds a data‑accurate
                     <code>mpl_toolkits.axes_grid1.anchored_artists.AnchoredSizeBar</code> anchored to the lower‑right
                     corner of the map (<code>loc="lower right"</code>). The bar's physical length is chosen by a
-                    "nice number" heuristic — the largest value of the form <em>1, 2, or 5 × 10ⁿ</em> that does not
-                    exceed 22% of the current X‑axis span — so the labelled length is always a round, easily read
+                    "nice number" heuristic - the largest value of the form <em>1, 2, or 5 × 10ⁿ</em> that does not
+                    exceed 22% of the current X‑axis span - so the labelled length is always a round, easily read
                     figure rather than an arbitrary fraction of the map width.
                 </p>
                 <p>
@@ -312,14 +312,14 @@
                 <table>
                     <tbody><tr><th>Control</th><th>Widget</th><th>Variable</th><th>Behaviour</th></tr>
                     <tr><td>Show real photo behind plot</td><td>Checkbox</td><td><code>p21_bg_mode_var</code></td><td>On check, calls <code>_resolve_p21_bg_image_path(prompt_if_missing=True)</code>, which first tries to auto‑detect an already‑known image (this tab's own path, the Fracture Map tab's calibrated image, or the <code>&lt;svg_base&gt;_bg.png</code> sidecar written by the Trace Map tool) before opening a file‑browse dialog; if no image can be resolved, the checkbox is reset to unchecked.</td></tr>
-                    <tr><td>Change Image…</td><td>Button</td><td>—</td><td>Opens a file dialog restricted to common raster formats (PNG, JPG/JPEG, BMP, TIFF, WEBP) and stores the chosen path.</td></tr>
-                    <tr><td>Status label</td><td>Read‑only label</td><td>—</td><td>Displays "Image: &lt;basename&gt;" when a valid path is set, or "No image set" otherwise.</td></tr>
+                    <tr><td>Change Image…</td><td>Button</td><td>-</td><td>Opens a file dialog restricted to common raster formats (PNG, JPG/JPEG, BMP, TIFF, WEBP) and stores the chosen path.</td></tr>
+                    <tr><td>Status label</td><td>Read‑only label</td><td>-</td><td>Displays "Image: &lt;basename&gt;" when a valid path is set, or "No image set" otherwise.</td></tr>
                     <tr><td>Image opacity (0–1)</td><td>Text entry</td><td><code>p21_bg_alpha_var</code></td><td>Default 1.0. Alpha blended into <code>ax.imshow()</code>; values are clamped to [0, 1] before use.</td></tr>
                 </tbody></table>
                 <p>
                     The image is drawn with <code>ax.imshow(extent=(xMin, xMax, yMax, yMin), origin='upper',
                     zorder=0)</code>, which intentionally swaps the vertical extent bounds to compensate for the
-                    SVG/screen convention of Y increasing downward — matching the same fix applied consistently
+                    SVG/screen convention of Y increasing downward - matching the same fix applied consistently
                     across every other spatially‑aware tab in the application (Fracture Map, Connectivity, Profile
                     Cross‑section).
                 </p>
@@ -342,7 +342,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 4.1</strong> — Native Estimated Intensity, P21 grid heatmap with fracture traces and scan-circle outlines enabled. The Number of scan circles setting is 12, from which the application derives a full two-dimensional grid, not just 12 circles in total. The colour bar is in cm⁻¹. Circle size, calibration, and sampling location affect the estimates; white cells are not coloured estimates and should not automatically be interpreted as measured zero intensity. The sidebar continues below the visible area.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 4.1</strong> - Native Estimated Intensity, P21 grid heatmap with fracture traces and scan-circle outlines enabled. The Number of scan circles setting is 12, from which the application derives a full two-dimensional grid, not just 12 circles in total. The colour bar is in cm⁻¹. Circle size, calibration, and sampling location affect the estimates; white cells are not coloured estimates and should not automatically be interpreted as measured zero intensity. The sidebar continues below the visible area.</figcaption>
                 </figure>
                 <!-- static-visual:intensity-p21:end -->
 
@@ -384,7 +384,7 @@
                     This relationship follows from integral‑geometry (Buffon‑type) arguments relating the expected
                     number of crossings of a fracture network with the boundary of a convex sampling window to the
                     total trace length enclosed, and holds regardless of the internal orientation distribution of
-                    the fractures — which is precisely why the method is orientation‑unbiased
+                    the fractures - which is precisely why the method is orientation‑unbiased
                     <a class="cite" href="#ref-mauldon1998">(Mauldon, 1998)</a>. In the
                     implementation, N corresponds to <code>N_circle</code>, the count of valid line‑segment/circle‑boundary
                     root crossings (<a href="#sec-6-2">Section 6.2</a>), and I corresponds to one entry of the <code>I_grid</code> array.
@@ -416,8 +416,8 @@
                     <p>
                         <strong>Tips, not segment endpoints.</strong> M is accumulated with the per‑row boolean masks
                         returned by <code>_trace_tip_masks(df)</code>, so only a trace's first (X1, Y1) and last
-                        (X2, Y2) can ever be counted. Summing both endpoints of every segment instead — as an
-                        unmasked count does — charges each interior polyline vertex twice, so a trace digitised into
+                        (X2, Y2) can ever be counted. Summing both endpoints of every segment instead - as an
+                        unmasked count does - charges each interior polyline vertex twice, so a trace digitised into
                         <em>n</em> segments supplies 2<em>n</em> "tips" instead of 2 and D measures how finely the
                         map was drawn rather than how densely it is fractured. Tips are the physically meaningful
                         quantity here because they are where fractures actually terminate.
@@ -494,7 +494,7 @@ y_j  =  y_min + j × Δy_circle ,   j = 1 … yNumCircle</div>
                     section walks through that pipeline in the sequence it executes.
                 </p>
 
-                <h3 id="sec-6-1">6.1 Step 1 — Validation and Grid Layout</h3>
+                <h3 id="sec-6-1">6.1 Step 1 - Validation and Grid Layout</h3>
                 <ol class="step-list">
                     <li>Verify <code>self.results</code> is non‑empty and, if the data source is Excel, that the segments carry real spatial geometry (not orientation‑only preset strike/dip data).</li>
                     <li>Verify the five required columns (X1, Y1, X2, Y2, Length_m) are present.</li>
@@ -504,11 +504,11 @@ y_j  =  y_min + j × Δy_circle ,   j = 1 … yNumCircle</div>
                     <li>Build the 1‑D centre coordinate arrays x_centers, y_centers and combine them into a 2‑D meshgrid (CX, CY), which is then flattened to CX_flat, CY_flat for the vectorised intersection step.</li>
                 </ol>
 
-                <h3 id="sec-6-2">6.2 Step 2 — Vectorised Line‑Circle Intersection Test</h3>
+                <h3 id="sec-6-2">6.2 Step 2 - Vectorised Line‑Circle Intersection Test</h3>
                 <p>
                     Rather than looping over every (segment, circle) pair in Python, the module builds two
-                    broadcastable NumPy arrays — one of shape (n_segments, 1) for the segment endpoints and one of
-                    shape (1, n_circles) for the circle centres — so that every pairwise combination is evaluated
+                    broadcastable NumPy arrays - one of shape (n_segments, 1) for the segment endpoints and one of
+                    shape (1, n_circles) for the circle centres - so that every pairwise combination is evaluated
                     simultaneously via NumPy broadcasting. For each segment i and circle k, the standard parametric
                     line/circle intersection is solved:
                 </p>
@@ -556,7 +556,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     <code>pcolormesh</code> or used as scattered input to the kriging/interpolation step.
                 </p>
 
-                <h3 id="6.3">6.3 Step 3 — Global Statistics and Sidebar Update</h3>
+                <h3 id="6.3">6.3 Step 3 - Global Statistics and Sidebar Update</h3>
                 <p>
                     <code>total_length = Σ(Length_m)</code>, mapArea,
                     <code>n_traces = int(df["Trace"].nunique())</code>, global_P21, and global_P20 are computed per
@@ -568,7 +568,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     the workspace's current display unit.
                 </p>
 
-                <h3 id="sec-6-4">6.4 Step 4 — Rendering Dispatch</h3>
+                <h3 id="sec-6-4">6.4 Step 4 - Rendering Dispatch</h3>
                 <p>Based on <code>plot_style_var</code>, one of three rendering branches executes:</p>
 
                 <h4 id="6.4.1">6.4.1 Heatmap</h4>
@@ -587,8 +587,8 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     regular mesh spanning the full bounding box. Two interpolation paths are supported:
                 </p>
                 <ul>
-                    <li><strong>Ordinary Kriging (preferred)</strong> — if the <code>pykrige</code> package is available, an <code>OrdinaryKriging</code> model with a linear variogram (slope&nbsp;=&nbsp;1.39096×10⁻⁸, nugget&nbsp;=&nbsp;0.0) is fit to the scan‑circle centres and evaluated on the dense grid via <code>OK.execute('grid', …)</code>, with negative kriged values clipped to zero (fracture intensity/density cannot be negative).</li>
-                    <li><strong>Cubic griddata fallback</strong> — if <code>pykrige</code> is not installed, or kriging raises an exception, <code>scipy.interpolate.griddata(…, method='cubic', fill_value=0)</code> is used instead, silently degrading gracefully rather than failing the redraw.</li>
+                    <li><strong>Ordinary Kriging (preferred)</strong> - if the <code>pykrige</code> package is available, an <code>OrdinaryKriging</code> model with a linear variogram (slope&nbsp;=&nbsp;1.39096×10⁻⁸, nugget&nbsp;=&nbsp;0.0) is fit to the scan‑circle centres and evaluated on the dense grid via <code>OK.execute('grid', …)</code>, with negative kriged values clipped to zero (fracture intensity/density cannot be negative).</li>
+                    <li><strong>Cubic griddata fallback</strong> - if <code>pykrige</code> is not installed, or kriging raises an exception, <code>scipy.interpolate.griddata(…, method='cubic', fill_value=0)</code> is used instead, silently degrading gracefully rather than failing the redraw.</li>
                 </ul>
                 <p>
                     Contour levels are computed with Matplotlib's <code>MaxNLocator</code> when
@@ -607,7 +607,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     isolines with inline numeric labels via <code>ax.clabel(inline=True, fontsize=8, fmt='%.3f')</code>.
                 </p>
 
-                <h3 id="6.5">6.5 Step 5 — Overlay Layers, Axis Styling, and Colour Bar</h3>
+                <h3 id="6.5">6.5 Step 5 - Overlay Layers, Axis Styling, and Colour Bar</h3>
                 <p>
                     After the primary surface is drawn, the module conditionally adds: the fracture‑trace
                     LineCollection (if Show fracture traces is checked), the individual scan‑circle outlines (if
@@ -629,7 +629,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     expensive step in the pipeline, particularly for large scan‑circle grids. To avoid re‑running it
                     on every purely cosmetic redraw (e.g. a colour change), the module maintains a single‑entry
                     cache, <code>self._krige_cache</code>, keyed on a tuple of (len(df), loaded file path,
-                    plot_mode, num_circles_var) — i.e. the inputs that actually influence the interpolated surface.
+                    plot_mode, num_circles_var) - i.e. the inputs that actually influence the interpolated surface.
                     On each contour‑style redraw, the current key is compared against the cached key; if they
                     match, the previously computed <code>fine_Z</code> array is reused directly, and
                     kriging/griddata is skipped entirely. Any change to the underlying data, the selected statistic
@@ -645,7 +645,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                 <p>
                     The core intersection test itself (<a href="#sec-6-2">Section 6.2</a>) is implemented purely with NumPy array broadcasting
                     rather than nested Python loops, so its cost scales as O(n_segments × n_circles) in vectorised
-                    array operations rather than in interpreted Python iterations — a substantial performance
+                    array operations rather than in interpreted Python iterations - a substantial performance
                     benefit for networks with hundreds to thousands of segments sampled by tens of circles.
                 </p>
 
@@ -660,7 +660,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     continuous‑surface visualization (heatmap cell shading is a nearest‑value/no‑interpolation
                     display of the raw grid, whereas the contour styles interpolate). Users should be aware that the
                     interpolated contour surface between scan‑circle centres is a smoothed visual aid, not itself a
-                    rigorously unbiased estimator at arbitrary intermediate locations — the rigorous estimate exists
+                    rigorously unbiased estimator at arbitrary intermediate locations - the rigorous estimate exists
                     only at the discrete circle centres.
                 </p>
 
@@ -670,7 +670,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     combined with a principled treatment of spatial autocorrelation via the fitted linear variogram
                     model <a class="cite" href="#ref-cressie1993">(Cressie, 1993;</a>
                     <a class="cite" href="#ref-chiles2012">Chilès and Delfiner, 2012)</a>. A linear variogram was
-                    selected as a robust, parameter‑light default appropriate for
+                    selected as a reliable, parameter-light default appropriate for
                     scan‑circle sampling grids of moderate size, avoiding the need for interactive variogram model
                     selection within the GUI. Because the variogram parameters are fixed rather than fit adaptively
                     to each dataset, users working with strongly clustered or highly heterogeneous fracture
@@ -688,11 +688,11 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     this is an accepted trade‑off for environments without the optional PyKrige dependency.
                 </p>
 
-                <h3 id="7.4">7.4 Global vs. Local Statistics — Interpretation Guidance</h3>
+                <h3 id="7.4">7.4 Global vs. Local Statistics - Interpretation Guidance</h3>
                 <p>
                     The Global Results panel's P21/P20 values are computed directly from the full dataset (total
                     length, and total <em>trace</em> count, each divided by the bounding‑box area) and therefore represent the
-                    exact areal intensity/density of the digitized network over its full extent — they are not
+                    exact areal intensity/density of the digitized network over its full extent - they are not
                     themselves circular‑scanline estimates and carry no orientation‑bias correction, but they also
                     carry no scan‑circle sampling error, since they use every available data point. The
                     gridded/contoured map, by contrast, reveals spatial heterogeneity in intensity/density that the
@@ -721,7 +721,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 8.1</strong> — Example heatmap rendering of P21 intensity across a mapped fracture network, with scan circles overlaid and fracture traces drawn above the grid at 80% opacity.</span>
+                    <span class="ph-caption"><strong>Figure 8.1</strong> - Example heatmap rendering of P21 intensity across a mapped fracture network, with scan circles overlaid and fracture traces drawn above the grid at 80% opacity.</span>
                 </figure>
 
                 <figure class="figure-block">
@@ -731,14 +731,14 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 8.2</strong> — Example kriged filled‑contour rendering of P20 density, showing labelled isolines and a right‑hand colour bar.</span>
+                    <span class="ph-caption"><strong>Figure 8.2</strong> - Example kriged filled‑contour rendering of P20 density, showing labelled isolines and a right‑hand colour bar.</span>
                 </figure>
 
                 <p>
                     All text elements (titles, axis labels, colour‑bar labels, tick labels) are rendered using the
                     workspace's currently selected font family, size, weight, and colour, which are applied
                     globally via Matplotlib's <code>rcParams</code> by the shared <code>_apply_workspace_font()</code>
-                    mechanism common to every Static Analyzer tab — changing the font in the workspace header
+                    mechanism common to every Static Analyzer tab - changing the font in the workspace header
                     therefore updates this tab's plot text on the next redraw without any tab‑specific font code.
                 </p>
 
@@ -807,19 +807,19 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                 <!-- ================================================= -->
                 <h2 id="examples">11. Practical Examples</h2>
 
-                <h3 id="11.1">11.1 Example 1 — Assessing Fracture‑Damage Localisation</h3>
+                <h3 id="11.1">11.1 Example 1 - Assessing Fracture‑Damage Localisation</h3>
                 <p>
                     A user has digitised a fracture trace map from an outcrop photograph showing a fault damage
                     zone. After loading the SVG on the Fracture Map tab, they switch to Intensity &amp; Density,
                     select Estimated Intensity (P21), choose Grid Heatmap for an immediate, uninterpolated view of
                     local intensity, and increase Number of scan circles to 20 to resolve the damage‑zone boundary
                     more sharply. The heatmap reveals a clear high‑P21 corridor coincident with the mapped fault
-                    trace, while the Global Results card reports a single average P21 for the whole outcrop —
+                    trace, while the Global Results card reports a single average P21 for the whole outcrop -
                     illustrating why the spatial map, not the global statistic alone, is needed to identify
                     localized damage.
                 </p>
 
-                <h3 id="11.2">11.2 Example 2 — Publication‑Quality Kriged Density Map</h3>
+                <h3 id="11.2">11.2 Example 2 - Publication‑Quality Kriged Density Map</h3>
                 <p>
                     For a manuscript figure, the user switches Plot Mode to Estimated Density (P20), Plot Style to
                     Contour (Filled), sets Contour Levels to 12, enables the background field photograph at 40%
@@ -828,7 +828,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     the project's configured export DPI.
                 </p>
 
-                <h3 id="11.3">11.3 Example 3 — Comparing Circular‑Scanline vs. Global Statistics</h3>
+                <h3 id="11.3">11.3 Example 3 - Comparing Circular‑Scanline vs. Global Statistics</h3>
                 <p>
                     A user wants to check whether their fracture network is spatially homogeneous. They record the
                     Global Intensity (P21) value from the Global Results card, then visually inspect the heatmap
@@ -847,7 +847,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 11.1</strong> — Estimated Density, P20 for the same SVG and scan-grid setting, with circle outlines hidden to expose spatial variation. The scale is cm⁻², unlike the P21 scale in Figure 4.1. Density is estimated from trace-tip counts in circular samples; it is not a count of every digitised segment endpoint. Compare spatial patterns, not numerical colour-bar values across P20 and P21, and do not treat either map as a permeability prediction.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 11.1</strong> - Estimated Density, P20 for the same SVG and scan-grid setting, with circle outlines hidden to expose spatial variation. The scale is cm⁻², unlike the P21 scale in Figure 4.1. Density is estimated from trace-tip counts in circular samples; it is not a count of every digitised segment endpoint. Compare spatial patterns, not numerical colour-bar values across P20 and P21, and do not treat either map as a permeability prediction.</figcaption>
                 </figure>
                 <!-- static-visual:intensity-p20:end -->
 
@@ -861,7 +861,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                 </p>
                 <ul>
                     <li>High‑P21 corridors frequently mark active or reactivated fault zones, relay ramps, or fold‑hinge damage zones where strain has been concentrated, and are commonly zones of enhanced permeability in naturally fractured reservoirs.</li>
-                    <li>Elevated P20 without a correspondingly high P21 can indicate a population of short, closely spaced fractures (e.g. from hydraulic shattering or thermal cracking) rather than a few long, throughgoing structures — an important distinction for connectivity and flow‑pathway modelling.</li>
+                    <li>Elevated P20 without a correspondingly high P21 can indicate a population of short, closely spaced fractures (e.g. from hydraulic shattering or thermal cracking) rather than a few long, throughgoing structures - an important distinction for connectivity and flow‑pathway modelling.</li>
                     <li>Spatially uniform P21/P20 across a mapped domain supports treating the domain as statistically homogeneous for upscaling purposes, whereas strong local heterogeneity (as visualised here) motivates domain sub‑division or the use of spatially variable DFN input statistics.</li>
                     <li>Because the circular‑scanline estimator is explicitly designed to be orientation‑unbiased, P21/P20 values computed here are more directly comparable between outcrops or map sheets with different structural trends than values derived from straight‑line scanlines oriented arbitrarily with respect to the dominant fracture set <a class="cite" href="#ref-terzaghi1965">(Terzaghi, 1965;</a> <a class="cite" href="#ref-zeeb2013">Zeeb et al., 2013)</a>.</li>
                     <li>Both P21 and P20 are scale‑dependent quantities in a fractal or power‑law fracture population: the value obtained depends on the resolution at which traces were digitised and on the size of the sampling window, so comparisons between data sets are only meaningful at a matched observation scale <a class="cite" href="#ref-ortega2006">(Ortega et al., 2006)</a>.</li>
@@ -871,7 +871,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     they characterise the exposed (or digitised) fracture trace pattern on a mapped surface (an
                     outcrop face, a satellite image, or a core photograph laid flat) and are not automatically
                     equivalent to volumetric (3‑D) fracture intensity (P32) without additional geometric assumptions
-                    relating trace‑plane sampling to the true 3‑D fracture population — a conversion that FracSTAT's
+                    relating trace‑plane sampling to the true 3‑D fracture population - a conversion that FracSTAT's
                     Static Analyzer does not perform in this tab, and which requires assumptions about the fracture
                     size and orientation distributions
                     <a class="cite" href="#ref-zhang2000">(Zhang and Einstein, 2000)</a>.
@@ -897,7 +897,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
                     <tr><td>Tip‑based P20 estimator</td><td>The local P20 estimator counts trace <em>tips</em> inside each scan circle rather than trace <em>centres</em>. This is the published circular‑window estimator <a class="cite" href="#ref-mauldon2001">(Mauldon et al., 2001)</a> and is digitisation‑invariant, since interior polyline vertices are masked out by <code>_trace_tip_masks()</code>. It remains a sampling estimator, however: a long trace crossing the window without terminating in it contributes no tips, so a single circle placed on a sparse, long‑trace network can read low while the global P20 does not. Compare the map against the Global Results value (<a href="#7.4">Section 7.4</a>) before treating a local minimum as real.</td></tr>
                     <tr><td>Bounding‑box sampling area</td><td>Both global statistics are normalised by the data's own bounding box, A_map = Δx × Δy, not by an independently chosen sampling window. Where the mapped domain is not rectangular, or where traces do not reach the box edges, A_map overstates the true sampled area and both P21_global and P20_global are correspondingly biased low. The Connectivity tab, by contrast, accepts an explicit sampling window for exactly this reason.</td></tr>
                     <tr><td>Fixed variogram model</td><td>The fixed linear‑variogram kriging model (<a href="#sec-7-2">Section 7.2</a>) is not adaptively fit to each dataset's own spatial autocorrelation structure; it functions as a general‑purpose smoothing interpolator rather than a geostatistically optimal predictor for every possible fracture network <a class="cite" href="#ref-chiles2012">(Chilès and Delfiner, 2012)</a>. No kriging variance is reported, so the map carries no interpolation‑uncertainty estimate.</td></tr>
-                    <tr><td>Indirect grid resolution control</td><td>Grid resolution is controlled indirectly, via the Number of scan circles field, which sets circle count along the shorter map dimension only — very elongated (high aspect‑ratio) datasets may produce an uneven number of circles along the two axes.</td></tr>
+                    <tr><td>Indirect grid resolution control</td><td>Grid resolution is controlled indirectly, via the Number of scan circles field, which sets circle count along the shorter map dimension only - very elongated (high aspect‑ratio) datasets may produce an uneven number of circles along the two axes.</td></tr>
                     <tr><td>No confidence intervals on local estimates</td><td>Each per‑circle P21 and P20 value is a single count divided by a geometric constant, so its sampling error is inherently large for small N or M. No standard error, Poisson interval, or bootstrap confidence band is computed, and adjacent circles are treated as independent even where they nearly touch <a class="cite" href="#ref-rohrbaugh2002">(Rohrbaugh et al., 2002)</a>.</td></tr>
                     <tr><td>Scale dependence not quantified</td><td>Results are reported at one circle radius only. Because P21 and P20 in a power‑law fracture population depend on observation scale <a class="cite" href="#ref-ortega2006">(Ortega et al., 2006)</a>, no multi‑radius sweep or scaling exponent is produced, and values are not comparable across data sets digitised at different resolutions.</td></tr>
                     <tr><td>Circles are not clipped to the mapped domain</td><td>The packing geometry (<a href="#sec-5-5">Section 5.5</a>) insets circle centres from the bounding box but does not guarantee that every circle lies wholly inside the digitised area. A circle overlapping unmapped ground records fewer crossings than it should and reads spuriously low; inspect coverage with Show scan circles enabled.</td></tr>
@@ -912,7 +912,7 @@ m_arr = ((d1_sq &lt; r_sq) &amp; tip1_mask[:, None]).astype(int) \
 
                 <h3 id="15.1">15.1 Fracture Intensity and Circular-Window Sampling</h3>
                 <ul class="ref-list">
-                    <li id="ref-dershowitz1992">Dershowitz, W. S., &amp; Herda, H. H. (1992). Interpretation of fracture spacing and intensity. In <em>Proceedings of the 33rd U.S. Symposium on Rock Mechanics</em> (pp. 757–766). Balkema, Rotterdam. — source of the P<sub>ij</sub> notation; P20 is defined as the number of fractures per unit area.</li>
+                    <li id="ref-dershowitz1992">Dershowitz, W. S., &amp; Herda, H. H. (1992). Interpretation of fracture spacing and intensity. In <em>Proceedings of the 33rd U.S. Symposium on Rock Mechanics</em> (pp. 757–766). Balkema, Rotterdam. - source of the P<sub>ij</sub> notation; P20 is defined as the number of fractures per unit area.</li>
                     <li id="ref-mauldon1998">Mauldon, M. (1998). Estimating mean fracture trace length and density from observations in convex windows. <em>Rock Mechanics and Rock Engineering</em>, 31(4), 201–216. <a href="https://doi.org/10.1007/s006030050021" target="_blank" rel="noopener">https://doi.org/10.1007/s006030050021</a></li>
                     <li id="ref-mauldon2001">Mauldon, M., Dunne, W. M., &amp; Rohrbaugh, M. B. (2001). Circular scanlines and circular windows: new tools for characterizing the geometry of fracture traces. <em>Journal of Structural Geology</em>, 23(2–3), 247–258. <a href="https://doi.org/10.1016/S0191-8141(00)00094-8" target="_blank" rel="noopener">https://doi.org/10.1016/S0191-8141(00)00094-8</a></li>
                     <li id="ref-ortega2006">Ortega, O. J., Marrett, R. A., &amp; Laubach, S. E. (2006). A scale-independent approach to fracture intensity and average spacing measurement. <em>AAPG Bulletin</em>, 90(2), 193–208. <a href="https://doi.org/10.1306/08250505059" target="_blank" rel="noopener">https://doi.org/10.1306/08250505059</a></li>

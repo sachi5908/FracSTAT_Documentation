@@ -13,7 +13,7 @@ window.FracSTATDownloadPopup = (function () {
             ? "FracSTAT v1.0.2 is in final preparation and the download link is coming soon. " +
               "Pre-register now and we will email you the link as soon as it is available."
             : "Tell us who is using FracSTAT. This helps the project report " +
-              "where the software is being applied — it takes ten seconds."),
+              "where the software is being applied - it takes ten seconds."),
         badge: REG.badge || ("FracSTAT " + (CONFIG.downloadVersion || "v1.0.2")),
         submitLabel: REG.submitLabel || (PRE_REGISTERING ? "Pre-register" : "Register & download"),
         note: REG.note || (PRE_REGISTERING
@@ -22,9 +22,9 @@ window.FracSTATDownloadPopup = (function () {
             : "Your details are used only for anonymous download statistics. " +
               "They are never sold or shared."),
         successTitle: REG.successTitle || (PRE_REGISTERING
-            ? "Thank you — you are pre-registered"
-            : "Thank you — your download is starting"),
-        emptyLinkText: REG.emptyLinkText || "The download link is coming soon — it has not been " +
+            ? "Thank you - you are pre-registered"
+            : "Thank you - your download is starting"),
+        emptyLinkText: REG.emptyLinkText || "The download link is coming soon - it has not been " +
             "published yet. Your pre-registration is saved and the link will be emailed to {email} " +
             "as soon as FracSTAT v1.0.2 is released.",
         requireInstitution: CONFIG.requireInstitution !== false,
@@ -59,7 +59,7 @@ window.FracSTATDownloadPopup = (function () {
             ? "The download link will be emailed here as soon as the release is available."
             : "Used only if the project needs to contact you about the release.",
         institution: "University, research institute, company or department.",
-        country: "Pre-filled from your connection — please correct it if needed."
+        country: "Pre-filled from your connection - please correct it if needed."
     };
 
     const FIELD_PLACEHOLDERS = {
@@ -112,7 +112,7 @@ window.FracSTATDownloadPopup = (function () {
 
     function downloadUrl() {
         // Pre-registration only: nothing is published yet, so no link is ever
-        // handed out — checked before both fallbacks, because the statistics
+        // handed out - checked before both fallbacks, because the statistics
         // sheet and the published snapshot may still carry an old URL and a
         // visitor must never be sent to a file that does not exist.
         if (CONFIG.preRegistrationOnly) return "";
@@ -206,11 +206,11 @@ window.FracSTATDownloadPopup = (function () {
         fieldsRoot.appendChild(createField("name", makeInput("name", "text", "name"), true));
         fieldsRoot.appendChild(createField("email", makeInput("email", "email", "email"), true));
 
-        // Institution — mandatory unless the project turns it off.
+        // Institution - mandatory unless the project turns it off.
         const institution = makeInput("institution", "text", "organization");
         fieldsRoot.appendChild(createField("institution", institution, opts.requireInstitution));
 
-        // Position — a fixed list keeps the statistics comparable.
+        // Position - a fixed list keeps the statistics comparable.
         const position = makeSelect("position");
         const positionPlaceholder = document.createElement("option");
         positionPlaceholder.value = "";
@@ -225,7 +225,7 @@ window.FracSTATDownloadPopup = (function () {
             });
         fieldsRoot.appendChild(createField("position", position, true));
 
-        // Country — filled from the outline file's country list.
+        // Country - filled from the outline file's country list.
         const country = makeSelect("country");
         const countryPlaceholder = document.createElement("option");
         countryPlaceholder.value = "";
@@ -494,7 +494,7 @@ window.FracSTATDownloadPopup = (function () {
             fillCountryOptions(state.detectedCountry || currentCountryValue());
             return true;
         }, function () {
-            fallbackCountryInput("The country list could not be loaded — please type your country.");
+            fallbackCountryInput("The country list could not be loaded - please type your country.");
             return false;
         });
         return countriesPromise;
@@ -710,7 +710,7 @@ window.FracSTATDownloadPopup = (function () {
                 result = {
                     entry: values,
                     synced: false,
-                    message: "Registered in this browser — the statistics server could not be reached."
+                    message: "Registered in this browser - the statistics server could not be reached."
                 };
                 if (typeof opts.onError === "function") opts.onError(err);
             }
@@ -905,7 +905,7 @@ window.FracSTATDownloadPopup = (function () {
         fieldNames: FIELD_ORDER.slice()
     };
 
-    // Self-setup: no markup is created on page load — the modal only appears
+    // Self-setup: no markup is created on page load - the modal only appears
     // the first time a download is requested. Set
     // FRACSTAT_CONFIG.autoInitPopup = false to wire it up by hand instead.
     if (CONFIG.autoInitPopup !== false && typeof document !== "undefined") {

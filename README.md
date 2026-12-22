@@ -45,7 +45,7 @@
 
 > [!TIP]
 > **FracSTAT v1.0.2 Windows Installer (`.exe`) Is Now Available!**
-> Download the standalone Windows 10/11 (x64) installer directly — no Python installation required:
+> Download the standalone Windows 10/11 (x64) installer directly - no Python installation required:
 > - **Direct Installer:** [`FracSTAT-Setup-1.0.2-x64.exe`](https://github.com/sachi5908/FracSTAT/releases/download/v1.0.2/FracSTAT-Setup-1.0.2-x64.exe)
 > - **Download Portal (with quick registration):** [sachi5908.github.io/FracSTAT_Documentation](https://sachi5908.github.io/FracSTAT_Documentation/)
 > - **Setup Guide:** [installation.html](https://sachi5908.github.io/FracSTAT_Documentation/installation.html)
@@ -94,13 +94,13 @@ Each documentation page corresponds to a tab module in the application source (f
 
 ## Technology
 
-Deliberately dependency-free: hand-written HTML, one stylesheet, and modular vanilla JavaScript. There is no build step, no bundler, no static-site generator, and no `node_modules`. Any static web server — or GitHub Pages — can serve the directory as-is.
+Dependency-free by design: hand-written HTML, one stylesheet, and modular vanilla JavaScript. There is no build step, no bundler, no static-site generator, and no `node_modules`. Any static web server - or GitHub Pages - can serve the directory as-is.
 
-- **HTML5** — one file per documentation page
-- **`style.css`** — all site styling, including the docs layout, sidebar, download modal, world heatmap, and dark-code blocks
-- **`script.js`** — sidebar generation, Previous/Next pagination, AJAX page routing, tutorial gallery, video lightbox
-- **`fracstat-stats.js`, `fracstat-worldmap.js`, `fracstat-download-popup.js`** — registration-to-download modal and interactive global usage heatmap
-- **Cloudinary** — hosts the logo, favicon, screenshot assets, and the v1.0.2 User Manual PDF embedded in `manual.html`
+- **HTML5** - one file per documentation page
+- **`style.css`** - all site styling, including the docs layout, sidebar, download modal, world heatmap, and dark-code blocks
+- **`script.js`** - sidebar generation, Previous/Next pagination, AJAX page routing, tutorial gallery, video lightbox
+- **`fracstat-stats.js`, `fracstat-worldmap.js`, `fracstat-download-popup.js`** - registration-to-download modal and interactive global usage heatmap
+- **Cloudinary** - hosts the logo, favicon, screenshot assets, and the v1.0.2 User Manual PDF embedded in `manual.html`
 
 ---
 
@@ -111,7 +111,7 @@ Deliberately dependency-free: hand-written HTML, one stylesheet, and modular van
 ├── index.html                       # Marketing landing page (animated fracture-network hero + download portal)
 ├── animated_logo_loader.html        # Animated logo, embedded by the index.html preloader
 │
-├── introduction.html                # User Manual v1.0.2 — rationale, comparison, references
+├── introduction.html                # User Manual v1.0.2 - rationale, comparison, references
 ├── installation.html                # Windows (.exe) / macOS / Linux install walkthrough
 ├── launcher.html                    # FracSTAT home screen and project workflow
 ├── projects.html                    # Recent projects, import, open and removal workflow
@@ -176,15 +176,15 @@ Then open http://localhost:8000/ (landing page) or http://localhost:8000/introdu
 
 ## How the navigation works
 
-Two ordered lists near the top of `script.js` are the single source of truth for site navigation. **Do not hard-code sidebar links or Previous/Next buttons inside individual HTML pages** — they are generated at runtime.
+Two ordered lists near the top of `script.js` are the single source of truth for site navigation. **Do not hard-code sidebar links or Previous/Next buttons inside individual HTML pages** - they are generated at runtime.
 
-- **`SIDEBAR_SECTIONS`** — the grouped, collapsible sidebar. Every page ships an empty `<aside class="docs-sidebar" id="docsSidebar"></aside>`; `renderSidebar()` fills it and marks the current page active.
-- **`PAGE_ORDER`** — the flat, linear reading order used by the Previous/Next buttons. `renderPaginationNav()` appends or updates a `.pagination-nav` block at the bottom of `.docs-content-inner`. A page absent from `PAGE_ORDER` is skipped rather than guessed at.
-- **`SIDEBAR_FOOTER_LINKS`** — the small plain-text legal links below the sidebar accordion.
+- **`SIDEBAR_SECTIONS`** - the grouped, collapsible sidebar. Every page ships an empty `<aside class="docs-sidebar" id="docsSidebar"></aside>`; `renderSidebar()` fills it and marks the current page active.
+- **`PAGE_ORDER`** - the flat, linear reading order used by the Previous/Next buttons. `renderPaginationNav()` appends or updates a `.pagination-nav` block at the bottom of `.docs-content-inner`. A page absent from `PAGE_ORDER` is skipped rather than guessed at.
+- **`SIDEBAR_FOOTER_LINKS`** - the small plain-text legal links below the sidebar accordion.
 
 A section entry may also be a standalone button rather than a collapsible group by setting `isButton: true` with an `href` (used by `tutorial.html` and `manual.html`); its glyph comes from `SIDEBAR_BUTTON_ICONS` via an optional `icon` key, defaulting to `video`.
 
-`loadPage()` implements the AJAX router: it fetches the target page, swaps only `.docs-content-inner`, updates history via `pushState`, then re-runs `initDynamicBehaviors()`. This is why page-specific JavaScript must live in `script.js` and be invoked from `initDynamicBehaviors()` — an inline `<script>` inside a page body runs only on a hard load and silently stops working after an AJAX navigation. The same applies to CSS: a page-level `<style>` block sits outside `.docs-content-inner` and is discarded on in-site navigation, so **all styling must live in `style.css`**. Only same-site `.html` links are intercepted; external links (such as the Google Drive PDF) pass straight through.
+`loadPage()` implements the AJAX router: it fetches the target page, swaps only `.docs-content-inner`, updates history via `pushState`, then re-runs `initDynamicBehaviors()`. This is why page-specific JavaScript must live in `script.js` and be invoked from `initDynamicBehaviors()` - an inline `<script>` inside a page body runs only on a hard load and silently stops working after an AJAX navigation. The same applies to CSS: a page-level `<style>` block sits outside `.docs-content-inner` and is discarded on in-site navigation, so **all styling must live in `style.css`**. Only same-site `.html` links are intercepted; external links (such as the Google Drive PDF) pass straight through.
 
 ---
 
@@ -192,7 +192,7 @@ A section entry may also be a standalone button rather than a collapsible group 
 
 | Repository | Contents |
 | --- | --- |
-| [FracSTAT](https://github.com/sachi5908/FracSTAT) | The application — `main.py`, `launcher.py`, `core/`, `static_analyzer/`, `dynamic_analyzer/`, `uncertainty_analyzer/`, `ui_common/`, `pages/`, and Windows `.exe` releases |
+| [FracSTAT](https://github.com/sachi5908/FracSTAT) | The application - `main.py`, `launcher.py`, `core/`, `static_analyzer/`, `dynamic_analyzer/`, `uncertainty_analyzer/`, `ui_common/`, `pages/`, and Windows `.exe` releases |
 | [FracSTAT_Documentation](https://github.com/sachi5908/FracSTAT_Documentation) | This documentation website |
 | [FracSTAT_Presentation](https://sachi5908.github.io/FracSTAT_Presentation/) | Project presentation slides |
 
@@ -221,10 +221,10 @@ The application requires Python 3.10 or newer (when running from source) and is 
 </table>
 </div>
 
-- **Sachida Nanda Mahanta** — Department of Applied Geology, Dr. Harisingh Gour Vishwavidyalaya, Sagar, India
-- **Priyadarshi Chinmoy Kumar** — Wadia Institute of Himalayan Geology, Dehradun, India
-- **Jitender Kumar** — Wadia Institute of Himalayan Geology, Dehradun, India
-- **Kalachand Sain** — CSIR-National Geophysical Research Institute, Hyderabad, India
+- **Sachida Nanda Mahanta** - Department of Applied Geology, Dr. Harisingh Gour Vishwavidyalaya, Sagar, India
+- **Priyadarshi Chinmoy Kumar** - Wadia Institute of Himalayan Geology, Dehradun, India
+- **Jitender Kumar** - Wadia Institute of Himalayan Geology, Dehradun, India
+- **Kalachand Sain** - CSIR-National Geophysical Research Institute, Hyderabad, India
 
 Contact addresses are listed on [contact.html](contact.html).
 
@@ -240,19 +240,19 @@ If FracSTAT or this documentation supports your research, please cite the corres
 
 ## License
 
-The documentation content in this repository — the prose on every page, the tables, diagrams and annotated screenshots, and the PDF User Manual — is licensed under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license (CC BY 4.0). You may share and adapt it, including commercially, provided you give credit, link to the license, and indicate any changes.
+The documentation content in this repository - the prose on every page, the tables, diagrams and annotated screenshots, and the PDF User Manual - is licensed under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license (CC BY 4.0). You may share and adapt it, including commercially, provided you give credit, link to the license, and indicate any changes.
 
 Suggested attribution:
 
-> FracSTAT Documentation, FracSTAT Project — licensed under CC BY 4.0
+> FracSTAT Documentation, FracSTAT Project - licensed under CC BY 4.0
 > https://creativecommons.org/licenses/by/4.0/
 
 The site machinery in this repository (`script.js`, `style.css`) is offered under the **MIT License** instead, so it can be reused without the attribution requirement that applies to the prose. The FracSTAT application itself is MIT-licensed in its [own repository](https://github.com/sachi5908/FracSTAT).
 
-Not covered by CC BY 4.0: the FracSTAT name and logo, and any third-party figures, equations, or excerpts reproduced here under attribution to their original publications — cite the original source for those.
+Not covered by CC BY 4.0: the FracSTAT name and logo, and any third-party figures, equations, or excerpts reproduced here under attribution to their original publications - cite the original source for those.
 
-- [LICENSE](LICENSE) — the verbatim CC BY 4.0 legal text
-- [NOTICE](NOTICE) — copyright, attribution string, and the full scope carve-outs
-- [license.html](license.html) — the same terms on the site, plus third-party dependency licenses
+- [LICENSE](LICENSE) - the verbatim CC BY 4.0 legal text
+- [NOTICE](NOTICE) - copyright, attribution string, and the full scope carve-outs
+- [license.html](license.html) - the same terms on the site, plus third-party dependency licenses
 
 © 2026 FracSTAT Project.

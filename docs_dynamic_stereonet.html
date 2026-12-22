@@ -42,8 +42,8 @@
                     Rose, Mohr, Table, and Method). It renders a lower-hemisphere, equal-area (Schmidt) projection
                     of every fracture plane currently loaded into the workspace, plotted as poles (points
                     representing the plane normal). Superimposed on the same projection is a continuous colour
-                    field showing how a chosen stress-derived attribute — slip tendency, dilation tendency,
-                    fracture susceptibility, or a categorical critical-fracture-state classification — would vary across every
+                    field showing how a chosen stress-derived attribute - slip tendency, dilation tendency,
+                    fracture susceptibility, or a categorical critical-fracture-state classification - would vary across every
                     conceivable plane orientation for the stress tensor currently defined in the sidebar. The
                     combination of discrete, data-derived poles and a continuous theoretical field is what makes
                     the Stereonet Tab a genuinely predictive tool rather than a simple plotting utility: it lets
@@ -59,7 +59,7 @@
                     <code>CriticalStateValue</code>) produced by <code>calculator.run_calculation()</code>. It
                     therefore requires no independent data entry: any SVG trace map or Excel/CSV orientation
                     table already loaded for the Map tab is automatically available here. The module's scope is
-                    strictly the stereographic (angular) domain — it does not compute spatial statistics (that is
+                    strictly the stereographic (angular) domain - it does not compute spatial statistics (that is
                     the Rose tab's role) or the Mohr–Coulomb failure-envelope diagram (the Mohr tab's role); rather,
                     it is the 3-D orientation counterpart to the 2-D Mohr diagram, showing where in orientation
                     space the fractures sit relative to the full field of possible responses.
@@ -67,10 +67,10 @@
 
                 <h3>Position within FracSTAT</h3>
                 <ul>
-                    <li><strong>Static Analyzer — Stereonet Plot tab:</strong> purely geometric (strike/dip only), no stress resolution.</li>
-                    <li><strong>Dynamic Analyzer — Stereonet Tab (this module):</strong> stress-informed, colour-coded by the active tendency attribute.</li>
-                    <li><strong>Dynamic Analyzer — Mohr Tab:</strong> the 2-D shear/normal-stress analogue of this 3-D orientation view; both tabs share the same four colour-by metrics and the same selection state.</li>
-                    <li><strong>Dynamic Analyzer — Map Tab:</strong> spatial view of the same segments; clicking a pole here highlights the same segment on the Map.</li>
+                    <li><strong>Static Analyzer - Stereonet Plot tab:</strong> purely geometric (strike/dip only), no stress resolution.</li>
+                    <li><strong>Dynamic Analyzer - Stereonet Tab (this module):</strong> stress-informed, colour-coded by the active tendency attribute.</li>
+                    <li><strong>Dynamic Analyzer - Mohr Tab:</strong> the 2-D shear/normal-stress analogue of this 3-D orientation view; both tabs share the same four colour-by metrics and the same selection state.</li>
+                    <li><strong>Dynamic Analyzer - Map Tab:</strong> spatial view of the same segments; clicking a pole here highlights the same segment on the Map.</li>
                 </ul>
 
                 <figure class="figure-block">
@@ -80,7 +80,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 1.1</strong> — The Stereonet Tab within the Dynamic Analyzer workspace, showing the header tile row, the main stereographic plot with coloured tendency field and fracture poles, and the right-hand Pole Inspector / Settings panel.</span>
+                    <span class="ph-caption"><strong>Figure 1.1</strong> - The Stereonet Tab within the Dynamic Analyzer workspace, showing the header tile row, the main stereographic plot with coloured tendency field and fracture poles, and the right-hand Pole Inspector / Settings panel.</span>
                 </figure>
 
                 <div class="toc-box">
@@ -134,7 +134,7 @@
                     optional grid rings/degree ticks, the N/E/S/W (or numeric) perimeter labels, the continuous
                     tendency field (a filled Delaunay triangulation), the fracture poles (a scatter collection
                     with picking enabled), optional great-circle planes, the three principal-stress markers, a
-                    draggable "Symbols" legend box, and — when a colour metric is active — a colour bar. A
+                    draggable "Symbols" legend box, and - when a colour metric is active - a colour bar. A
                     dedicated horizontal Axes beneath the main plot hosts the colour bar so that its position and
                     thickness can be adjusted independently of the main circle's aspect ratio.
                 </p>
@@ -186,7 +186,7 @@
                     by the shared Load Dip Override control, see <a href="#section-5-6">Section 5.6</a>). Where an
                     override exists for a given ID, the <code>DipDeg</code> value is replaced; rows without an
                     override keep their original dip. Because the dip determines the pole's radial position on
-                    the equal-area net, this override changes where — but not whether — the corresponding pole
+                    the equal-area net, this override changes where - but not whether - the corresponding pole
                     is drawn.
                 </p>
 
@@ -213,8 +213,8 @@
 
                 <h3 id="section-3-1">3.1 Lower-Hemisphere Equal-Area (Schmidt) Projection</h3>
                 <p>
-                    Every point plotted on the net — poles, principal-stress axes, and great-circle traces of
-                    planes — uses the Lambert equal-area, lower-hemisphere convention standard in structural
+                    Every point plotted on the net - poles, principal-stress axes, and great-circle traces of
+                    planes - uses the Lambert equal-area, lower-hemisphere convention standard in structural
                     geology <a class="cite" href="#ref-ragan2009">(Ragan, 2009)</a>. For a line with trend θ
                     (measured clockwise from north) and plunge δ (measured
                     downward from horizontal), the projected radius r and Cartesian plotting coordinates (x, y)
@@ -248,7 +248,7 @@ pole_plunge = 90° − dip</div>
                 <p>
                     Substituting pole_plunge into the equal-area radius formula from <a href="#section-3-1">Section 3.1</a> gives the
                     specific expression used throughout the module for the pole radius, r = √2 · sin(dip/2),
-                    since 90° − pole_plunge = dip. The module deliberately preserves the fully-directed 0–360°
+                    since 90° − pole_plunge = dip. The module preserves the fully-directed 0–360°
                     form of strike (rather than folding it into the 0–180° fracture convention used by the Rose
                     tab) precisely because the pole position depends on which side of the strike line the plane
                     dips toward; folding the strike would silently collapse two physically distinct dip
@@ -257,7 +257,7 @@ pole_plunge = 90° − dip</div>
                 <div class="note-box">
                     <strong>Note:</strong> the module uses the full 0–360° strike (mod 360) rather than trusting
                     whatever range <code>StrikeDeg</code> happens to already be in. Folding strike to 0–180°
-                    upstream throws away which side the plane dips toward — exactly what would collapse poles
+                    upstream throws away which side the plane dips toward - exactly what would collapse poles
                     onto a single hemisphere instead of the two clusters a correct stereonet should show for the
                     same data.
                 </div>
@@ -281,7 +281,7 @@ v(t) = strike_vector · cos(t) + down_dip_vector · sin(t)</div>
 
                 <h3 id="section-3-4">3.4 Stress Resolution on the Continuous Orientation Field</h3>
                 <p>
-                    The coloured field underlying the poles is not derived from the loaded fracture data at all —
+                    The coloured field underlying the poles is not derived from the loaded fracture data at all -
                     it is the theoretical response of the current stress tensor evaluated across a dense, regular
                     grid of colatitude and trend values covering the entire lower hemisphere (64 colatitude steps
                     × 128 trend steps, avoiding the exact pole and equator to prevent singularities). For each
@@ -314,7 +314,7 @@ nU = −cos(colat)</div>
                 </tbody></table>
                 <p>
                     This same field-evaluation logic is shared with the Mohr tab's own contour computation,
-                    ensuring the two diagrams are always mutually consistent for a given stress state — a
+                    ensuring the two diagrams are always mutually consistent for a given stress state - a
                     fracture that appears deep in the "hot" colour region on the stereonet will also plot on or
                     beyond the Coulomb envelope in the Mohr diagram.
                 </p>
@@ -369,9 +369,9 @@ slip_vector    = cos(rake)·ŝ − sin(rake)·d̂        (equivalently cos(rake)
 predicted_rake = atan2( −(shear_traction · d̂), shear_traction · ŝ )
 Rake Misfit    = | (predicted_rake − rake + 180°) mod 360° − 180° |</div>
                 <div class="note-box">
-                    The two minus signs are not cosmetic. τ_rake is a <em>signed</em> quantity — positive when the
+                    The two minus signs are not cosmetic. τ_rake is a <em>signed</em> quantity - positive when the
                     resolved shear drives slip in the observed direction, negative when the stress field would drive
-                    the opposite sense — so getting the traction sign wrong inverts the geological interpretation of
+                    the opposite sense - so getting the traction sign wrong inverts the geological interpretation of
                     every focal mechanism while leaving the unsigned τ and T<sub>s</sub> untouched. Likewise the
                     minus sign on the dip component of <code>predicted_rake</code> converts a down-dip component into
                     the up-dip-positive <a class="cite" href="#ref-aki1980">Aki and Richards (1980)</a> sense, so that
@@ -443,7 +443,7 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                 <p>
                     Because the triangulation is built once per redraw directly from the analytic grid (not from
                     the sparse, irregularly spaced fracture poles), the field is smooth and continuous regardless
-                    of how many or how few fractures are actually loaded — it represents the theoretical stress
+                    of how many or how few fractures are actually loaded - it represents the theoretical stress
                     response, not an interpolation of the data.
                 </p>
 
@@ -454,7 +454,7 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                     = radius·cos(trend_rad). The resulting scatter artist is registered as a matplotlib "pickable"
                     object with a pick radius of 6 points; a click within that radius fires
                     <code>on_stereonet_pick</code>, which maps the picked index back to a row of
-                    <code>self.results</code> and calls the shared <code>select_segment()</code> method — the
+                    <code>self.results</code> and calls the shared <code>select_segment()</code> method - the
                     same selection entry point used by the Map, Mohr, and Table tabs, guaranteeing the four views
                     never fall out of sync.
                 </p>
@@ -512,7 +512,7 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
 
                 <h3 id="section-5-1">5.1 Colour Metric (shared with the Mohr Tab)</h3>
                 <p>
-                    Four checkboxes — Slip tendency, Dilation tendency, Fracture susceptibility, Critical fractures —
+                    Four checkboxes - Slip tendency, Dilation tendency, Fracture susceptibility, Critical fractures -
                     are mutually exclusive (selecting one automatically clears the others) and are bound to the
                     same <code>mohr_slip_var</code> / <code>mohr_dilation_var</code> / <code>mohr_fracture_var</code>
                     / <code>mohr_critical_var</code> variables used by the Mohr tab, via the shared
@@ -530,11 +530,11 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 5.1</strong> — Dilation-tendency field for the 21 Excel fracture planes, using principal stresses 100/50/25 MPa and the existing stress orientation; cohesion and pore pressure remain 0 MPa and friction is 0.6. Red poles are measured input orientations; the continuous background evaluates all possible plane orientations, not spatial interpolation between measurements. The cyan cross retains the selection of ID 17, and the white symbols identify the three principal-stress axes.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 5.1</strong> - Dilation-tendency field for the 21 Excel fracture planes, using principal stresses 100/50/25 MPa and the existing stress orientation; cohesion and pore pressure remain 0 MPa and friction is 0.6. Red poles are measured input orientations; the continuous background evaluates all possible plane orientations, not spatial interpolation between measurements. The cyan cross retains the selection of ID 17, and the white symbols identify the three principal-stress axes.</figcaption>
                 </figure>
                 <!-- dynamic-visual:stereonet-dilation-field:end -->
 
-                <h3 id="section-5-2">5.2 Settings Card — General Appearance</h3>
+                <h3 id="section-5-2">5.2 Settings Card - General Appearance</h3>
                 <table>
                     <tbody><tr><th>Control</th><th>Widget</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Colour bar position</td><td>Dropdown</td><td>Bottom</td><td>Bottom / Top / Left / Right / None; repositions colour bar and rescales the main diagram (<a href="#section-4-4">Section 4.4</a>).</td></tr>
@@ -544,7 +544,7 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                     <tr><td>CBar Length</td><td>Numeric entry</td><td>0.64</td><td>Colour-bar length as a fraction of the figure.</td></tr>
                 </tbody></table>
 
-                <h3 id="section-5-3">5.3 Settings Card — Pole and Border Styling</h3>
+                <h3 id="section-5-3">5.3 Settings Card - Pole and Border Styling</h3>
                 <table>
                     <tbody><tr><th>Control</th><th>Widget</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Pole Color</td><td>Colour swatch</td><td>#FF0000</td><td>Fill colour of pole markers when solid-colour mode effectively applies (no metric selected uses this colour for the index; poles themselves are always coloured by the active field when a metric is chosen).</td></tr>
@@ -553,13 +553,13 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                     <tr><td>Selected Pole</td><td>Colour swatch</td><td>#00D4FF</td><td>Highlight colour used for the selected pole's plus-marker and, if enabled, the selected plane's great-circle trace.</td></tr>
                     <tr><td>Boundary Color</td><td>Colour swatch</td><td>#111111</td><td>Colour of the primitive circle and (if enabled) the 30° tick marks.</td></tr>
                     <tr><td>Boundary Width</td><td>Numeric entry</td><td>1.2</td><td>Line width of the primitive circle.</td></tr>
-                    <tr><td>Pole Shape</td><td>Dropdown</td><td>Circle</td><td>Circle / Diamond / Square / Triangle Up / Star / Cross — maps to Matplotlib marker codes o / D / s / ^ / * / X.</td></tr>
+                    <tr><td>Pole Shape</td><td>Dropdown</td><td>Circle</td><td>Circle / Diamond / Square / Triangle Up / Star / Cross - maps to Matplotlib marker codes o / D / s / ^ / * / X.</td></tr>
                     <tr><td>Pole Size</td><td>Numeric entry</td><td>24</td><td>Marker area in points² (matplotlib scatter <code>s</code> parameter).</td></tr>
                     <tr><td>Diagram Scale</td><td>Numeric entry</td><td>1.0</td><td>Multiplicative scale factor applied to both width and height of the main Axes about its current centre (<a href="#section-4-4">Section 4.4</a>).</td></tr>
-                    <tr><td>Custom Title</td><td>Text entry</td><td>(blank)</td><td>Overrides the auto-generated title "&lt;metric&gt; — fracture poles".</td></tr>
+                    <tr><td>Custom Title</td><td>Text entry</td><td>(blank)</td><td>Overrides the auto-generated title "&lt;metric&gt; - fracture poles".</td></tr>
                 </tbody></table>
 
-                <h3 id="section-5-4">5.4 Settings Card — Toggles</h3>
+                <h3 id="section-5-4">5.4 Settings Card - Toggles</h3>
                 <table>
                     <tbody><tr><th>Toggle</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Show N-S / E-W Lines</td><td>On</td><td>Draws the two crosshair diameters through the net centre.</td></tr>
@@ -571,7 +571,7 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                 <h3 id="section-5-5">5.5 Reset Defaults</h3>
                 <p>
                     The Reset Defaults button (<code>_stereo_reset_defaults</code>) restores every one of the
-                    settings above to its factory value in a single action and immediately redraws — useful
+                    settings above to its factory value in a single action and immediately redraws - useful
                     after exploratory styling changes before generating a publication figure.
                 </p>
 
@@ -634,16 +634,16 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 6.1</strong> — Linked selection of Excel plane ID 17 in the Stereonet. The cyan great circle traces the selected plane, while its highlighted pole marks the normal. The Pole Inspector reports strike 51.2°, dip 73.2°, effective normal stress 52.01 MPa, and shear stress 30.32 MPa—the same stress pair shown in the Mohr example. The background here is normalised slip tendency, rather than the dilation field in Figure 5.1.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 6.1</strong> - Linked selection of Excel plane ID 17 in the Stereonet. The cyan great circle traces the selected plane, while its highlighted pole marks the normal. The Pole Inspector reports strike 51.2°, dip 73.2°, effective normal stress 52.01 MPa, and shear stress 30.32 MPa - the same stress pair shown in the Mohr example. The background here is normalised slip tendency, rather than the dilation field in Figure 5.1.</figcaption>
                 </figure>
                 <!-- dynamic-visual:stereonet-selected-plane:end -->
 
                 <h3 id="section-6-4">6.4 Empty and Degenerate States</h3>
                 <p>
                     Two distinct "nothing to show" conditions are handled: (a) no data loaded at all, or no
-                    stress tensor yet calculated — the tiles reset to "0" / "Slip tendency" / the current
+                    stress tensor yet calculated - the tiles reset to "0" / "Slip tendency" / the current
                     colour-scale name, and the title reads simply "Stereonet"; and (b) data loaded but every row
-                    fails strike/dip validity filtering (<a href="#section-2-3">Section 2.3</a>) — handled by the same early-return path
+                    fails strike/dip validity filtering (<a href="#section-2-3">Section 2.3</a>) - handled by the same early-return path
                     since the filtered array would again be empty. In both cases the primitive circle,
                     crosshairs, and cardinal labels are still drawn, so the net's geometry frame of reference is
                     always visible even with no data.
@@ -657,10 +657,10 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                     (mean strike, dominant azimuth bin, dispersion, etc.) belong to the Rose tab; the Stereonet
                     Tab is instead the qualitative / visual complement, letting the analyst judge cluster
                     tightness, bimodality, or great-circle girdle patterns by eye against the coloured stress
-                    field. Where quantitative rigor is required — e.g. testing whether a pole cluster is
+                    field. Where quantitative rigor is required - e.g. testing whether a pole cluster is
                     statistically consistent with the maximum-Ts orientation predicted by the stress tensor, which
                     calls for the eigenvalue and confidence-cone machinery of spherical statistics
-                    <a class="cite" href="#ref-fisher1987">(Fisher et al., 1987)</a> — the
+                    <a class="cite" href="#ref-fisher1987">(Fisher et al., 1987)</a> - the
                     underlying field values (Ts, Td, Sf) available per-fracture in the Table tab and
                     per-orientation on the continuous grid used here can be exported and analysed externally
                     (<a href="#section-9-3">Section 9.3</a>).
@@ -675,7 +675,7 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
 Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin to the outer σ1–σ3 Mohr circle</div>
                 <p>
                     This is the exact theoretical maximum of τ/σn over <em>every</em> possible plane orientation for a
-                    diagonal principal-stress tensor, and it depends on σ1 and σ3 alone — not on σ2, not on the
+                    diagonal principal-stress tensor, and it depends on σ1 and σ3 alone - not on σ2, not on the
                     principal-axis orientation, and not on the discretisation of the grid. It is the same constant the
                     calculator module's <code>_theoretical_max_slip_tendency()</code> uses for the per-fracture
                     <code>SlipTendencyNorm</code> column, so the stereonet field and the Table/Map/Mohr colouring are
@@ -711,7 +711,7 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 8.1</strong> — Example rendering showing translucent great-circle traces for every loaded fracture plane overlaid with their poles, coloured by fracture susceptibility.</span>
+                    <span class="ph-caption"><strong>Figure 8.1</strong> - Example rendering showing translucent great-circle traces for every loaded fracture plane overlaid with their poles, coloured by fracture susceptibility.</span>
                 </figure>
 
                 
@@ -739,10 +739,10 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                 <h3 id="section-9-3">9.3 Cross-Tab Data Sharing and Export</h3>
                 <p>
                     Because the Stereonet Tab reads directly from <code>self.results</code>, any change made
-                    elsewhere in the workspace — loading a different data source, editing the stress tensor,
-                    applying a dip override, or switching units — is reflected here on the very next redraw with
+                    elsewhere in the workspace - loading a different data source, editing the stress tensor,
+                    applying a dip override, or switching units - is reflected here on the very next redraw with
                     no separate synchronisation step. The Save Image toolbar button exports the current
-                    stereonet figure — including a Symbols index dragged anywhere outside the stereonet axes — as a
+                    stereonet figure - including a Symbols index dragged anywhere outside the stereonet axes - as a
                     high-resolution PNG through the shared <code>save_plot_image()</code> routine (backed by
                     <code>save_figure_tight()</code> and <code>collect_export_extra_artists()</code> in
                     <code>ui_common/plot_text.py</code> so unclipped and <code>in_layout=False</code> elements are
@@ -799,7 +799,7 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                 <!-- ================================================= -->
                 <h2 id="workflow-examples">11. Practical Examples</h2>
 
-                <h3 id="section-11-1">11.1 Example — Checking Orientation-Stress Compatibility</h3>
+                <h3 id="section-11-1">11.1 Example - Checking Orientation-Stress Compatibility</h3>
                 <ol class="step-list">
                     <li>Load an SVG trace map or Excel orientation table, then enter or confirm the principal stress magnitudes and orientation on the sidebar.</li>
                     <li>Open the Stereonet Tab and leave Slip tendency selected as the colour metric.</li>
@@ -807,14 +807,14 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                     <li>If most poles fall in a cool region, the current stress field is unlikely to be reactivating that fracture set, prompting a re-examination of either the assumed stress orientation or the possibility that the fractures are inherited from an earlier tectonic event.</li>
                 </ol>
 
-                <h3 id="section-11-2">11.2 Example — Verifying a Dip Override</h3>
+                <h3 id="section-11-2">11.2 Example - Verifying a Dip Override</h3>
                 <ol class="step-list">
                     <li>Load a dip-override CSV containing ID and DipDeg columns for a subset of segments.</li>
                     <li>Compare the Stereonet Tab before and after loading: overridden poles will move radially (their trend is unchanged; only their distance from the centre, governed by dip, changes).</li>
                     <li>Use the Show in Map button after selecting an overridden pole to confirm the correct segment was affected.</li>
                 </ol>
 
-                <h3 id="section-11-3">11.3 Example — Comparing Fracture Sets Against a Focal Mechanism Catalogue</h3>
+                <h3 id="section-11-3">11.3 Example - Comparing Fracture Sets Against a Focal Mechanism Catalogue</h3>
                 <ol class="step-list">
                     <li>Load a Global CMT-style focal-mechanism Excel/CSV file alongside (in a separate session) or instead of an outcrop dataset.</li>
                     <li>Enable "Show All Planes" to visualise the family of nodal-plane great circles, then toggle Critical fractures as the colour metric to see which nodal planes fall into the Critical or Unstable bands under the entered regional stress tensor.</li>
@@ -834,7 +834,7 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                 <ul>
                     <li>Poles near the primitive circle correspond to steeply dipping planes; poles near the centre correspond to shallow, near-horizontal planes.</li>
                     <li>A tight cluster of poles indicates a single, well-defined fracture set (consistent formation mechanism and stress history); a girdle (poles distributed along a great circle) suggests folding or a rotational deformation history superimposed on an originally more uniform set.</li>
-                    <li>Poles coinciding with the high-Ts (hot) region of the field, typically forming two conjugate bands roughly 20–30° from the σ1 direction depending on the friction coefficient μ, are the orientations most favourable for shear reactivation under the current stress state — classic Andersonian conjugate shear-fracture geometry <a class="cite" href="#ref-anderson1951">(Anderson, 1951;</a> <a class="cite" href="#ref-morris1996">Morris et al., 1996)</a>.</li>
+                    <li>Poles coinciding with the high-Ts (hot) region of the field, typically forming two conjugate bands roughly 20–30° from the σ1 direction depending on the friction coefficient μ, are the orientations most favourable for shear reactivation under the current stress state - classic Andersonian conjugate shear-fracture geometry <a class="cite" href="#ref-anderson1951">(Anderson, 1951;</a> <a class="cite" href="#ref-morris1996">Morris et al., 1996)</a>.</li>
                     <li>Poles coinciding with high dilation tendency (near σ3) are those most favourable for tensile opening or hydraulic-fracture propagation, relevant for fluid-flow and permeability assessment.</li>
                     <li>A Critical fractures colouring that shows most poles in the "Stable" band, despite reasonable stress magnitudes, may indicate either a genuinely low-permeability, mechanically stable fracture network, or that the assumed pore pressure Pf or friction coefficient μ is too conservative for the field setting; poles falling in the "Near Critical" band are worth particular attention, since a modest change in either parameter could shift them into "Critical" or "Unstable" <a class="cite" href="#ref-sibson1985">(Sibson, 1985)</a>.</li>
                     <li>Where the loaded data carry rake information, poles whose Wallace–Bott rake misfit is small are kinematically compatible with the assumed tensor, and a population of consistently small misfits is evidence that the tensor itself is well chosen <a class="cite" href="#ref-wallace1951">(Wallace, 1951;</a> <a class="cite" href="#ref-bott1959">Bott, 1959)</a>.</li>
@@ -844,7 +844,7 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                     functions as an exploratory sensitivity tool: adjusting σ1/σ2/σ3 magnitudes, azimuth, pore
                     pressure, or friction and watching how the hot/cool regions shift relative to the fixed pole
                     population is a fast, visual way to bound plausible in-situ stress states consistent with an
-                    observed fracture set — a technique closely related to the stress-inversion methods used in
+                    observed fracture set - a technique closely related to the stress-inversion methods used in
                     borehole image-log interpretation
                     <a class="cite" href="#ref-barton1995">(Barton et al., 1995;</a>
                     <a class="cite" href="#ref-zoback2007">Zoback, 2007)</a>.
@@ -890,7 +890,7 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                     The Pole Shape dropdown's human-readable labels are translated to Matplotlib marker codes
                     through a fixed lookup: Circle→o, Diamond→D, Square→s, Triangle Up→^, Star→*, Cross→X. Note
                     this Cross mapping ('X', a filled X) differs slightly from the Mohr tab's own pole-shape
-                    dictionary, which maps Cross to 'P' (a plus/filled-cross marker) — a cosmetic difference
+                    dictionary, which maps Cross to 'P' (a plus/filled-cross marker) - a cosmetic difference
                     between the two tabs' otherwise parallel styling systems.
                 </p>
 

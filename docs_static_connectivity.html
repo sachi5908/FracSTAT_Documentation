@@ -45,7 +45,7 @@
                     This module implements the topological node-counting and branch-classification methodology
                     pioneered by Sanderson and co-workers (Sanderson &amp; Nixon, 2015; Manzocchi, 2002) and widely
                     used in reservoir characterisation, tunnelling, groundwater hydrology, and CO₂ storage studies.
-                    It operates exclusively on data carrying real map geometry — SVG-digitised trace maps or spatial
+                    It operates exclusively on data carrying real map geometry - SVG-digitised trace maps or spatial
                     Excel/CSV imports. It indexes nearby trace tips and builds a planar graph of the mapped intersections.
                 </p>
                 <p>
@@ -53,8 +53,8 @@
                     every trace-to-trace intersection into one of three topological node types (I, Y, X); walks each
                     trace and cuts it at its nodes to obtain true topological branches, classifying each
                     branch by the connectedness of its two ends; computes a battery of scalar connectivity
-                    statistics; and renders six selectable diagrams — a spatial node map, four individual ternary
-                    diagrams, and a combined 2×2 ternary dashboard — that let the analyst see at a glance where the network sits on the spectrum between
+                    statistics; and renders six selectable diagrams - a spatial node map, four individual ternary
+                    diagrams, and a combined 2×2 ternary dashboard - that let the analyst see at a glance where the network sits on the spectrum between
                     a poorly connected "scattered" network and a well-connected "lattice" network.
                 </p>
 
@@ -93,7 +93,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 1.1</strong> — Annotated screenshot of the Connectivity tab showing the main sidebar (left) and the active I-Y-X node map (right).</span>
+                    <span class="ph-caption"><strong>Figure 1.1</strong> - Annotated screenshot of the Connectivity tab showing the main sidebar (left) and the active I-Y-X node map (right).</span>
                 </figure>
 
                 <h3 id="1.1">1.1 Sidebar Card Structure</h3>
@@ -108,7 +108,7 @@
 
                 <h3 id="1.2">1.2 Plot Navigation</h3>
                 <p>
-                    The Plots card is organised into two labelled groups — Connectivity and Ternary. Clicking a
+                    The Plots card is organised into two labelled groups - Connectivity and Ternary. Clicking a
                     navigation button sets the active plot key, re-highlights the selected button (fill colour
                     changes to light blue, text turns bold and coloured), swaps the visible canvas via
                     <code>grid()</code>/<code>grid_remove()</code>, and updates the toolbar label above the plot.
@@ -118,7 +118,7 @@
                 <table>
                     <tbody><tr><th>Group</th><th>Plot Key</th><th>Diagram</th></tr>
                     <tr><td>Connectivity</td><td><code>connectivity</code></td><td>I-Y-X Connectivity Nodes (spatial map)</td></tr>
-                    <tr><td>Ternary</td><td><code>ternary_grid</code></td><td>Ternary Dashboard (2×2) — all four ternary diagrams below, laid out on a single canvas</td></tr>
+                    <tr><td>Ternary</td><td><code>ternary_grid</code></td><td>Ternary Dashboard (2×2) - all four ternary diagrams below, laid out on a single canvas</td></tr>
                     <tr><td>Ternary</td><td><code>ternary_iyx</code></td><td>I-Y-X Ternary Connectivity</td></tr>
                     <tr><td>Ternary</td><td><code>ternary_cl</code></td><td>Connections per Line (C_L)</td></tr>
                     <tr><td>Ternary</td><td><code>ternary_cb</code></td><td>Connections per Branch (C_B)</td></tr>
@@ -159,7 +159,7 @@
                     Before any computation is attempted, the tab checks whether the loaded data actually carries
                     genuine spatial geometry. SVG-digitised trace maps and spatial Excel/CSV imports are accepted.
                     Legacy orientation-only formats (ID/Strike/Dip tables, Trend/Plunge pole tables) are explicitly
-                    rejected with an explanatory message — node counting on synthetic orientation-wheel coordinates
+                    rejected with an explanatory message - node counting on synthetic orientation-wheel coordinates
                     would be meaningless without real spatial position. The rejection test inspects whether the first
                     loaded Segment object carries a non-null <code>_preset_strike</code> attribute, set only by the
                     Excel loader for orientation-only formats.
@@ -175,7 +175,7 @@
                     The tolerance entry field and all reported lengths and areas automatically track the project's
                     currently selected display unit (obtained from <code>_static_map_unit_var</code>, defaulting to
                     metres). The node-snap-tolerance label refreshes on every draw to show the active unit in
-                    parentheses — e.g. "Node snap tolerance (m)" or "Node snap tolerance (cm)".
+                    parentheses - e.g. "Node snap tolerance (m)" or "Node snap tolerance (cm)".
                 </p>
 
                 <!-- ================================================= -->
@@ -188,7 +188,7 @@
                     <tr><td>Sampling window</td><td>Blank</td><td>Enter four rectangle bounds <code>xmin,ymin,xmax,ymax</code> or at least three ordered polygon vertices, for example <code>0,0; 4,0; 4,1; 1,1; 1,4; 0,4</code>. FracSTAT clips the traces to the footprint, uses its area and censors tips at its edges. A blank entry uses the trace bounding box. An invalid or self-crossing window displays a validation message.</td></tr>
                     <tr><td>Include boundary I-nodes</td><td>Off (excluded)</td><td>When off, isolated tips within the snap tolerance of the selected boundary are counted separately. This also applies to the trace bounding box when the entry is blank. The complete branch census includes those ends.</td></tr>
                     <tr><td>Show node labels</td><td>Off</td><td>Overlays a small text label (e.g. "I3", "Y12", "X1") beside every plotted node on the spatial map. Cosmetic only; does not trigger recomputation.</td></tr>
-                    <tr><td>↻ Recalculate</td><td>—</td><td>Forces an explicit, user-initiated recompute; shows the global loading overlay during graph construction.</td></tr>
+                    <tr><td>↻ Recalculate</td><td>-</td><td>Forces an explicit, user-initiated recompute; shows the global loading overlay during graph construction.</td></tr>
                 </tbody></table>
                 <div class="note-box">
                     <strong>Note:</strong> the "Include boundary I-nodes" switch maps <em>inversely</em> onto the
@@ -213,9 +213,9 @@
                 <h3 id="3.2">3.2 I-Y-X Summary Card</h3>
                 <table>
                     <tbody><tr><th>Label</th><th>Symbol</th><th>Source</th></tr>
-                    <tr><td>I Nodes</td><td>N_I</td><td><code>result.n_i</code> — count of isolated fracture tips</td></tr>
-                    <tr><td>Y Nodes</td><td>N_Y</td><td><code>result.n_y</code> — count of abutting (T-shaped) intersections</td></tr>
-                    <tr><td>X Nodes</td><td>N_X</td><td><code>result.n_x</code> — count of crossing (X-shaped) intersections</td></tr>
+                    <tr><td>I Nodes</td><td>N_I</td><td><code>result.n_i</code> - count of isolated fracture tips</td></tr>
+                    <tr><td>Y Nodes</td><td>N_Y</td><td><code>result.n_y</code> - count of abutting (T-shaped) intersections</td></tr>
+                    <tr><td>X Nodes</td><td>N_X</td><td><code>result.n_x</code> - count of crossing (X-shaped) intersections</td></tr>
                     <tr><td>Total Nodes</td><td>N</td><td>I, Y, X and higher-degree nodes in the displayed census. Degree 5+ nodes, excluded boundary tips, node-free loops and overlapping length are also reported separately.</td></tr>
                     <tr><td>Branches</td><td>N_B</td><td>Number of branches walked along the graph. This includes one branch per isolated closed loop.</td></tr>
                     <tr><td>Connected Fraction</td><td>CF</td><td>Number of reported junctions of degree three or greater divided by the displayed node count.</td></tr>
@@ -227,9 +227,9 @@
                 <h3 id="3.3">3.3 Branch Topology Card</h3>
                 <table>
                     <tbody><tr><th>Label</th><th>Symbol</th><th>Source</th></tr>
-                    <tr><td>I-I Branches</td><td>N_II</td><td><code>result.n_ii</code> — branches with both endpoints isolated</td></tr>
-                    <tr><td>I-C Branches</td><td>N_IC</td><td><code>result.n_ic</code> — branches with one isolated, one connected endpoint</td></tr>
-                    <tr><td>C-C Branches</td><td>N_CC</td><td><code>result.n_cc</code> — branches with both endpoints connected</td></tr>
+                    <tr><td>I-I Branches</td><td>N_II</td><td><code>result.n_ii</code> - branches with both endpoints isolated</td></tr>
+                    <tr><td>I-C Branches</td><td>N_IC</td><td><code>result.n_ic</code> - branches with one isolated, one connected endpoint</td></tr>
+                    <tr><td>C-C Branches</td><td>N_CC</td><td><code>result.n_cc</code> - branches with both endpoints connected</td></tr>
                     <tr><td>C_L</td><td>C_L</td><td>Connections per line, recomputed locally in <code>_update_branch_stats</code></td></tr>
                     <tr><td>C_B</td><td>C_B</td><td>Connections per branch, recomputed locally in <code>_update_branch_stats</code></td></tr>
                 </tbody></table>
@@ -243,12 +243,12 @@
                     spatial "I-Y-X Connectivity Nodes" plot is active, and the <strong>Ternary Settings</strong>
                     panel is shown for all five Ternary-group plots (the dashboard and the four individual
                     diagrams), which share one common set of controls. Every control in both panels is cosmetic
-                    and stylistic — none of them affect the underlying topological computation, only how the
+                    and stylistic - none of them affect the underlying topological computation, only how the
                     results are rendered. The two panels use separate colour/size variables under the hood, so
                     styling the map does not affect the ternary diagrams and vice versa.
                 </p>
 
-                <h4 id="3.4.1">3.4.1 Map Settings — Plot Elements</h4>
+                <h4 id="3.4.1">3.4.1 Map Settings - Plot Elements</h4>
                 <table>
                     <tbody><tr><th>Control</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Outer background</td><td>theme background</td><td>Figure-level (canvas) background colour of the spatial map.</td></tr>
@@ -262,26 +262,26 @@
                     <tr><td>Base Node Size</td><td>36</td><td>Base marker area (Matplotlib <code>s</code> parameter, in points²) for I, Y, and X node scatter markers on the spatial map.</td></tr>
                     <tr><td>Show scale</td><td>Off</td><td>Toggles a data‑accurate scale bar in the lower‑right of the spatial map, drawn in the project's current display unit.</td></tr>
                     <tr><td>Scale Color</td><td>#000000</td><td>Colour used to draw the scale bar (and its label/ticks).</td></tr>
-                    <tr><td>Scale style</td><td>Solid bar</td><td>Chooses how the scale bar is rendered — <em>Solid bar</em> (single filled block), <em>Segmented bar</em> (alternating filled/unfilled blocks), or <em>Ticked line</em> (a plain line with end ticks).</td></tr>
+                    <tr><td>Scale style</td><td>Solid bar</td><td>Chooses how the scale bar is rendered - <em>Solid bar</em> (single filled block), <em>Segmented bar</em> (alternating filled/unfilled blocks), or <em>Ticked line</em> (a plain line with end ticks).</td></tr>
                     <tr><td>Show grid lines</td><td>Off</td><td>Toggles gridlines on the map.</td></tr>
                     <tr><td>Grid line width</td><td>0.6</td><td>Line width (pt) of the map's gridlines when shown.</td></tr>
                 </tbody></table>
 
-                <h4 id="3.4.2">3.4.2 Map Settings — Background Image</h4>
+                <h4 id="3.4.2">3.4.2 Map Settings - Background Image</h4>
                 <table>
                     <tbody><tr><th>Control</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Show real photo behind nodes</td><td>Off</td><td>Enables a calibrated photograph drawn behind the spatial node map (the ternary diagrams do not use a background image). If no image path is yet known, automatically prompts a file browser or reuses an image already calibrated elsewhere in the project.</td></tr>
-                    <tr><td>Change Image…</td><td>—</td><td>Opens a file dialog to (re)select the background photograph.</td></tr>
+                    <tr><td>Change Image…</td><td>-</td><td>Opens a file dialog to (re)select the background photograph.</td></tr>
                     <tr><td>Image opacity (0–1)</td><td>1.0</td><td>Alpha blending factor applied to the background image via Matplotlib's <code>imshow(alpha=...)</code>.</td></tr>
                 </tbody></table>
 
-                <h4 id="3.4.3">3.4.3 Ternary Settings — Display Options</h4>
+                <h4 id="3.4.3">3.4.3 Ternary Settings - Display Options</h4>
                 <table>
                     <tbody><tr><th>Control</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Ternary plot heading</td><td>blank (automatic)</td><td>Custom title overriding the automatic heading on all five ternary diagrams (dashboard and individual views alike).</td></tr>
                 </tbody></table>
 
-                <h4 id="3.4.4">3.4.4 Ternary Settings — Plot Elements</h4>
+                <h4 id="3.4.4">3.4.4 Ternary Settings - Plot Elements</h4>
                 <table>
                     <tbody><tr><th>Control</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Outer background</td><td>theme background</td><td>Figure-level (canvas) background colour of the ternary diagrams.</td></tr>
@@ -296,11 +296,11 @@
                     <tr><td>Grid line width</td><td>0.6</td><td>Line width (pt) of the ternary gridlines when shown.</td></tr>
                 </tbody></table>
 
-                <h4 id="3.4.5">3.4.5 Ternary Settings — Grid &amp; Axis Controls</h4>
+                <h4 id="3.4.5">3.4.5 Ternary Settings - Grid &amp; Axis Controls</h4>
                 <table>
                     <tbody><tr><th>Control</th><th>Default</th><th>Effect</th></tr>
-                    <tr><td>Grid interval</td><td>0.2</td><td>Spacing between reference gridlines on the ternary axes — a choice of 0.1, 0.2, or 0.25.</td></tr>
-                    <tr><td>Grid line pattern</td><td>Dashed</td><td>Line style of the ternary reference grid — Solid, Dashed, Dotted, or Dash‑Dot.</td></tr>
+                    <tr><td>Grid interval</td><td>0.2</td><td>Spacing between reference gridlines on the ternary axes - a choice of 0.1, 0.2, or 0.25.</td></tr>
+                    <tr><td>Grid line pattern</td><td>Dashed</td><td>Line style of the ternary reference grid - Solid, Dashed, Dotted, or Dash‑Dot.</td></tr>
                     <tr><td>Show edge tick marks</td><td>Off</td><td>Toggles small tick marks along the triangle's edges at each grid interval.</td></tr>
                     <tr><td>Tick direction</td><td>Outward</td><td>Draws the edge tick marks pointing Outward, Inward, or as a Cross through the edge.</td></tr>
                     <tr><td>Show edge labels</td><td>Off</td><td>Toggles numeric labels (e.g. "0.2", "0.4", …) alongside the edge tick marks.</td></tr>
@@ -308,18 +308,18 @@
                     <tr><td>Dashboard vertical gap</td><td>0.10</td><td>Vertical spacing (Matplotlib <code>hspace</code>) between the four subplots of the 2×2 Ternary Dashboard.</td></tr>
                 </tbody></table>
 
-                <h4 id="3.4.6">3.4.6 Ternary Settings — Data &amp; Reference Elements</h4>
+                <h4 id="3.4.6">3.4.6 Ternary Settings - Data &amp; Reference Elements</h4>
                 <table>
                     <tbody><tr><th>Control</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Show point coordinates</td><td>Off</td><td>Annotates the observed data point on each ternary diagram with its raw coordinate values.</td></tr>
-                    <tr><td>Marker style</td><td>—</td><td>Shape of the observed data point marker — Circle, Square, Triangle, or Diamond.</td></tr>
-                    <tr><td>Marker size</td><td>—</td><td>Size of the observed data point marker.</td></tr>
-                    <tr><td>Marker colour</td><td>—</td><td>Fill colour of the observed data point marker.</td></tr>
-                    <tr><td>Marker border colour</td><td>—</td><td>Outline colour of the observed data point marker.</td></tr>
-                    <tr><td>Marker border width</td><td>—</td><td>Outline thickness of the observed data point marker.</td></tr>
+                    <tr><td>Marker style</td><td>-</td><td>Shape of the observed data point marker - Circle, Square, Triangle, or Diamond.</td></tr>
+                    <tr><td>Marker size</td><td>-</td><td>Size of the observed data point marker.</td></tr>
+                    <tr><td>Marker colour</td><td>-</td><td>Fill colour of the observed data point marker.</td></tr>
+                    <tr><td>Marker border colour</td><td>-</td><td>Outline colour of the observed data point marker.</td></tr>
+                    <tr><td>Marker border width</td><td>-</td><td>Outline thickness of the observed data point marker.</td></tr>
                     <tr><td>Show contour / locus lines</td><td>Off</td><td>Toggles the iso-value contour families (C_L, C_B) or the theoretical random-network locus (Branch Topology), depending on the active diagram.</td></tr>
-                    <tr><td>Contour colour</td><td>—</td><td>Colour used to draw the contour / locus lines.</td></tr>
-                    <tr><td>Show summary box</td><td>On</td><td>Toggles the small annotated text box (e.g. "C_L = 3.12") drawn on the C_L, C_B, and Branch Topology diagrams — see <a href="#3.4">Section 3.4.7</a> for its drag behaviour.</td></tr>
+                    <tr><td>Contour colour</td><td>-</td><td>Colour used to draw the contour / locus lines.</td></tr>
+                    <tr><td>Show summary box</td><td>On</td><td>Toggles the small annotated text box (e.g. "C_L = 3.12") drawn on the C_L, C_B, and Branch Topology diagrams - see <a href="#3.4">Section 3.4.7</a> for its drag behaviour.</td></tr>
                 </tbody></table>
 
                 <h4 id="3.4.7">3.4.7 Interactive Dragging</h4>
@@ -337,7 +337,7 @@
                     the drag, so repositioning an annotation never accidentally pans the underlying axes. When
                     exporting with <strong>Save Image</strong>, <code>save_figure_tight()</code> and
                     <code>collect_export_extra_artists()</code> (<code>ui_common/plot_text.py</code>) include
-                    repositioned legends, summary boxes, and scale bars — even if moved outside the axes frame — so
+                    repositioned legends, summary boxes, and scale bars - even if moved outside the axes frame - so
                     they are never cropped out of the saved PNG.
                 </p>
 
@@ -365,7 +365,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 3.1</strong> — Native I-Y-X connectivity map for the calibrated SVG with node snap tolerance 0.1 cm, the trace bounding box as the sampling window, and boundary I-nodes included. Red I-nodes (476), green Y-nodes (378), and blue X-nodes (80) total 934 classified topology nodes. This is distinct from the Map&#x27;s geometry-vertex count. Inspect tolerance and boundary treatment before comparing networks; geometric connections alone do not establish open hydraulic pathways or permeability.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 3.1</strong> - Native I-Y-X connectivity map for the calibrated SVG with node snap tolerance 0.1 cm, the trace bounding box as the sampling window, and boundary I-nodes included. Red I-nodes (476), green Y-nodes (378), and blue X-nodes (80) total 934 classified topology nodes. This is distinct from the Map&#x27;s geometry-vertex count. Inspect tolerance and boundary treatment before comparing networks; geometric connections alone do not establish open hydraulic pathways or permeability.</figcaption>
                 </figure>
                 <!-- static-visual:connectivity-nodes:end -->
 
@@ -385,8 +385,8 @@
                 </p>
                 <table>
                     <tbody><tr><th>Symbol</th><th>Name</th><th>Geometric Definition</th><th>Branches</th><th>Geological Meaning</th></tr>
-                    <tr><td><strong>I</strong></td><td>Isolated node</td><td>A trace tip that does not lie within snap tolerance of the interior of any other trace.</td><td>1</td><td>A fracture tip that terminates in intact rock — propagation stopped without linking to another fracture.</td></tr>
-                    <tr><td><strong>Y</strong></td><td>Abutting node</td><td>A tip of one trace lying on the <em>interior</em> of another trace.</td><td>3</td><td>One fracture terminated against an earlier through-going fracture — the classic "T" intersection recording a relative age relationship.</td></tr>
+                    <tr><td><strong>I</strong></td><td>Isolated node</td><td>A trace tip that does not lie within snap tolerance of the interior of any other trace.</td><td>1</td><td>A fracture tip that terminates in intact rock - propagation stopped without linking to another fracture.</td></tr>
+                    <tr><td><strong>Y</strong></td><td>Abutting node</td><td>A tip of one trace lying on the <em>interior</em> of another trace.</td><td>3</td><td>One fracture terminated against an earlier through-going fracture - the classic "T" intersection recording a relative age relationship.</td></tr>
                     <tr><td><strong>X</strong></td><td>Crossing node</td><td>Four branch ends meeting at one position, including a trace crossing itself.</td><td>4</td><td>Two fractures crossed each other, implying both were open/active at the time of intersection or that a younger fracture propagated straight through an older one.</td></tr>
                 </tbody></table>
                 <div class="tip-box">
@@ -410,9 +410,9 @@ C_B = D / N_B</div>
 
                 <h3 id="4.3">4.3 Dimensionless Intensity (B₂₂ and P₂₂)</h3>
                 <div class="formula-block">
-B₂₂ = L_total² / (A · N_B)          (branch-normalised intensity — result.dimensionless_branch_intensity)
+B₂₂ = L_total² / (A · N_B)          (branch-normalised intensity - result.dimensionless_branch_intensity)
 
-P₂₂ = L_total² / (A · N_traces)     (trace-normalised intensity — result.dimensionless_trace_intensity)</div>
+P₂₂ = L_total² / (A · N_traces)     (trace-normalised intensity - result.dimensionless_trace_intensity)</div>
                 <p>
                     B₂₂ is the square of the cumulative trace length L_total, divided by the sample area A and
                     further normalised by the total branch count N_B, following
@@ -427,7 +427,7 @@ P₂₂ = L_total² / (A · N_traces)     (trace-normalised intensity — result
                     Connectivity tab.
                 </p>
                 <p>
-                    N_B here is the <em>topological</em> branch count — trace portions between nodes — so B₂₂ does
+                    N_B here is the <em>topological</em> branch count - trace portions between nodes - so B₂₂ does
                     not change when a trace is re-digitised with more vertices. Substituting the raw segment count
                     would make B₂₂ scale inversely with digitisation density and destroy comparability between
                     hand-digitised and curve-sampled SVG traces.
@@ -445,9 +445,9 @@ P₂₂ = L_total² / (A · N_traces)     (trace-normalised intensity — result
                     A loop beginning and ending at a junction contributes two connected branch ends.</p>
                 <table>
                     <tbody><tr><th>Class</th><th>End Pattern</th><th>Symbol</th><th>Meaning</th></tr>
-                    <tr><td>I–I</td><td>isolated – isolated</td><td><code>n_ii</code></td><td>A fully isolated strand that neither terminates against nor is crossed by any other fracture at either end.</td></tr>
-                    <tr><td>I–C</td><td>isolated – connected</td><td><code>n_ic</code></td><td>A branch that dangles freely at one end but connects to the network at the other — a "dead-end spur".</td></tr>
-                    <tr><td>C–C</td><td>connected – connected</td><td><code>n_cc</code></td><td>A branch connected to the rest of the network at both ends — the fully connected, fluid-conducting portion of the fracture set.</td></tr>
+                    <tr><td>I–I</td><td>isolated - isolated</td><td><code>n_ii</code></td><td>A fully isolated strand that neither terminates against nor is crossed by any other fracture at either end.</td></tr>
+                    <tr><td>I–C</td><td>isolated - connected</td><td><code>n_ic</code></td><td>A branch that dangles freely at one end but connects to the network at the other - a "dead-end spur".</td></tr>
+                    <tr><td>C–C</td><td>connected - connected</td><td><code>n_cc</code></td><td>A branch connected to the rest of the network at both ends - the fully connected, fluid-conducting portion of the fracture set.</td></tr>
                 </tbody></table>
                 <div class="formula-block">
 N_B = N_II + N_IC + N_CC + N_loops</div>
@@ -576,8 +576,8 @@ p_II = (1 − p_C)²        p_CC = p_C²        p_IC = 2·p_C·(1 − p_C)</div>
                     Six selectable Matplotlib diagrams are available, switchable instantly from the Plots
                     navigation card. All share the workspace's global font-size, font-weight, and font-colour
                     settings (<code>matplotlib.rcParams</code>), and each honours the Display Settings colour/size
-                    overrides for its own family — the spatial map reads the Map Settings panel, and the four
-                    ternary diagrams plus the dashboard all read the shared Ternary Settings panel — described in
+                    overrides for its own family - the spatial map reads the Map Settings panel, and the four
+                    ternary diagrams plus the dashboard all read the shared Ternary Settings panel - described in
                     <a href="#3.4">Section 3.4</a>.
                 </p>
 
@@ -598,7 +598,7 @@ p_II = (1 − p_C)²        p_CC = p_C²        p_IC = 2·p_C·(1 − p_C)</div>
                 <p>
                     Selected via the <code>ternary_grid</code> plot key, this diagram draws all four ternary plots
                     described in Sections 7.3–7.6 together as a single 2×2 grid of subplots on one canvas, so the
-                    full ternary picture — connectivity, C_L, C_B, and Branch Topology — can be compared at a
+                    full ternary picture - connectivity, C_L, C_B, and Branch Topology - can be compared at a
                     glance without switching between individual views. Each subplot is drawn with the same
                     routine used for its full-size counterpart, so any Ternary Settings change (colours, grid,
                     markers, contours) applies identically to the dashboard and to the individual diagrams. The
@@ -623,14 +623,14 @@ p_II = (1 − p_C)²        p_CC = p_C²        p_IC = 2·p_C·(1 − p_C)</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 7.2</strong> — I-Y-X Ternary Connectivity diagram. The data point (orange) is annotated with the fractions of I, Y, and X nodes.</span>
+                    <span class="ph-caption"><strong>Figure 7.2</strong> - I-Y-X Ternary Connectivity diagram. The data point (orange) is annotated with the fractions of I, Y, and X nodes.</span>
                 </figure>
 
                 <h3 id="7.4">7.4 Connections per Line (C_L)</h3>
                 <p>
                     The same Y/X/I ternary frame, overlaid with a family of iso-C_L contour lines drawn for
                     C_L = 1, 2, 3, 4, 6, 8, 10, 20, plus a distinguished dashed contour at the frequently cited
-                    threshold C_L = 3.57 — the value associated with the transition to well-connected, likely-
+                    threshold C_L = 3.57 - the value associated with the transition to well-connected, likely-
                     percolating networks in several published topological classifications. The observed data point
                     is plotted as an amber marker with an annotated C_L value.
                 </p>
@@ -660,7 +660,7 @@ p_II = (1 − p_C)²        p_CC = p_C²        p_IC = 2·p_C·(1 − p_C)</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 7.3</strong> — Branch Topology (I-I · I-C · C-C) ternary diagram showing the theoretical random-network locus (blue curve with C_B tick marks) and the observed branch-population point (white marker).</span>
+                    <span class="ph-caption"><strong>Figure 7.3</strong> - Branch Topology (I-I · I-C · C-C) ternary diagram showing the theoretical random-network locus (blue curve with C_B tick marks) and the observed branch-population point (white marker).</span>
                 </figure>
 
                 <h3 id="7.7">7.7 Empty and Loading States</h3>
@@ -677,7 +677,7 @@ p_II = (1 − p_C)²        p_CC = p_C²        p_IC = 2·p_C·(1 − p_C)</div>
                     background/foreground/grid/border colour variables and their own border line width and grid
                     line width entries (see <a href="#3.4">Section 3.4</a>), so the two families can be styled
                     completely independently. Within a family, though, every diagram shares one consistent,
-                    publication-ready style suite — the four individual ternary diagrams and the 2×2 dashboard all
+                    publication-ready style suite - the four individual ternary diagrams and the 2×2 dashboard all
                     read the same Ternary Settings. Corner labels and axis titles automatically scale with the
                     workspace's global font-size control (<code>mpl.rcParams['axes.titlesize']</code>).
                 </p>
@@ -693,9 +693,9 @@ p_II = (1 − p_C)²        p_CC = p_C²        p_IC = 2·p_C·(1 − p_C)</div>
                     <li>Adjust "Node snap tolerance" as needed (e.g. from 0.1 m to 0.25 m for coarse digitisation) and press "↻ Recalculate".</li>
                     <li>Decide on boundary I-nodes: use exclusion (the default) for an arbitrary rectangular crop of a larger fracture field; use inclusion if fracture tips genuinely terminate at a natural geological boundary such as a bounding fault.</li>
                     <li>Read the I-Y-X Summary card: for example, I = 42, Y = 118, X = 76, Total = 236, Branches = 310, CF = 0.822, C̄ = 0.877, B₂₂ = 4.6.</li>
-                    <li>Switch to the I-Y-X Ternary diagram — a point sitting close to the Y-X edge (away from the I apex) indicates a well-connected network.</li>
-                    <li>Switch to the C_L diagram — a point to the right of the dashed C_L = 3.57 contour indicates a topologically well-connected, likely-percolating regime.</li>
-                    <li>Switch to the Branch Topology diagram — a point displaced toward the C-C corner relative to the random-network locus suggests connectivity in excess of a purely random linking process, consistent with mechanically controlled fracture growth.</li>
+                    <li>Switch to the I-Y-X Ternary diagram - a point sitting close to the Y-X edge (away from the I apex) indicates a well-connected network.</li>
+                    <li>Switch to the C_L diagram - a point to the right of the dashed C_L = 3.57 contour indicates a topologically well-connected, likely-percolating regime.</li>
+                    <li>Switch to the Branch Topology diagram - a point displaced toward the C-C corner relative to the random-network locus suggests connectivity in excess of a purely random linking process, consistent with mechanically controlled fracture growth.</li>
                     <li>Use "⬇ Save Image" on each diagram of interest to export 300 dpi PNGs to the project's <code>FracSTAT_plot_exports</code> folder for inclusion in a report or publication.</li>
                 </ol>
 
@@ -704,7 +704,7 @@ p_II = (1 − p_C)²        p_CC = p_C²        p_IC = 2·p_C·(1 − p_C)</div>
                     Consider a network reporting I = 10, Y = 20, X = 10 (N = 40 nodes). The node census fixes the
                     branch population before any branch is walked: the branch ends sum to 10·1 + 20·3 + 10·4 = 110,
                     so N_B = 110 / 2 = 55. Ten of those ends are isolated, so the walked census must satisfy
-                    2·N_II + N_IC = 10 and N_II + N_IC + N_CC = 55 — for instance N_II = 0, N_IC = 10, N_CC = 45.
+                    2·N_II + N_IC = 10 and N_II + N_IC + N_CC = 55 - for instance N_II = 0, N_IC = 10, N_CC = 45.
                     The connectivity statistics are:
                 </p>
                 <div class="formula-block">
@@ -740,7 +740,7 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                     intervals with identical fracture intensity (P10, P21, or B₂₂) can have
                     dramatically different bulk permeability if one is dominated by isolated fractures (high
                     I-node fraction, low CF) while the other forms an interconnected lattice (high X/Y-node
-                    fraction, high CF) — the classic result that effective permeability rises steeply with the
+                    fraction, high CF) - the classic result that effective permeability rises steeply with the
                     degree of interconnection rather than with fracture abundance
                     <a class="cite" href="#ref-long1985">(Long and Witherspoon, 1985;</a>
                     <a class="cite" href="#ref-odling1999">Odling et al., 1999)</a>.
@@ -752,7 +752,7 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                     with a more mature, multiply-reactivated fracture system where successive fracture sets have
                     propagated through pre-existing fractures rather than systematically terminating against them.
                     Conversely, a network dominated by Y-nodes frequently records a clear relative-age sequence,
-                    with younger, shorter fractures terminating against an earlier, more continuous fracture set —
+                    with younger, shorter fractures terminating against an earlier, more continuous fracture set -
                     a pattern common in systematically jointed sedimentary sequences with a dominant
                     bedding-perpendicular joint set.
                 </p>
@@ -776,7 +776,7 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                 <h4 id="9.4">9.4 Dead-End Branches (I-C) and Hydraulic Significance</h4>
                 <p>
                     A large I-C (dead-end spur) fraction indicates that a substantial portion of the mapped
-                    fracture length — while nominally connected to the main network at one end — terminates in
+                    fracture length - while nominally connected to the main network at one end - terminates in
                     intact rock at the other and cannot itself provide a through-going flow path. Distinguishing
                     the C-C (fully connected, potentially conductive) branch population from the I-C and I-I
                     populations is therefore directly relevant when the Connectivity results are combined with
@@ -841,7 +841,7 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                     For SVG traces exceeding several thousand segments, consider increasing the Curve step (px)
                     parameter when loading the SVG to reduce the number of straight-line segments used to
                     approximate curved traces. Adjust the snap tolerance thoughtfully before pressing Recalculate
-                    rather than repeatedly nudging it — each change re-triggers the network calculation. Leave
+                    rather than repeatedly nudging it - each change re-triggers the network calculation. Leave
                     "Show node labels" off for very dense networks, as densely overlapping text labels can
                     noticeably slow down canvas rendering and obscure the spatial map.
                 </p>
@@ -942,7 +942,7 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                     <li id="ref-long1985">Long, J. C. S., &amp; Witherspoon, P. A. (1985). The relationship of the degree of interconnection to permeability in fracture networks. <em>Journal of Geophysical Research: Solid Earth</em>, 90(B4), 3087–3098. <a href="https://doi.org/10.1029/JB090iB04p03087" target="_blank" rel="noopener">https://doi.org/10.1029/JB090iB04p03087</a></li>
                     <li id="ref-nrc1996">National Research Council (1996). <em>Rock Fractures and Fluid Flow: Contemporary Understanding and Applications</em>. National Academies Press, Washington, D.C. <a href="https://doi.org/10.17226/2309" target="_blank" rel="noopener">https://doi.org/10.17226/2309</a></li>
                     <li id="ref-odling1999">Odling, N. E., Gillespie, P., Bourgine, B., Castaing, C., Chilès, J. P., Christensen, N. P., … Watterson, J. (1999). Variations in fracture system geometry and their implications for fluid flow in fractured hydrocarbon reservoirs. <em>Petroleum Geoscience</em>, 5(4), 373–384. <a href="https://doi.org/10.1144/petgeo.5.4.373" target="_blank" rel="noopener">https://doi.org/10.1144/petgeo.5.4.373</a></li>
-                    <li id="ref-robinson1983">Robinson, P. C. (1983). Connectivity of fracture systems — a percolation theory approach. <em>Journal of Physics A: Mathematical and General</em>, 16(3), 605–614. <a href="https://doi.org/10.1088/0305-4470/16/3/020" target="_blank" rel="noopener">https://doi.org/10.1088/0305-4470/16/3/020</a></li>
+                    <li id="ref-robinson1983">Robinson, P. C. (1983). Connectivity of fracture systems - a percolation theory approach. <em>Journal of Physics A: Mathematical and General</em>, 16(3), 605–614. <a href="https://doi.org/10.1088/0305-4470/16/3/020" target="_blank" rel="noopener">https://doi.org/10.1088/0305-4470/16/3/020</a></li>
                 </ul>
                 <h3 id="13.3">13.3 Sampling, Intensity and Software Implementations</h3>
                 <ul class="ref-list">

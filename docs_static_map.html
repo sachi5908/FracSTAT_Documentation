@@ -77,8 +77,8 @@
                 </p>
                 <ul>
                     <li><strong>Outcrop images</strong> with a referenced scale, digitized inside FracSTAT itself.</li>
-                    <li><strong>SVG files</strong> — fracture traces already digitized in a vector‑graphics program such as Adobe Illustrator, CorelDraw, or Inkscape.</li>
-                    <li><strong>Tabulated data</strong> (Excel/CSV) — spreadsheets containing Fracture ID, strike, dip, length, aperture and similar attributes.</li>
+                    <li><strong>SVG files</strong> - fracture traces already digitized in a vector‑graphics program such as Adobe Illustrator, CorelDraw, or Inkscape.</li>
+                    <li><strong>Tabulated data</strong> (Excel/CSV) - spreadsheets containing Fracture ID, strike, dip, length, aperture and similar attributes.</li>
                 </ul>
 
                 <figure class="figure-block">
@@ -88,7 +88,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.1</strong> — GUI of the Static Analyzer module showing the data‑import options, from which users can import,
+                    <span class="ph-caption"><strong>Figure 2.1</strong> - GUI of the Static Analyzer module showing the data‑import options, from which users can import,
                     prepare and statistically analyse fracture traces.</span>
                 </figure>
 
@@ -108,7 +108,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.2</strong> — Data import using the "Load SVG" tab. Once clicked, users select an SVG file and it is uploaded to the GUI.</span>
+                    <span class="ph-caption"><strong>Figure 2.2</strong> - Data import using the "Load SVG" tab. Once clicked, users select an SVG file and it is uploaded to the GUI.</span>
                 </figure>
 
                 <h3 id="1.2">1.2 Load Excel</h3>
@@ -116,7 +116,7 @@
                     If your fracture information already exists as a spreadsheet or CSV, use the
                     <strong>Load Excel</strong> option instead of digitizing anything. The file is parsed by
                     <code>core.excel_loader.read_excel_segments()</code>, which auto‑detects which of five supported
-                    layouts your file matches — purely from its column headers. Column names are matched
+                    layouts your file matches - purely from its column headers. Column names are matched
                     case‑insensitively, and spaces, hyphens and underscores are ignored, so "Dip Direction",
                     "dip_direction" and "DipDirection" are all read the same way. Any extra columns your file
                     happens to contain are simply ignored. Any unrecognised rows are skipped rather than crashing
@@ -126,7 +126,7 @@
                 <div class="tip-box">
                     <strong>Tip:</strong> before the file picker even opens, clicking <strong>Load Excel</strong>
                     shows an in‑app <em>"Accepted Excel Formats"</em> reference dialog listing exactly the four
-                    header‑based schemas below, each with its own colour‑coded example table — so you can check
+                    header‑based schemas below, each with its own colour‑coded example table - so you can check
                     your spreadsheet's column names without leaving FracSTAT.
                 </div>
 
@@ -134,16 +134,16 @@
                     <strong>How to read the tables below:</strong>
                 </p>
                 <div class="excel-legend">
-                    <span class="excel-legend-item"><span class="excel-swatch req"></span>Required column — the file won't load without it</span>
-                    <span class="excel-legend-item"><span class="excel-swatch opt"></span>Optional column — used when present, safely skipped when absent</span>
+                    <span class="excel-legend-item"><span class="excel-swatch req"></span>Required column - the file won't load without it</span>
+                    <span class="excel-legend-item"><span class="excel-swatch opt"></span>Optional column - used when present, safely skipped when absent</span>
                 </div>
 
-                <h4>Format 1 — Segment Coordinates</h4>
+                <h4>Format 1 - Segment Coordinates</h4>
                 <p>
                     Real‑world endpoint coordinates for each segment. This is also the format FracSTAT's own exported
                     results use, so a file you exported earlier can be re‑imported directly. Segments loaded this way
                     are flagged internally to keep their real‑world 1:1 scale, exactly like spatial Excel/CSV data
-                    described in <a href="#8.1">Section 8.1</a> — no rescaling to a profile box is applied.
+                    described in <a href="#8.1">Section 8.1</a> - no rescaling to a profile box is applied.
                 </p>
                 <table class="excel-format-table">
                     <tr>
@@ -168,12 +168,12 @@
                     <tr><th>Feeds</th><td>Map generation, rose diagrams, table data, fracture length statistics, exports</td></tr>
                 </table>
 
-                <h4>Format 2 — Fracture Plane Orientation (legacy)</h4>
+                <h4>Format 2 - Fracture Plane Orientation (legacy)</h4>
                 <p>
-                    A per‑fracture Strike/Dip table — the classic structural‑geology field‑notebook layout, with no
+                    A per‑fracture Strike/Dip table - the classic structural‑geology field‑notebook layout, with no
                     real X/Y coordinates. Because there's no genuine spatial geometry to plot, files in this format
                     show the "no spatial coordinates" message on the Fracture Map tab (see
-                    <a href="#reading-map">Section 10</a>) — but their orientation and length data still drive the
+                    <a href="#reading-map">Section 10</a>) - but their orientation and length data still drive the
                     Histogram, Rose, and Stereonet tabs normally.
                 </p>
                 <table class="excel-format-table">
@@ -198,14 +198,14 @@
                 <div class="note-box">
                     <strong>Note:</strong> Strike must be 0–360° and Dip must be 0–90°, or the whole file is
                     rejected with an error listing exactly which rows are out of range. Strike is <em>not</em>
-                    folded to 0–180° on import — the full 0–360° value is kept so the correct dip direction
+                    folded to 0–180° on import - the full 0–360° value is kept so the correct dip direction
                     (strike + 90°, right‑hand rule) is preserved for stress calculations.
                 </div>
 
-                <h4>Format 3 — Pole Orientation</h4>
+                <h4>Format 3 - Pole Orientation</h4>
                 <p>
                     Trend/Plunge of the fracture <em>pole</em> (the normal to the fracture plane) rather than the
-                    plane itself — common when data comes from a stereonet‑based field survey. FracSTAT converts
+                    plane itself - common when data comes from a stereonet‑based field survey. FracSTAT converts
                     each pole to an equivalent strike/dip internally. Like Format 2, there's no real coordinate
                     geometry, so the Fracture Map tab shows the "no spatial coordinates" message, while Histogram,
                     Rose and Stereonet still work normally.
@@ -223,13 +223,13 @@
                 <div class="tip-box">
                     <strong>Bonus format:</strong> a plain, headerless two‑column <code>.txt</code> file of
                     <em>Plunge Trend</em> values (whitespace‑separated, one pole per line, <code>#</code> lines
-                    treated as comments) is also accepted — useful for pole data exported straight from other
+                    treated as comments) is also accepted - useful for pole data exported straight from other
                     stereonet software with no header row at all.
                 </div>
 
-                <h4>Format 4 — Focal Mechanism</h4>
+                <h4>Format 4 - Focal Mechanism</h4>
                 <p>
-                    Earthquake nodal‑plane data — e.g. exported from the Global CMT catalog — carrying a real
+                    Earthquake nodal‑plane data - e.g. exported from the Global CMT catalog - carrying a real
                     Lat/Lon location for each event. Because real coordinates are present, files in this format
                     <strong>do</strong> render on the Fracture Map tab, but as a true geographic Lat/Lon map rather
                     than the standard pixel‑space fracture map (see <a href="#maths">Section 8</a>). Each event
@@ -268,17 +268,17 @@
                 <h4>How each format appears on this tab</h4>
                 <table>
                     <tr><th>Format</th><th>Has real coordinates?</th><th>What the Fracture Map tab shows</th></tr>
-                    <tr><td>1 — Segment Coordinates</td><td>Yes (X/Y, 1:1 scale)</td><td>Standard fracture map, same as SVG data</td></tr>
-                    <tr><td>2 — Fracture Plane Orientation</td><td>No</td><td>"No spatial coordinates" message — use Histogram/Rose/Stereonet instead</td></tr>
-                    <tr><td>3 — Pole Orientation</td><td>No</td><td>"No spatial coordinates" message — use Histogram/Rose/Stereonet instead</td></tr>
-                    <tr><td>4 — Focal Mechanism</td><td>Yes (Lat/Lon)</td><td>Geographic Lat/Lon map of event locations</td></tr>
+                    <tr><td>1 - Segment Coordinates</td><td>Yes (X/Y, 1:1 scale)</td><td>Standard fracture map, same as SVG data</td></tr>
+                    <tr><td>2 - Fracture Plane Orientation</td><td>No</td><td>"No spatial coordinates" message - use Histogram/Rose/Stereonet instead</td></tr>
+                    <tr><td>3 - Pole Orientation</td><td>No</td><td>"No spatial coordinates" message - use Histogram/Rose/Stereonet instead</td></tr>
+                    <tr><td>4 - Focal Mechanism</td><td>Yes (Lat/Lon)</td><td>Geographic Lat/Lon map of event locations</td></tr>
                 </table>
 
                 <div class="tip-box">
                     <strong>Automatic unit detection:</strong> FracSTAT also scans column headers such as
                     <code>Length_cm</code>, <code>X1_mm</code>, or <code>Y1 (km)</code> and, when a spatial format
                     is detected, automatically sets the <strong>Display units</strong> dropdown
-                    (<a href="#5.2">Section 5.2</a>) to match — so you don't need to convert units
+                    (<a href="#5.2">Section 5.2</a>) to match - so you don't need to convert units
                     yourself before importing.
                 </div>
 
@@ -289,14 +289,14 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.3</strong> — Data import using the "Load Excel" tab. Once clicked, users select the Excel file and it is uploaded to the GUI.</span>
+                    <span class="ph-caption"><strong>Figure 2.3</strong> - Data import using the "Load Excel" tab. Once clicked, users select the Excel file and it is uploaded to the GUI.</span>
                 </figure>
 
                 <h3 id="1.3">1.3 Trace Map (digitizing a photo)</h3>
                 <p>
                     If all you have is a field photograph, use the integrated <strong>Trace Map</strong> tool to
                     digitize fracture traces directly inside FracSTAT. The digitized traces feed straight into the
-                    same geometric, statistical and topological analysis as an imported SVG or Excel file — there is
+                    same geometric, statistical and topological analysis as an imported SVG or Excel file - there is
                     no need for external digitizing software.
                 </p>
                 <figure class="figure-block">
@@ -306,7 +306,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.4</strong> — Data import using the "Trace Map" tab. Users select and upload a photograph, then digitize
+                    <span class="ph-caption"><strong>Figure 2.4</strong> - Data import using the "Trace Map" tab. Users select and upload a photograph, then digitize
                     fracture traces using the fully integrated tool.</span>
                 </figure>
 
@@ -334,24 +334,24 @@
                 <table>
                     <tr><th>Tool</th><th>What it does</th></tr>
                     <tr><td>Select Tool</td><td>Selects existing traces for editing, repositioning, or deletion.</td></tr>
-                    <tr><td>Pen Tool</td><td>The primary digitizing tool — manually trace fracture segments over the reference image, following each fracture as faithfully as possible. Left double-click, right-click, or press <kbd>Enter</kbd> to finish the active trace while staying in Pen Tool (see the <a href="trace-map.html">Trace Map Guide</a>).</td></tr>
+                    <tr><td>Pen Tool</td><td>The primary digitizing tool - manually trace fracture segments over the reference image, following each fracture as faithfully as possible. Left double-click, right-click, or press <kbd>Enter</kbd> to finish the active trace while staying in Pen Tool (see the <a href="trace-map.html">Trace Map Guide</a>).</td></tr>
                     <tr><td>Erase Tool</td><td>Removes unwanted traces or portions of existing digitized features.</td></tr>
-                    <tr><td>Hand Tool</td><td>Pans across the workspace — useful for large outcrop images.</td></tr>
+                    <tr><td>Hand Tool</td><td>Pans across the workspace - useful for large outcrop images.</td></tr>
                     <tr><td>Crop Tool</td><td>Crops the reference image to the region of interest, improving mapping efficiency.</td></tr>
                     <tr><td>Image Settings</td><td>Adjusts brightness, contrast, or transparency of the reference image so traces are easier to see in different lighting.</td></tr>
-                    <tr><td>Trace Colour</td><td>Assigns colours to traces — handy for distinguishing fracture sets, generations, lithological domains, or interpreters.</td></tr>
+                    <tr><td>Trace Colour</td><td>Assigns colours to traces - handy for distinguishing fracture sets, generations, lithological domains, or interpreters.</td></tr>
                 </table>
 
                 <div class="tip-box">
                     <strong>Beginner tip:</strong> zoom in with the Hand Tool before you start tracing with the Pen
-                    Tool — the more precisely you follow the true fracture path, the more accurate every downstream
+                    Tool - the more precisely you follow the true fracture path, the more accurate every downstream
                     statistic (length, strike, intensity) will be.
                 </div>
 
                 <!-- ================================================= -->
                 <h2 id="scale-calibration">3. Calibrating the Scale</h2>
                 <p>
-                    Once digitizing is finished, the traces are still in raw pixel space — they need a real‑world
+                    Once digitizing is finished, the traces are still in raw pixel space - they need a real‑world
                     scale before any quantitative analysis means anything. Click the scale‑bar icon in the top‑right
                     corner of the interface to open the Scale Calibration tool.
                 </p>
@@ -362,7 +362,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.5</strong> — Scale Calibration interface used to scale the fracture traces digitized from an outcrop image.</span>
+                    <span class="ph-caption"><strong>Figure 2.5</strong> - Scale Calibration interface used to scale the fracture traces digitized from an outcrop image.</span>
                 </figure>
                 <figure class="figure-block">
                     <div class="figure-img-wrap">
@@ -371,7 +371,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.6</strong> — Scale Calibration interface showing the function of the different tabs used to scale the digitized traces.</span>
+                    <span class="ph-caption"><strong>Figure 2.6</strong> - Scale Calibration interface showing the function of the different tabs used to scale the digitized traces.</span>
                 </figure>
                 <p>
                     In <strong>Image Scale Calibration</strong> (<code>core/scale.py</code>), uploading a photograph
@@ -394,7 +394,7 @@
                     fields (see <a href="#5.2">Section 5.2</a>). Because the same factor is applied to both axes, the
                     traces may not fill the profile box exactly; angles and relative lengths are preserved instead.
                     For spatial Excel/CSV data, no rescaling
-                    is performed — the coordinates are trusted to already be in real‑world units. The exact formulas
+                    is performed - the coordinates are trusted to already be in real‑world units. The exact formulas
                     are given in <a href="#maths">Section 8</a>.
                 </p>
 
@@ -418,7 +418,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.7</strong> — Fracture Map interface showing the spatial layout of digitized fracture traces on an outcrop image.</span>
+                    <span class="ph-caption"><strong>Figure 2.7</strong> - Fracture Map interface showing the spatial layout of digitized fracture traces on an outcrop image.</span>
                 </figure>
 
                 <!-- ================================================= -->
@@ -431,10 +431,10 @@
                     time the data or the profile changes:
                 </p>
                 <ul>
-                    <li><strong>Traces</strong> — total number of distinct fracture traces (unique Trace IDs).</li>
-                    <li><strong>Segments</strong> — total number of individual fracture segments (a trace may consist of several segments).</li>
-                    <li><strong>Nodes</strong> — total count of topological nodes (I + Y + X + C — see <a href="#topology">Section 9</a>).</li>
-                    <li><strong>Total Length</strong> — sum of every segment's length, shown in your chosen display unit.</li>
+                    <li><strong>Traces</strong> - total number of distinct fracture traces (unique Trace IDs).</li>
+                    <li><strong>Segments</strong> - total number of individual fracture segments (a trace may consist of several segments).</li>
+                    <li><strong>Nodes</strong> - total count of topological nodes (I + Y + X + C - see <a href="#topology">Section 9</a>).</li>
+                    <li><strong>Total Length</strong> - sum of every segment's length, shown in your chosen display unit.</li>
                 </ul>
 
                 <h3 id="5.2">5.2 Profile &amp; Units</h3>
@@ -444,7 +444,7 @@
                     scale calibration is performed, these fields default to <strong>260&nbsp;m (Width) × 100&nbsp;m
                     (Length)</strong>. Changing either value and pressing <kbd>Enter</kbd> re‑runs the geometry
                     calculation and refreshes every tab. <strong>Display units</strong> lets you switch between
-                    metres, centimetres, millimetres and kilometres — FracSTAT automatically converts the profile
+                    metres, centimetres, millimetres and kilometres - FracSTAT automatically converts the profile
                     width/length values for you when you change the unit, and keeps the Dynamic Analyzer workspace
                     in sync.
                 </p>
@@ -452,7 +452,7 @@
                     These two fields set the box the geometry is fitted <em>into</em>, not the exact extent it is
                     stretched <em>to</em>. Scaling is isotropic (<a href="#8.1">Section 8.1</a>), so only the more
                     restrictive of the two limits binds and the traces may fall short of the other. If the mapped
-                    traces look smaller than the box you declared, that is aspect preservation doing its job — the
+                    traces look smaller than the box you declared, that is aspect preservation doing its job - the
                     alternative would silently shear every strike in the dataset. Where an exact units‑per‑pixel
                     calibration exists, it takes precedence over these fields entirely.
                 </p>
@@ -460,11 +460,11 @@
                 <h3 id="5.3">5.3 Display Mode</h3>
                 <table>
                     <tr><th>Control</th><th>What it does</th></tr>
-                    <tr><td>Colour segments by</td><td>Chooses how fracture lines are coloured — <em>Traces</em>, <em>Segments by Strike</em>, <em>Segments by Length</em>, or <em>Traces by Length</em>. See <a href="#colour-modes">Section 6</a> for full detail.</td></tr>
+                    <tr><td>Colour segments by</td><td>Chooses how fracture lines are coloured - <em>Traces</em>, <em>Segments by Strike</em>, <em>Segments by Length</em>, or <em>Traces by Length</em>. See <a href="#colour-modes">Section 6</a> for full detail.</td></tr>
                     <tr><td>Line width</td><td>Sets the rendered stroke width of every fracture line, in points.</td></tr>
                     <tr><td>Show segment nodes</td><td>Overlays a small marker at every segment endpoint (and at every calculated crossing point), useful for visually checking topology.</td></tr>
                     <tr><td>Show labels</td><td>Displays a text label on the map for each fracture segment, useful for cross‑referencing individual traces against a table or report.</td></tr>
-                    <tr><td>Flip X axis / Flip Y axis</td><td>Mirrors the map horizontally or vertically — handy if your source image was scanned or photographed with an unexpected orientation.</td></tr>
+                    <tr><td>Flip X axis / Flip Y axis</td><td>Mirrors the map horizontally or vertically - handy if your source image was scanned or photographed with an unexpected orientation.</td></tr>
                     <tr><td>Rotate (° from X axis, CCW+)</td><td>Rotates the whole map counter‑clockwise by the given number of degrees.</td></tr>
                     <tr><td>Y‑axis azimuth from North (°)</td><td>Tells FracSTAT how the image's vertical (Y) axis relates to true geographic north, so strikes reported everywhere in the software are north‑referenced rather than image‑referenced. See <a href="#8.2">Section 8.2</a>.</td></tr>
                 </table>
@@ -487,14 +487,14 @@
                     <tr><td>Grid Color / Show grid lines</td><td>Colour and visibility of the coordinate grid behind the traces.</td></tr>
                     <tr><td>Show scale</td><td>Toggles a data‑accurate scale bar in the lower‑right of the map, drawn in the current display unit. The bar can be repositioned by dragging it directly on the map.</td></tr>
                     <tr><td>Scale Color</td><td>Colour used to draw the scale bar (and its label/ticks).</td></tr>
-                    <tr><td>Scale style</td><td>Chooses how the scale bar is rendered — <em>Solid bar</em> (single filled block), <em>Segmented bar</em> (alternating filled/unfilled blocks), or <em>Ticked line</em> (a plain line with end ticks).</td></tr>
+                    <tr><td>Scale style</td><td>Chooses how the scale bar is rendered - <em>Solid bar</em> (single filled block), <em>Segmented bar</em> (alternating filled/unfilled blocks), or <em>Ticked line</em> (a plain line with end ticks).</td></tr>
                     <tr><td>Border Color / Border Width</td><td>Colour and thickness of the axes border (spines).</td></tr>
                 </table>
 
                 <h3 id="5.6">5.6 Background Image</h3>
                 <p>
                     Enable <strong>Show real photo behind traces</strong> to draw your calibrated field photograph
-                    or orthophoto underneath the fracture lines — a quick visual sanity check that the traces line
+                    or orthophoto underneath the fracture lines - a quick visual sanity check that the traces line
                     up with the real outcrop. Use <strong>Change Image…</strong> to pick a different photo, and
                     <strong>Image opacity</strong> (0–1) to fade it so the traces stay legible on top. FracSTAT will
                     try to auto‑detect a suitable image first (one you previously picked, a sidecar image saved next
@@ -503,15 +503,15 @@
                 </p>
                 <div class="note-box">
                     <strong>Note:</strong> the background photo assumes the same bounding box as your fracture
-                    segments, and is only drawn when the map's rotation is 0° — image rotation is not currently
+                    segments, and is only drawn when the map's rotation is 0° - image rotation is not currently
                     supported.
                 </div>
 
                 <h3 id="5.7">5.7 Toolbar (above the canvas)</h3>
                 <ul>
-                    <li><strong>↺ Reset View</strong> — returns the map to its original zoom/pan position.</li>
-                    <li><strong>Save Image</strong> — exports the current figure as a PNG at your configured export DPI.</li>
-                    <li><strong>Zoom label</strong> — shows the current zoom percentage relative to the home view.</li>
+                    <li><strong>↺ Reset View</strong> - returns the map to its original zoom/pan position.</li>
+                    <li><strong>Save Image</strong> - exports the current figure as a PNG at your configured export DPI.</li>
+                    <li><strong>Zoom label</strong> - shows the current zoom percentage relative to the home view.</li>
                 </ul>
 
                 <!-- ================================================= -->
@@ -554,20 +554,20 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 6.1</strong> — Native Fracture Map for Static_Project: 430 traces and 2,023 segments, displayed in centimetres over a calibrated profile approximately 257.86 × 194.15 cm. Segments by Strike uses the 0–180° colour scale; Flip Y axis is enabled and the saved Y-axis azimuth is 327° from North. Colours describe orientation, not stress or slip risk. The Map&#x27;s Nodes card counts geometry vertices; it is not the I-Y-X topology total reported by Connectivity. The settings sidebar continues below the visible area.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 6.1</strong> - Native Fracture Map for Static_Project: 430 traces and 2,023 segments, displayed in centimetres over a calibrated profile approximately 257.86 × 194.15 cm. Segments by Strike uses the 0–180° colour scale; Flip Y axis is enabled and the saved Y-axis azimuth is 327° from North. Colours describe orientation, not stress or slip risk. The Map&#x27;s Nodes card counts geometry vertices; it is not the I-Y-X topology total reported by Connectivity. The settings sidebar continues below the visible area.</figcaption>
                 </figure>
                 <!-- static-visual:map-strike:end -->
 
                 <h2 id="navigating">7. Zooming, Panning and Resetting the View</h2>
                 <ul class="step-list">
-                    <li><strong>Zoom</strong> — scroll the mouse wheel over the map. Zooming is centred on the cursor position, so whatever you're pointing at stays in view.</li>
-                    <li><strong>Pan</strong> — click and drag anywhere on the map with the left mouse button.</li>
-                    <li><strong>Reset</strong> — click <strong>↺ Reset View</strong> in the toolbar to return to the original, fully‑zoomed‑out view.</li>
+                    <li><strong>Zoom</strong> - scroll the mouse wheel over the map. Zooming is centred on the cursor position, so whatever you're pointing at stays in view.</li>
+                    <li><strong>Pan</strong> - click and drag anywhere on the map with the left mouse button.</li>
+                    <li><strong>Reset</strong> - click <strong>↺ Reset View</strong> in the toolbar to return to the original, fully‑zoomed‑out view.</li>
                 </ul>
                 <p>
                     Style changes (colour mode, colours, line width) preserve your current pan/zoom position, so you
                     can zoom into an area of interest and try different display options without losing your place.
-                    Changes that alter the geometry itself — flipping an axis or rotating the map — reset the view,
+                    Changes that alter the geometry itself - flipping an axis or rotating the map - reset the view,
                     since the old zoom position no longer corresponds to the same part of the map.
                 </p>
 
@@ -604,8 +604,8 @@ y' = (y − y_min) · scale</div>
                 <div class="note-box">
                     <strong>Why not separate sx and sy?</strong> Independent factors
                     sx&nbsp;=&nbsp;W/(x_max−x_min) and sy&nbsp;=&nbsp;L/(y_max−y_min) stretch the trace bounding box
-                    to fill the profile rectangle exactly. That is an anisotropic transform — a similarity only when
-                    sx&nbsp;=&nbsp;sy — so it does not preserve angles, and every orientation statistic downstream
+                    to fill the profile rectangle exactly. That is an anisotropic transform - a similarity only when
+                    sx&nbsp;=&nbsp;sy - so it does not preserve angles, and every orientation statistic downstream
                     (strike, rose diagrams, stereonets, Terzaghi weighting) is computed on a sheared network.
                     Orientation analysis requires a conformal map
                     <a class="cite" href="#ref-priest1993">(Priest, 1993, ch. 3)</a>. Measured on a synthetic set, the anisotropic form displaced strike by up
@@ -614,7 +614,7 @@ y' = (y − y_min) · scale</div>
                     that empty space is the correct outcome, not a defect.
                 </div>
                 <p>
-                    For spatial Excel/CSV data, no rescaling is performed — the coordinates are used at 1:1 physical
+                    For spatial Excel/CSV data, no rescaling is performed - the coordinates are used at 1:1 physical
                     scale, on the assumption that they already represent real‑world engineering or geographic units.
                 </p>
 
@@ -659,7 +659,7 @@ Ls = sqrt[ (x2' − x1')² + (y2' − y1')² ]
 
                 <h3 id="8.4">8.4 Trace length</h3>
                 <p>
-                    A trace length is the sum of the lengths of every segment sharing the same Trace identifier —
+                    A trace length is the sum of the lengths of every segment sharing the same Trace identifier -
                     computed as a group‑by‑sum aggregation and joined back onto the segment table. This value feeds
                     both the "Traces by Length" colour mode on this tab and the Histogram tab's trace‑length
                     distribution and the Results tab's summary statistics.
@@ -687,10 +687,10 @@ y_rot = x' · sin(θ) + y' · cos(θ)
                 </p>
                 <table>
                     <tr><th>Node type</th><th>How many segment ends meet there</th><th>Geological meaning</th></tr>
-                    <tr><td><strong>I‑node</strong> (isolated)</td><td>1</td><td>A free‑standing fracture tip that doesn't touch any other fracture — an isolated or under‑sampled end.</td></tr>
-                    <tr><td><strong>C‑node</strong> (continuation)</td><td>2</td><td>A simple joint between two segments — usually just a continuation point along a single digitized trace.</td></tr>
-                    <tr><td><strong>Y‑node</strong> (abutting)</td><td>3</td><td>One fracture terminates against another (a T‑junction) — the terminating fracture is typically younger than, or arrested by, the host fracture.</td></tr>
-                    <tr><td><strong>X‑node</strong> (crossing)</td><td>4 or more</td><td>Two (or more) fractures cross each other — suggesting they were active simultaneously, or sequentially with no mutual arrest.</td></tr>
+                    <tr><td><strong>I‑node</strong> (isolated)</td><td>1</td><td>A free‑standing fracture tip that doesn't touch any other fracture - an isolated or under‑sampled end.</td></tr>
+                    <tr><td><strong>C‑node</strong> (continuation)</td><td>2</td><td>A simple joint between two segments - usually just a continuation point along a single digitized trace.</td></tr>
+                    <tr><td><strong>Y‑node</strong> (abutting)</td><td>3</td><td>One fracture terminates against another (a T‑junction) - the terminating fracture is typically younger than, or arrested by, the host fracture.</td></tr>
+                    <tr><td><strong>X‑node</strong> (crossing)</td><td>4 or more</td><td>Two (or more) fractures cross each other - suggesting they were active simultaneously, or sequentially with no mutual arrest.</td></tr>
                 </table>
                 <p>
                     The ratio of I : Y : X nodes is one of the best single indicators of network connectivity: a
@@ -739,7 +739,7 @@ y_rot = x' · sin(θ) + y' · cos(θ)
                 <p>
                     Switching to <em>Segments by Length</em> or <em>Traces by Length</em> highlights two common
                     biases: <strong>truncation bias</strong> (an excess of very short fractures relative to a true
-                    power‑law distribution — often a digitizing artefact) and <strong>censoring bias</strong> (traces
+                    power‑law distribution - often a digitizing artefact) and <strong>censoring bias</strong> (traces
                     whose true ends lie outside the mapped/scanned area)
                     <a class="cite" href="#ref-pickering1995">(Pickering et al., 1995;</a>
                     <a class="cite" href="#ref-bonnet2001">Bonnet et al., 2001)</a>. Traces whose endpoints lie fully inside the
@@ -752,7 +752,7 @@ y_rot = x' · sin(θ) + y' · cos(θ)
 
                 <h4 id="10.4">10.4 Network connectivity</h4>
                 <p>
-                    Check the I : Y : X node ratio (<a href="#topology">Section 9</a>) — an I‑dominated network (e.g. 0.7 : 0.2 : 0.1) implies
+                    Check the I : Y : X node ratio (<a href="#topology">Section 9</a>) - an I‑dominated network (e.g. 0.7 : 0.2 : 0.1) implies
                     poor connectivity, while a Y/X‑dominated network (e.g. 0.1 : 0.4 : 0.5) implies a highly connected,
                     well‑linked flow network <a class="cite" href="#ref-sanderson2018">(Sanderson and Nixon, 2018)</a>.
                     The Connectivity tab visualises this on a standard ternary diagram.
@@ -768,7 +768,7 @@ y_rot = x' · sin(θ) + y' · cos(θ)
                 </p>
                 <div class="tip-box">
                     <strong>Tip:</strong> for a clean publication figure, set your colour mode, colours, and title
-                    first, hide the grid if you don't need it, and zoom/pan to frame exactly the area you want —
+                    first, hide the grid if you don't need it, and zoom/pan to frame exactly the area you want -
                     the exported image matches whatever is currently on screen.
                 </div>
 

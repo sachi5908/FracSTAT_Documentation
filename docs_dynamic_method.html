@@ -39,7 +39,7 @@
                     Located at <code>dynamic_analyzer/tabs/dynamic_method_tab.py</code>, the <strong>Method</strong>
                     tab (implemented as the mixin class <code>MethodTab</code>) is the Dynamic Analyzer's built-in,
                     read-only reference sheet. Unlike every other tab in the Dynamic Analyzer, it consumes no
-                    project data and produces no plot — it exists purely to document, in one place, the exact
+                    project data and produces no plot - it exists purely to document, in one place, the exact
                     geometric and stress-mechanical formulas that the Map, Rose, Mohr, and Table tabs apply to every
                     loaded fracture segment. It is the single source of truth a user can check to confirm precisely
                     how a reported stress angle, slip tendency, or Coulomb failure state was derived.
@@ -65,7 +65,7 @@
                     The Method tab occupies the full width of its workspace tab with a single scrollable
                     <code>CTkTextbox</code> widget, padded 20&nbsp;px on every side to give the text a clean,
                     card-like appearance. There is no sidebar, no plot canvas, and no interactive control of any
-                    kind — the widget is explicitly locked to a read-only (<code>state="disabled"</code>) state
+                    kind - the widget is explicitly locked to a read-only (<code>state="disabled"</code>) state
                     immediately after its content is inserted, so the tab behaves purely as documentation rendered
                     inside the application itself rather than as an analysis surface.
                 </p>
@@ -77,13 +77,13 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 1.1</strong> — The Dynamic Analyzer's Method tab, showing the titled sections, inline mathematical formulas, and subscripted symbol notation rendered inside the read-only reference textbox.</span>
+                    <span class="ph-caption"><strong>Figure 1.1</strong> - The Dynamic Analyzer's Method tab, showing the titled sections, inline mathematical formulas, and subscripted symbol notation rendered inside the read-only reference textbox.</span>
                 </figure>
 
                 <!-- ================================================= -->
                 <h2 id="purpose">2. Purpose and Scope</h2>
                 <p>
-                    Every other tab in the Dynamic Analyzer — Map, Rose, Mohr, Stereonet, and Table — resolves
+                    Every other tab in the Dynamic Analyzer - Map, Rose, Mohr, Stereonet, and Table - resolves
                     stress onto fracture planes and reports derived quantities such as slip tendency, dilation
                     tendency, susceptibility, and Coulomb failure state, but none of them re-explain the underlying
                     formulas at the point of use. The Method tab exists to close that gap: it is a static,
@@ -94,8 +94,8 @@
                     reported elsewhere in the workspace is defined.
                 </p>
                 <p>
-                    Because the tab performs no calculation of its own — it only documents calculations performed
-                    by other tabs — it has no data-input requirements, no settings, and no redraw logic. Its entire
+                    Because the tab performs no calculation of its own - it only documents calculations performed
+                    by other tabs - it has no data-input requirements, no settings, and no redraw logic. Its entire
                     behaviour is determined once, at tab-build time, by the sequence of <code>text.insert()</code>
                     calls in <code>_build_method_tab()</code>.
                 </p>
@@ -119,9 +119,9 @@
                     <strong>Note:</strong> because a plain <code>CTkTextbox</code> cannot mix a smaller, baseline-shifted
                     run of characters into the middle of a single inserted string, every subscripted symbol used in
                     the Tendency Metrics section (T<sub>s</sub>, T<sub>d</sub>, S<sub>f</sub>) is built from three
-                    separate <code>insert()</code> calls — the base letter tagged <code>math</code>, the subscript
+                    separate <code>insert()</code> calls - the base letter tagged <code>math</code>, the subscript
                     character tagged with the combined <code>("math", "sub")</code> tuple, and the remainder of the
-                    formula tagged <code>math</code> again — rather than from one call carrying the whole line.
+                    formula tagged <code>math</code> again - rather than from one call carrying the whole line.
                 </div>
 
                 <!-- ================================================= -->
@@ -139,15 +139,15 @@
                     stress calculation begins. A line primitive in the source SVG becomes exactly one segment;
                     curved primitives are sampled into a series of shorter straight segments according to the
                     workspace's Curve step setting, exactly mirroring the tessellation approach used by the Static
-                    Analyzer's geometry engine. Every resulting segment — whether from an originally straight or
-                    originally curved trace — is treated identically and calculated independently by every
+                    Analyzer's geometry engine. Every resulting segment - whether from an originally straight or
+                    originally curved trace - is treated identically and calculated independently by every
                     downstream stage.
                 </p>
 
                 <h3 id="4.2">4.2 Profile Scaling and Strike Correction</h3>
                 <p>
                     Raw SVG coordinates exist only in arbitrary digitiser pixel units. FracSTAT rescales the trace
-                    map isotropically into real-world units — using the exact <code>units_per_px</code> factor from
+                    map isotropically into real-world units - using the exact <code>units_per_px</code> factor from
                     Scale Calibration whenever available, and otherwise fitting the trace bounding box inside the
                     declared Profile Width and Profile Length with a single uniform factor
                     <code>min(W / Δx, L / Δy)</code> so that fracture strikes and relative lengths are never sheared
@@ -165,7 +165,7 @@
                 <h3 id="4.3">4.3 Fracture-Plane Normal and Stress Angle</h3>
                 <p>
                     The maximum principal stress σ₁ is supplied as an azimuth measured from true North (or, in
-                    fully orthogonal 3D mode, as its own trend and plunge — see below). FracSTAT does not resolve
+                    fully orthogonal 3D mode, as its own trend and plunge - see below). FracSTAT does not resolve
                     stress directly onto the fracture plane's strike direction; it resolves stress onto the plane's
                     pole, or outward normal, which is built from the corrected strike <em>and the fracture's
                     dip</em> in an (East, North, Up) basis
@@ -176,7 +176,7 @@
                     The normal's vertical component depends directly on dip: a vertical fracture (dip = 90°) has a
                     purely horizontal normal, while a shallowly dipping fracture's normal points mostly upward. The
                     stress angle α reported throughout the app is the angle between this normal and the σ₁ axis,
-                    α = arccos(|n·σ̂₁|) — dip therefore already enters the calculation at this first stage, not just
+                    α = arccos(|n·σ̂₁|) - dip therefore already enters the calculation at this first stage, not just
                     the resolved-stress step that follows.
                 </p>
 
@@ -190,7 +190,7 @@
                 </p>
                 <div class="formula-block">
 c₁ = n · σ̂₁   (horizontal component, along the σ₁ azimuth)
-c₂ = n_z      (vertical component of n — i.e. along σ₂)
+c₂ = n_z      (vertical component of n - i.e. along σ₂)
 c₃ = n · σ̂₃   (horizontal component, perpendicular to σ₁)</div>
                 <p>and the resolved stresses follow from:</p>
                 <div class="formula-block">
@@ -203,7 +203,7 @@ c₃ = n · σ̂₃   (horizontal component, perpendicular to σ₁)</div>
                     which removes σ₂ from the calculation entirely and reduces the problem to two stress axes; as
                     dip decreases from vertical, σ₂ increasingly contributes to the resolved stress. Two fractures
                     with the same strike and stress angle α but different dip will, in general, be resolved onto
-                    different (σₙ, τ) points — dip is not a free parameter that can be ignored when checking a
+                    different (σₙ, τ) points - dip is not a free parameter that can be ignored when checking a
                     reported value by hand.
                 </div>
                 <p>
@@ -221,7 +221,7 @@ c₃ = n · σ̂₃   (horizontal component, perpendicular to σ₁)</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 4.1</strong> — The application&#x27;s read-only Method reference, scrolled to Resolved Stress and Tendency Metrics. This view provides an in-software check of the plane-normal transformation and derived quantities used when interpreting the other figures. It is static reference content, not a project-specific calculation; the displayed horizontal/vertical-axis example should be read with the regime qualifications in the surrounding documentation.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 4.1</strong> - The application&#x27;s read-only Method reference, scrolled to Resolved Stress and Tendency Metrics. This view provides an in-software check of the plane-normal transformation and derived quantities used when interpreting the other figures. It is static reference content, not a project-specific calculation; the displayed horizontal/vertical-axis example should be read with the regime qualifications in the surrounding documentation.</figcaption>
                 </figure>
                 <!-- dynamic-visual:method-stress-reference:end -->
 
@@ -238,7 +238,7 @@ c₃ = n · σ̂₃   (horizontal component, perpendicular to σ₁)</div>
                     <tr><td>CSF</td><td>Critical stress flag</td><td>True where τ ≥ μ(σₙ − Pᶠ) + C₀ <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a></td></tr>
                 </tbody></table>
                 <p>
-                    Here Pᶠ is pore-fluid pressure, C₀ is cohesion, and μ is the coefficient of friction — the same
+                    Here Pᶠ is pore-fluid pressure, C₀ is cohesion, and μ is the coefficient of friction - the same
                     three Coulomb failure-envelope parameters used to draw the failure line on the Mohr diagram.
                     Slip tendency T<sub>s</sub> is the ratio of resolved shear to resolved normal stress and
                     increases toward frictional failure; dilation tendency T<sub>d</sub> measures how close a
@@ -256,7 +256,7 @@ c₃ = n · σ̂₃   (horizontal component, perpendicular to σ₁)</div>
                     σₙ′ = σₙ − Pᶠ, that reading is explicit: a large positive value means a large pressure margin,
                     S<sub>f</sub> = 0 means the plane is already critically stressed, and a negative value means it
                     sits beyond the envelope. Because the quantity <em>is</em> a pore-pressure increment, the
-                    pore-pressure term is always subtracted in S<sub>f</sub> — unlike T<sub>s</sub>, which follows
+                    pore-pressure term is always subtracted in S<sub>f</sub> - unlike T<sub>s</sub>, which follows
                     the selected total or effective slip-tendency basis, and T<sub>d</sub>, which is invariant to
                     subtracting a uniform pore pressure from σ₁, σ₃, and σₙ.
                 </p>
@@ -279,21 +279,21 @@ Sf,norm = 1 − ( Sf − min Sf ) / ( max Sf − min Sf )</div>
                     <strong>T<sub>s,max</sub> is theoretical, not the largest loaded value.</strong> The reference
                     MATLAB script obtains T<sub>s,max</sub> by scanning τ/σₙ over a dense grid of <em>every</em>
                     possible fracture orientation, not over the fractures actually loaded from file. For a diagonal
-                    principal-stress tensor that maximum has the closed form shown above — the tangent from the
-                    origin to the outer σ₁–σ₃ Mohr circle — and depends on σ₁ and σ₃ alone: not on σ₂, not on the
+                    principal-stress tensor that maximum has the closed form shown above - the tangent from the
+                    origin to the outer σ₁–σ₃ Mohr circle - and depends on σ₁ and σ₃ alone: not on σ₂, not on the
                     principal-axis orientation, and not on which poles were digitised.
                     <code>_theoretical_max_slip_tendency(σ₁, σ₃)</code> returns that value, so
                     <code>SlipTendencyNorm</code> reproduces the reference T<sub>s</sub> to numerical precision.
-                    Normalising by <code>df["SlipTendency"].max()</code> instead — the maximum among the loaded
-                    fractures — only agrees by coincidence, when the loaded set happens to contain a plane at or near
+                    Normalising by <code>df["SlipTendency"].max()</code> instead - the maximum among the loaded
+                    fractures - only agrees by coincidence, when the loaded set happens to contain a plane at or near
                     the optimal orientation; otherwise every normalised value is inflated by the ratio of the two
                     maxima. On an effective Ts basis the calculation uses σ₁ − Pᶠ, σ₃ − Pᶠ, and σₙ − Pᶠ. If the minimum principal stress on the selected basis is zero or negative, there is no finite theoretical maximum and normalized Ts is undefined.
                 </div>
                 <div class="note-box">
-                    <strong>S<sub>f,norm</sub> is deliberately inverted.</strong> Because a <em>smaller</em>
+                    <strong>S<sub>f,norm</sub> is inverted by design.</strong> Because a <em>smaller</em>
                     S<sub>f</sub> means a <em>smaller</em> remaining pressure margin, i.e. a plane closer to failure,
                     the min–max rescaling is subtracted from 1 so that the most susceptible planes (lowest
-                    S<sub>f</sub>) map to 1.0 — the "hot" end of every colour ramp — and the most stable planes map to
+                    S<sub>f</sub>) map to 1.0 - the "hot" end of every colour ramp - and the most stable planes map to
                     0.0. Without the inversion the Map, Rose, Mohr and Stereonet colour scales render stable planes as
                     critical and critical planes as stable. If every segment shares the same S<sub>f</sub> (range
                     below 10⁻¹²), the column is set to 0.0 rather than dividing by zero. Note that this rescaling is
@@ -306,7 +306,7 @@ Sf,norm = 1 − ( Sf − min Sf ) / ( max Sf − min Sf )</div>
                 <h2 id="algorithms">5. Implementation: How the Text Is Built</h2>
                 <p>
                     <code>_build_method_tab()</code> runs once, when the Method tab is constructed, and performs no
-                    further work afterward — there are no callbacks, no variable bindings, and no redraw path,
+                    further work afterward - there are no callbacks, no variable bindings, and no redraw path,
                     since nothing on the tab can be edited or reconfigured by the user.
                 </p>
                 <ol class="step-list">
@@ -355,13 +355,13 @@ text.configure(state="disabled")</code></pre>
                     <a class="cite" href="#ref-wallace1951">(Wallace, 1951;</a>
                     <a class="cite" href="#ref-bott1959">Bott, 1959)</a>. The angular difference
                     between the observed slip direction and the direction the entered stress tensor predicts is
-                    reported as the <strong>Rake Misfit</strong> — a low misfit indicates that the assumed stress
+                    reported as the <strong>Rake Misfit</strong> - a low misfit indicates that the assumed stress
                     state is kinematically consistent with the recorded earthquake, while a high misfit suggests the
                     entered principal stress orientation and/or ratio should be reconsidered.
                 </p>
                 <div class="note-box">
                     <strong>Rake sign convention:</strong> rake is interpreted in the standard convention of
-                    <a class="cite" href="#ref-aki1980">Aki and Richards (1980, §4.2)</a>, as used by the GlobalCMT catalogue — measured within the fault plane from the
+                    <a class="cite" href="#ref-aki1980">Aki and Richards (1980, §4.2)</a>, as used by the GlobalCMT catalogue - measured within the fault plane from the
                     strike direction, positive towards the <em>up-dip</em> direction, so that
                     <code>rake&nbsp;=&nbsp;0°</code> is left-lateral, <code>+90°</code> is pure thrust,
                     <code>180°</code> (or <code>-180°</code>) is right-lateral, and <code>-90°</code> is pure normal
@@ -426,7 +426,7 @@ text.configure(state="disabled")</code></pre>
                 <div class="cite-box">
                     <p><strong>Methods statement for the Method tab.</strong> The Method tab produces no figure of its
                     own, so what follows is the statement to use when any stress-resolution result obtained anywhere in
-                    the Dynamic Analyzer is reported — it records the conventions this tab documents:</p>
+                    the Dynamic Analyzer is reported - it records the conventions this tab documents:</p>
                     <p>Fracture-plane poles were constructed from strike and dip in an (East, North, Up) basis
                     <a class="cite" href="#ref-ragan2009">(Ragan, 2009)</a>, with strike corrected to true north by the
                     stated image Y-axis azimuth. A supplied dip azimuth determines right-hand-rule strike for orientation rows. For inclined mapped traces, supply DipDirection by ID or Trace, or explicitly select the right-of-digitising convention. Normal and shear stress were resolved on each pole by full

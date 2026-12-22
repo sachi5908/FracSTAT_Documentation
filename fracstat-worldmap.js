@@ -85,10 +85,10 @@ window.FracSTATWorldMap = (function () {
         const labels = [];
         let previous = 0;
         thresholds.forEach(function (value) {
-            labels.push(previous === 0 ? "1 – " + value : (previous + 1) + " – " + value);
+            labels.push(previous === 0 ? "1 - " + value : (previous + 1) + " - " + value);
             previous = value;
         });
-        if (labels.length) labels[labels.length - 1] = labels[labels.length - 1].replace(/^\d+ – /, "> ");
+        if (labels.length) labels[labels.length - 1] = labels[labels.length - 1].replace(/^\d+ - /, "> ");
         return labels;
     }
 
@@ -142,7 +142,7 @@ window.FracSTATWorldMap = (function () {
     }
 
     // ---------------------------------------------------------------------
-    // create() — the interactive map
+    // create() - the interactive map
     // ---------------------------------------------------------------------
     function create(target, options) {
         const opts = options || {};
@@ -257,10 +257,10 @@ window.FracSTATWorldMap = (function () {
 
         // ---- Legend --------------------------------------------------------
         // Both parts are optional, and the public page uses the second one:
-        //   showLegend: false         — no swatch row at all; the element itself
+        //   showLegend: false         - no swatch row at all; the element itself
         //                               is hidden, so an empty flex row cannot
         //                               leave a stray gap under the map
-        //   showLegendCaption: false  — the swatches stay, only the
+        //   showLegendCaption: false  - the swatches stay, only the
         //                               "Registered downloads per country"
         //                               caption is dropped
         function renderLegend() {
@@ -346,7 +346,7 @@ window.FracSTATWorldMap = (function () {
 
             // Countries with downloads that the basemap does not draw
             // (micro-states such as Monaco or Singapore are not in the 110m
-            // outline file) — reported instead of silently dropped.
+            // outline file) - reported instead of silently dropped.
             const unmatched = [];
             countMap.forEach(function (count, country) {
                 if (count > 0 && !pathsByCountry.has(country)) unmatched.push(country);
@@ -495,7 +495,7 @@ window.FracSTATWorldMap = (function () {
     }
 
     // ---------------------------------------------------------------------
-    // createRankList() — the accessible, always-readable version of the map
+    // createRankList() - the accessible, always-readable version of the map
     //
     // Same data, same colours, same hover: pointing at a row highlights the
     // country on the map and vice versa. Also the fallback for screen readers
@@ -549,7 +549,7 @@ window.FracSTATWorldMap = (function () {
             if (!visible.length) {
                 const empty = document.createElement("li");
                 empty.className = "fs-rank-empty";
-                empty.textContent = opts.emptyText || "No downloads registered yet — be the first!";
+                empty.textContent = opts.emptyText || "No downloads registered yet - be the first!";
                 list.appendChild(empty);
             }
 
@@ -616,14 +616,14 @@ window.FracSTATWorldMap = (function () {
     }
 
     function formatDate(value) {
-        if (!value) return "—";
+        if (!value) return "-";
         const time = Date.parse(value);
         if (isNaN(time)) return String(value);
         return new Date(time).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
     }
 
     // ---------------------------------------------------------------------
-    // renderMeta() — the small "total / countries / last updated" chip row
+    // renderMeta() - the small "total / countries / last updated" chip row
     // shared by the public statistics section and the admin panel.
     // ---------------------------------------------------------------------
     function renderMeta(target, options) {

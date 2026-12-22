@@ -50,9 +50,9 @@
                 <p>
                     The scientific purpose of the Table Tab is threefold. First, it provides an auditable numerical
                     record of every quantity the Dynamic Analyzer computes for every input fracture segment or
-                    fracture plane — orientation, resolved stress, and the four principal geomechanical attributes
+                    fracture plane - orientation, resolved stress, and the four principal geomechanical attributes
                     (slip tendency, dilation tendency, fracture susceptibility, and the Coulomb
-                    critical-fracture classification) — so results can be verified, spot-checked against hand
+                    critical-fracture classification) - so results can be verified, spot-checked against hand
                     calculations, or cross-referenced
                     with the underlying reference implementation in <code>calculator.py</code>. Second, it acts as
                     the authoritative tabular export source: the "Export Excel" action writes the same DataFrame
@@ -97,16 +97,16 @@
                 </p>
                 <p>
                     Within <code>SlipTendencyApp</code>, six named <code>CTkTabview</code> tabs are constructed in a
-                    fixed order — Map, Rose, Mohr, Stereonet, Table, Method — each built by a dedicated
+                    fixed order - Map, Rose, Mohr, Stereonet, Table, Method - each built by a dedicated
                     <code>_build_*_tab</code> method contributed by its mixin class. All six tabs read from two
                     shared, workspace-level attributes maintained by <code>SlipTendencyApp</code>:
                 </p>
                 <ul>
-                    <li><code>self.results</code> — a pandas DataFrame produced by
+                    <li><code>self.results</code> - a pandas DataFrame produced by
                     <code>calculator.run_calculation()</code>, containing one row per fracture segment
                     (SVG-derived) or per fracture plane (Excel/CSV-derived), refreshed every time the user presses
                     Calculate or edits an input that triggers recomputation.</li>
-                    <li><code>self.selected_segment_id</code> — an integer (or <code>None</code>) identifying the
+                    <li><code>self.selected_segment_id</code> - an integer (or <code>None</code>) identifying the
                     segment currently highlighted across every tab, mutated by
                     <code>SlipTendencyApp.select_segment()</code> and <code>SlipTendencyApp.clear_selection()</code>.</li>
                 </ul>
@@ -126,14 +126,14 @@
                     The Table Tab occupies the full main-content region of the Dynamic Analyzer window beneath the
                     shared workspace header (font/colour controls, Load SVG/Load Excel, Save Project, Move Elements,
                     Scale, Switch Mode, Back) and to the right of the collapsible sidebar (Profile &amp; Units,
-                    Stress &amp; Orientation, Display, Actions, Results summary, Selected Segment panel — all shared
+                    Stress &amp; Orientation, Display, Actions, Results summary, Selected Segment panel - all shared
                     with the other tabs). The tab's own layout consists of three stacked regions arranged on a
                     two-column, three-row grid:
                 </p>
                 <ul>
-                    <li><strong>Row 0 — Toolbar:</strong> a transparent frame containing the section label "Segment
+                    <li><strong>Row 0 - Toolbar:</strong> a transparent frame containing the section label "Segment
                     results" (left-aligned, bold) and an "Export Excel" button (right-aligned).</li>
-                    <li><strong>Row 2 — Data grid:</strong> a <code>ttk.Treeview</code> widget (columns-only view,
+                    <li><strong>Row 2 - Data grid:</strong> a <code>ttk.Treeview</code> widget (columns-only view,
                     i.e. no expandable tree hierarchy) occupying column 0, paired with a vertical
                     <code>ttk.Scrollbar</code> in column 1.</li>
                     <li>(Row 1 is intentionally left empty as spacing in the underlying grid definition.)</li>
@@ -151,7 +151,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.1</strong> — Screenshot of the Table Tab: toolbar with "Segment results" label and "Export Excel" button at top; the sixteen-column results grid below, with the currently selected row highlighted and scrolled into view.</span>
+                    <span class="ph-caption"><strong>Figure 2.1</strong> - Screenshot of the Table Tab: toolbar with "Segment results" label and "Export Excel" button at top; the sixteen-column results grid below, with the currently selected row highlighted and scrolled into view.</span>
                 </figure>
 
                 <!-- ================================================= -->
@@ -165,12 +165,12 @@
                     DataFrame's construction pathway differs depending on the data source:
                 </p>
                 <ul>
-                    <li><strong>SVG source</strong> — segments are read by <code>svg_loader.read_svg_segments()</code>,
+                    <li><strong>SVG source</strong> - segments are read by <code>svg_loader.read_svg_segments()</code>,
                     converted from SVG pixel coordinates to physical (metre-equivalent) coordinates using the
                     profile width/length calibration, and their strike is derived from segment geometry via
                     <code>models.segment_strike()</code> and north-corrected via
                     <code>models.north_corrected_strike()</code>.</li>
-                    <li><strong>Excel/CSV source</strong> — segments are read by
+                    <li><strong>Excel/CSV source</strong> - segments are read by
                     <code>excel_loader.read_excel_segments()</code>, which auto-detects one of five input schemas
                     (raw XY segment coordinates, legacy Strike/Dip fracture planes, Trend/Plunge pole data,
                     focal-mechanism nodal-plane tables, or FracSTAT's own exported results format) and populates
@@ -206,9 +206,9 @@
                 <!-- ================================================= -->
                 <h2 id="controls">4. Settings and Controls</h2>
                 <p>
-                    The Table Tab exposes a deliberately minimal control surface: unlike the Map, Rose, Mohr, and
-                    Stereonet tabs — each of which carries an extensive colour/geometry/typography settings panel
-                    — the Table Tab has no cosmetic settings of its own. Its only interactive controls are the
+                    The Table Tab exposes a intentionally minimal control surface: unlike the Map, Rose, Mohr, and
+                    Stereonet tabs - each of which carries an extensive colour/geometry/typography settings panel
+                    - the Table Tab has no cosmetic settings of its own. Its only interactive controls are the
                     Export Excel button, the column headers (for visual reference; the Treeview widget used here
                     does not implement interactive column sorting), row selection via mouse click, and the vertical
                     scrollbar. This design choice keeps the tab focused on its role as a neutral, complete numerical
@@ -219,7 +219,7 @@
                 <table>
                     <tbody><tr><th>Control</th><th>Type</th><th>Behaviour</th></tr>
                     <tr><td>"Segment results"</td><td>Static label (bold, 13 pt)</td><td>Section heading; no interactivity.</td></tr>
-                    <tr><td>Export Excel</td><td>CTkButton, 120×30 px</td><td>Invokes <code>SlipTendencyApp.export_excel()</code>, which writes <code>self.results</code> to a user-chosen .xlsx workbook (sheet "Segment results") via a native Save dialog. If <code>self.results</code> is empty, an error dialog ("Nothing to export — Run a calculation first.") is shown instead. On success, the status bar and a confirmation dialog report the saved row count and file path.</td></tr>
+                    <tr><td>Export Excel</td><td>CTkButton, 120×30 px</td><td>Invokes <code>SlipTendencyApp.export_excel()</code>, which writes <code>self.results</code> to a user-chosen .xlsx workbook (sheet "Segment results") via a native Save dialog. If <code>self.results</code> is empty, an error dialog ("Nothing to export - Run a calculation first.") is shown instead. On success, the status bar and a confirmation dialog report the saved row count and file path.</td></tr>
                 </tbody></table>
 
                 <h3 id="4.2">4.2 Data Grid Controls</h3>
@@ -250,22 +250,22 @@
                 </p>
                 <table>
                     <tbody><tr><th>#</th><th>Column key</th><th>Heading shown</th><th>Format</th><th>Unit</th><th>Meaning</th></tr>
-                    <tr><td>1</td><td>ID</td><td>ID</td><td>integer</td><td>—</td><td>Sequential row identifier assigned during calculation; used as the Treeview row iid and as the cross-tab selection key.</td></tr>
-                    <tr><td>2</td><td>Trace</td><td>Trace</td><td>integer</td><td>—</td><td>Parent trace/fracture-plane group identifier (multiple segments can share one trace for SVG-derived polylines).</td></tr>
-                    <tr><td>3</td><td>Segment</td><td>Segment</td><td>integer</td><td>—</td><td>Index of this segment within its parent trace.</td></tr>
+                    <tr><td>1</td><td>ID</td><td>ID</td><td>integer</td><td>-</td><td>Sequential row identifier assigned during calculation; used as the Treeview row iid and as the cross-tab selection key.</td></tr>
+                    <tr><td>2</td><td>Trace</td><td>Trace</td><td>integer</td><td>-</td><td>Parent trace/fracture-plane group identifier (multiple segments can share one trace for SVG-derived polylines).</td></tr>
+                    <tr><td>3</td><td>Segment</td><td>Segment</td><td>integer</td><td>-</td><td>Index of this segment within its parent trace.</td></tr>
                     <tr><td>4</td><td>Strike</td><td>Strike</td><td>0.0 (1 dp)</td><td>degrees</td><td>North-referenced strike azimuth of the fracture plane, StrikeDeg.</td></tr>
                     <tr><td>5</td><td>Dip</td><td>Dip°</td><td>0.0 (1 dp)</td><td>degrees</td><td>Dip angle of the fracture plane, DipDeg (0–90°).</td></tr>
                     <tr><td>6</td><td>Length</td><td>Length (unit)</td><td>0.00 (2 dp)</td><td>active display unit</td><td>Physical segment length; heading unit updates live with the sidebar's unit selector.</td></tr>
-                    <tr><td>7</td><td>Alpha</td><td>α</td><td>0.0 (1 dp)</td><td>degrees</td><td>Angle between the fracture-plane normal and the σ1 direction, AlphaDeg — governs how strongly the plane is loaded by the maximum principal stress.</td></tr>
+                    <tr><td>7</td><td>Alpha</td><td>α</td><td>0.0 (1 dp)</td><td>degrees</td><td>Angle between the fracture-plane normal and the σ1 direction, AlphaDeg - governs how strongly the plane is loaded by the maximum principal stress.</td></tr>
                     <tr><td>8</td><td>SigmaN</td><td>σₙ</td><td>0.00 (2 dp)</td><td>MPa</td><td>Total resolved normal stress on the plane, SigmaN.</td></tr>
                     <tr><td>9</td><td>Tau</td><td>τ</td><td>0.00 (2 dp)</td><td>MPa</td><td>Resolved shear stress on the plane, Tau.</td></tr>
                     <tr><td>10</td><td>Ts</td><td>Tₛ (raw)</td><td>0.000 (3 dp)</td><td>dimensionless</td><td>Raw (non-normalised) slip tendency τ/σₙ for this specific plane.</td></tr>
-                    <tr><td>11</td><td>TsNorm</td><td>Tₛ (norm)</td><td>0.000 (3 dp) or "—"</td><td>dimensionless, 0–1</td><td>Slip tendency normalised by the theoretical maximum over all possible orientations for the current stress tensor; shown as an em-dash if the column is absent from self.results.</td></tr>
+                    <tr><td>11</td><td>TsNorm</td><td>Tₛ (norm)</td><td>0.000 (3 dp) or "-"</td><td>dimensionless, 0–1</td><td>Slip tendency normalised by the theoretical maximum over all possible orientations for the current stress tensor; shown as an em-dash if the column is absent from self.results.</td></tr>
                     <tr><td>12</td><td>Td</td><td>Td</td><td>0.000 (3 dp)</td><td>dimensionless, 0–1</td><td>Dilation tendency, DilationTendency.</td></tr>
                     <tr><td>13</td><td>Sf</td><td>S_f (Pf-corr.)</td><td>0.00 (2 dp)</td><td>MPa</td><td>Fracture susceptibility including pore-pressure and cohesion correction, FractureSusceptibility.</td></tr>
-                    <tr><td>14</td><td>SfLegacy</td><td>S_f (legacy)</td><td>0.00 (2 dp) or "—"</td><td>MPa</td><td>Original (pre-correction) MATLAB-formula fracture susceptibility, FractureSusceptibilityLegacy; shown as an em-dash if absent.</td></tr>
+                    <tr><td>14</td><td>SfLegacy</td><td>S_f (legacy)</td><td>0.00 (2 dp) or "-"</td><td>MPa</td><td>Original (pre-correction) MATLAB-formula fracture susceptibility, FractureSusceptibilityLegacy; shown as an em-dash if absent.</td></tr>
                     <tr><td>15</td><td>Factor</td><td>Required friction</td><td>0.000 (3 dp)</td><td>dimensionless</td><td>The friction coefficient required to resist the resolved shear stress, max(τ − C₀, 0) / (σₙ − Pf), CriticalFactor. Compare against the sidebar's entered friction coefficient μ to gauge how close a plane is to failure; see <a href="#6.6">Section 6.6</a> for the zero/negative effective-stress cases.</td></tr>
-                    <tr><td>16</td><td>State</td><td>Shear state</td><td>text</td><td>—</td><td>Fsi-based shear state including a separate Non-compressive class; see <a href="#6.6">Section 6.6</a>.</td></tr>
+                    <tr><td>16</td><td>State</td><td>Shear state</td><td>text</td><td>-</td><td>Fsi-based shear state including a separate Non-compressive class; see <a href="#6.6">Section 6.6</a>.</td></tr>
                 </tbody></table>
 
                 <div class="code-window">
@@ -416,27 +416,27 @@ SfLegacy (original)           =  σₙ − τ / μ
                 <!-- ================================================= -->
                 <h2 id="algorithms">7. Algorithms and Internal Workflow</h2>
 
-                <h3 id="7.1">7.1 Tab Construction — <code>_build_table_tab()</code></h3>
+                <h3 id="7.1">7.1 Tab Construction - <code>_build_table_tab()</code></h3>
                 <p>
                     Executed once, during <code>SlipTendencyApp._build_layout()</code>, after the tab's Qt container
                     frame has been created by the CTkTabview. The method performs, in order:
                 </p>
                 <ol class="step-list">
-                    <li><strong>Grid configuration</strong> — row 2 (the data grid row) and column 0 are given
+                    <li><strong>Grid configuration</strong> - row 2 (the data grid row) and column 0 are given
                     weight 1 so the table stretches to fill the tab.</li>
-                    <li><strong>Theme application</strong> — <code>configure_table_style()</code> is invoked
+                    <li><strong>Theme application</strong> - <code>configure_table_style()</code> is invoked
                     immediately so the Treeview's ttk style exists before any rows are inserted (see <a href="#7.3">Section 7.3</a>).</li>
-                    <li><strong>Toolbar construction</strong> — a transparent CTkFrame with the "Segment results"
+                    <li><strong>Toolbar construction</strong> - a transparent CTkFrame with the "Segment results"
                     label and Export Excel button, gridded at row 0.</li>
-                    <li><strong>Column and heading setup</strong> — the fifteen-element columns tuple is used both
+                    <li><strong>Column and heading setup</strong> - the fifteen-element columns tuple is used both
                     to instantiate the <code>ttk.Treeview(columns=columns, show="headings")</code> (note:
                     <code>show="headings"</code> suppresses the default first "#0" tree column, so the widget
                     behaves as a flat, non-hierarchical grid) and to populate each column's heading text from the
                     headings dictionary and a fixed 90 px, centre-anchored column width.</li>
-                    <li><strong>Scrollbar wiring</strong> — a <code>ttk.Scrollbar</code> is created with
+                    <li><strong>Scrollbar wiring</strong> - a <code>ttk.Scrollbar</code> is created with
                     <code>command=self.table.yview</code> and the Treeview's <code>yscrollcommand</code> is bound
                     back to the scrollbar, establishing the standard bidirectional Tk-style scroll contract.</li>
-                    <li><strong>Event binding</strong> — the Treeview's <code>&lt;&lt;TreeviewSelect&gt;&gt;</code>
+                    <li><strong>Event binding</strong> - the Treeview's <code>&lt;&lt;TreeviewSelect&gt;&gt;</code>
                     virtual event (fired by the Treeview whenever the widget's selection changes, whether by mouse or
                     keyboard) is bound to <code>on_table_select</code>.</li>
                 </ol>
@@ -445,7 +445,7 @@ SfLegacy (original)           =  σₙ − τ / μ
                     <code>refresh_table()</code> call, which normally follows the first successful calculation.
                 </p>
 
-                <h3 id="7.2">7.2 Selection Handling — <code>on_table_select()</code></h3>
+                <h3 id="7.2">7.2 Selection Handling - <code>on_table_select()</code></h3>
                 <p>
                     This callback fires on every change to the Treeview's internal selection, including selections
                     made programmatically by <code>refresh_table()</code> itself when it restores a previously
@@ -453,16 +453,16 @@ SfLegacy (original)           =  σₙ − τ / μ
                     handler follows this short-circuit sequence:
                 </p>
                 <ol class="step-list">
-                    <li>Read <code>self.table.selection()</code> — a tuple of currently selected item identifiers
+                    <li>Read <code>self.table.selection()</code> - a tuple of currently selected item identifiers
                     (iids). If empty (e.g. the user clicked empty space below the last row), the handler returns
                     immediately.</li>
                     <li>Parse the first selected iid as an integer with <code>int(selection[0])</code>. The iid
                     was set at insertion time to <code>str(int(row.ID))</code>, so this recovers the numeric
-                    segment ID. If parsing fails (defensive — should not occur given how iids are always assigned),
+                    segment ID. If parsing fails (defensive - should not occur given how iids are always assigned),
                     the handler returns silently.</li>
                     <li>Compare the parsed ID against <code>self.selected_segment_id</code>. If they are already
-                    equal — for example because <code>refresh_table()</code> just re-selected the same row the user
-                    had previously picked — the handler returns without further action, preventing an unnecessary
+                    equal - for example because <code>refresh_table()</code> just re-selected the same row the user
+                    had previously picked - the handler returns without further action, preventing an unnecessary
                     cascade of redraws across the Map, Mohr, and Stereonet tabs.</li>
                     <li>Otherwise, call <code>self.select_segment(segment_id)</code>, the shared cross-tab
                     selection routine defined on <code>SlipTendencyApp</code> itself (see <a href="#sync">Section 8</a>).</li>
@@ -485,9 +485,9 @@ SfLegacy (original)           =  σₙ − τ / μ
         return
     self.select_segment(segment_id)</code></pre>
                 </div>
-                <p class="ph-caption" style="text-align:left; margin: -1rem 0 1.5rem 0;"><code>on_table_select()</code> in full — the short-circuit guards prevent a redundant cascade of redraws whenever the incoming selection already matches the current cross-tab selection.</p>
+                <p class="ph-caption" style="text-align:left; margin: -1rem 0 1.5rem 0;"><code>on_table_select()</code> in full - the short-circuit guards prevent a redundant cascade of redraws whenever the incoming selection already matches the current cross-tab selection.</p>
 
-                <h3 id="7.3">7.3 Theming — <code>configure_table_style()</code></h3>
+                <h3 id="7.3">7.3 Theming - <code>configure_table_style()</code></h3>
                 <p>
                     The Treeview (unlike the regular <code>CTk*</code> controls) does not automatically follow
                     FracSTAT's light/dark
@@ -519,7 +519,7 @@ SfLegacy (original)           =  σₙ − τ / μ
                     be re-enabled.
                 </div>
 
-                <h3 id="7.4">7.4 Refresh Algorithm — <code>refresh_table()</code></h3>
+                <h3 id="7.4">7.4 Refresh Algorithm - <code>refresh_table()</code></h3>
                 <p>
                     <code>refresh_table()</code> is the workhorse of the tab and is called every time
                     <code>self.results</code> changes (after <code>calculate()</code>, after
@@ -529,7 +529,7 @@ SfLegacy (original)           =  σₙ − τ / μ
                     <li><strong>Clear existing rows:</strong> <code>self.table.delete(*self.table.get_children())</code>
                     removes every currently displayed row unconditionally, regardless of how many there are.</li>
                     <li><strong>Empty-result guard:</strong> if <code>self.results.empty</code>, the method returns
-                    immediately, leaving the table blank — this is the state shown before any file has been loaded
+                    immediately, leaving the table blank - this is the state shown before any file has been loaded
                     or calculated.</li>
                     <li><strong>Dynamic unit relabelling:</strong>
                     <code>self.table.heading("Length", text=f"Length ({self.unit_label()})")</code> rewrites the
@@ -539,9 +539,9 @@ SfLegacy (original)           =  σₙ − τ / μ
                     <code>has_sf_legacy</code> are booleans testing whether "SlipTendencyNorm" and
                     "FractureSusceptibilityLegacy" exist as columns in <code>self.results</code>. Because
                     <code>calculator.run_calculation()</code> always adds both columns in the current
-                    implementation, these guards are defensive — they protect the table from raising an
+                    implementation, these guards are defensive - they protect the table from raising an
                     <code>AttributeError</code> if it is ever driven by an older or externally supplied results
-                    DataFrame that lacks one of the derived columns, substituting the placeholder character "—"
+                    DataFrame that lacks one of the derived columns, substituting the placeholder character "-"
                     (em dash) instead.</li>
                     <li><strong>Row insertion loop:</strong>
                     <code>self.results.head(1000).itertuples(index=False)</code> iterates at most the first 1000
@@ -599,8 +599,8 @@ SfLegacy (original)           =  σₙ − τ / μ
                     not exercised from the Table Tab itself, which never forces a tab switch.
                 </p>
                 <p>
-                    Clearing the selection — via the Mohr or Stereonet tabs' "Clear Selection" buttons, which call
-                    <code>SlipTendencyApp.clear_selection()</code> — sets <code>self.selected_segment_id</code>
+                    Clearing the selection - via the Mohr or Stereonet tabs' "Clear Selection" buttons, which call
+                    <code>SlipTendencyApp.clear_selection()</code> - sets <code>self.selected_segment_id</code>
                     back to <code>None</code> and calls <code>refresh_table()</code>, which then finds no matching
                     iid in step 6 of <a href="#7.4">Section 7.4</a> and leaves the table with no row highlighted.
                 </p>
@@ -614,7 +614,7 @@ SfLegacy (original)           =  σₙ − τ / μ
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> — Numerical cross-check of the same selected Excel plane: highlighted row 17 shows strike 51.2°, dip 73.2°, normal stress 52.01 MPa, shear stress 30.32 MPa, raw slip tendency 0.583, normalised slip tendency 0.777, and dilation tendency 0.640. Pore pressure is 0 MPa, so total and effective normal stresses coincide. This screenshot shows the earlier friction-demand bands; current shear-state thresholds use Fsi. Critical here does not mean that the Coulomb failure margin is positive.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> - Numerical cross-check of the same selected Excel plane: highlighted row 17 shows strike 51.2°, dip 73.2°, normal stress 52.01 MPa, shear stress 30.32 MPa, raw slip tendency 0.583, normalised slip tendency 0.777, and dilation tendency 0.640. Pore pressure is 0 MPa, so total and effective normal stresses coincide. This screenshot shows the earlier friction-demand bands; current shear-state thresholds use Fsi. Critical here does not mean that the Coulomb failure margin is positive.</figcaption>
                 </figure>
                 <!-- dynamic-visual:table-linked-selection:end -->
 
@@ -634,9 +634,9 @@ SfLegacy (original)           =  σₙ − τ / μ
                 <h3 id="9.1">9.1 Interpreting Column Distributions</h3>
                 <table>
                     <tbody><tr><th>Observation in the Table Tab</th><th>Geomechanical interpretation</th></tr>
-                    <tr><td>Many rows with CSF = "Yes"</td><td>The current stress tensor is close to, or exceeds, the assumed failure envelope for a large fraction of the fracture population — indicative of a critically stressed fracture network with elevated potential for fluid flow along reactivated planes.</td></tr>
+                    <tr><td>Many rows with CSF = "Yes"</td><td>The current stress tensor is close to, or exceeds, the assumed failure envelope for a large fraction of the fracture population - indicative of a critically stressed fracture network with elevated potential for fluid flow along reactivated planes.</td></tr>
                     <tr><td>TsNorm clustered near 1.0 for a subset of rows</td><td>Those planes are oriented close to the theoretically optimal slip-prone orientation for the current σ1–σ3 differential; in an Andersonian regime this typically corresponds to strikes sub-parallel to σ1 with dip near the frictional-lock angle (~30° from σ1 for μ ≈ 0.6).</td></tr>
-                    <tr><td>Td consistently higher than Ts for the same rows</td><td>Planes are more prone to opening-mode dilation than to frictional slip under the current stress state — relevant when assessing which fractures are more likely to act as open conduits versus shear-reactivated conduits.</td></tr>
+                    <tr><td>Td consistently higher than Ts for the same rows</td><td>Planes are more prone to opening-mode dilation than to frictional slip under the current stress state - relevant when assessing which fractures are more likely to act as open conduits versus shear-reactivated conduits.</td></tr>
                     <tr><td>Sf and SfLegacy diverging substantially</td><td>Indicates a non-trivial pore-pressure (Pf) or cohesion (C₀) input; the magnitude of the divergence is, by construction, approximately equal to Pf when C₀ = 0 (<a href="#6.5">Section 6.5</a>).</td></tr>
                 </tbody></table>
 
@@ -649,7 +649,7 @@ SfLegacy (original)           =  σₙ − τ / μ
                     to tens of thousands of rows):
                 </p>
                 <ul>
-                    <li><strong>Row cap</strong> — <code>refresh_table()</code> iterates only
+                    <li><strong>Row cap</strong> - <code>refresh_table()</code> iterates only
                     <code>self.results.head(1000)</code>, i.e. at most the first one thousand rows in DataFrame
                     order, regardless of the true row count. <code>ttk.Treeview</code> inserts are individually
                     expensive Qt operations, and inserting tens of thousands of rows synchronously on the main GUI
@@ -658,17 +658,17 @@ SfLegacy (original)           =  σₙ − τ / μ
                     This cap affects only the Table Tab's on-screen display and selection restoration; it has no
                     effect on the Map, Rose, Mohr, Stereonet, or Excel-export pathways, all of which continue to
                     operate on the full, uncapped <code>self.results</code> DataFrame.</li>
-                    <li><strong>Full-clear-and-rebuild rather than incremental diffing</strong> — every refresh
+                    <li><strong>Full-clear-and-rebuild rather than incremental diffing</strong> - every refresh
                     deletes all existing rows before reinserting, rather than attempting to compute a minimal diff
                     against the previous state. This trades a theoretically larger amount of Qt work per refresh
-                    for substantially simpler, more robust code with no risk of stale rows, orphaned iids, or
+                    for substantially simpler, more reliable code with no risk of stale rows, orphaned iids, or
                     column-value drift; given the 1000-row cap, the practical cost of full deletion-and-reinsertion
                     is small.</li>
                 </ul>
                 <p>
                     No caching layer, background thread, or asynchronous loading is used for the Table Tab
                     specifically (contrast with, for example, the Static Analyzer's asynchronous SVG/Excel loaders
-                    or the Connectivity tab's lazy, tab-click-triggered recomputation) — the table's own render
+                    or the Connectivity tab's lazy, tab-click-triggered recomputation) - the table's own render
                     cost is low enough, given the row cap, that synchronous execution on the main thread does not
                     perceptibly delay the interface.
                 </p>
@@ -676,7 +676,7 @@ SfLegacy (original)           =  σₙ − τ / μ
                 <h3 id="10.1">10.1 Practical Implication of the 1000-Row Cap</h3>
                 <p>
                     When a dataset exceeds 1000 segments, the on-screen table displays only the first 1000 in
-                    DataFrame order (which is the order segments were produced during loading/calculation —
+                    DataFrame order (which is the order segments were produced during loading/calculation -
                     typically grouped by trace for SVG sources, or by input-file row order for Excel/CSV sources).
                     Analysts working with very dense networks should rely on the Export Excel action to obtain the
                     complete, uncapped dataset for full-population statistical analysis, and should not assume the
@@ -703,8 +703,8 @@ SfLegacy (original)           =  σₙ − τ / μ
                     extension and an "Excel workbook" file-type filter.</li>
                     <li><strong>Write:</strong>
                     <code>self.results.to_excel(filename, index=False, sheet_name="Segment results")</code> writes
-                    the complete (uncapped) DataFrame — every row and every column, including any columns not
-                    rendered in the on-screen table — to a single-sheet workbook. This means the exported file is a
+                    the complete (uncapped) DataFrame - every row and every column, including any columns not
+                    rendered in the on-screen table - to a single-sheet workbook. This means the exported file is a
                     strict superset of what is visually displayed, and is the recommended path for any downstream
                     analysis requiring the full dataset.</li>
                     <li><strong>Confirmation:</strong> the workspace status bar is updated with the number of
@@ -721,29 +721,29 @@ SfLegacy (original)           =  σₙ − τ / μ
                 <!-- ================================================= -->
                 <h2 id="examples">12. Practical Examples</h2>
 
-                <h3 id="12.1">12.1 Example 1 — Verifying a Slip-Tendency Calculation by Hand</h3>
+                <h3 id="12.1">12.1 Example 1 - Verifying a Slip-Tendency Calculation by Hand</h3>
                 <p>
                     An analyst loads an SVG fracture-trace map, sets σ1 = 104.7 MPa, σ2 = 60.3 MPa, σ3 = 47.1 MPa in
                     Andersonian mode with azimuth 0°, and presses Calculate. To manually verify the reported Tₛ
                     (norm) value for segment ID 12, the analyst locates row ID = 12 in the Table Tab (using the
                     scrollbar or, for large datasets, exporting to Excel and using a spreadsheet find function),
-                    reads off StrikeDeg, DipDeg, σₙ, and τ, and reproduces α, σₙ, τ using the equations of <a href="#6.2">Section 6.2</a>, then Ts and TsNorm using <a href="#6.3">Section 6.3</a>'s formulas — including the closed-form Ts,max —
+                    reads off StrikeDeg, DipDeg, σₙ, and τ, and reproduces α, σₙ, τ using the equations of <a href="#6.2">Section 6.2</a>, then Ts and TsNorm using <a href="#6.3">Section 6.3</a>'s formulas - including the closed-form Ts,max -
                     confirming the value shown in the Tₛ (norm) column.
                 </p>
 
-                <h3 id="12.2">12.2 Example 2 — Cross-Referencing a Critical Segment Between Table and Mohr Diagram</h3>
+                <h3 id="12.2">12.2 Example 2 - Cross-Referencing a Critical Segment Between Table and Mohr Diagram</h3>
                 <p>
                     After calculation, the analyst scans the CSF column in the Table Tab for rows marked "Yes",
                     identifying the subset of the fracture population predicted to be critically stressed under the
                     current stress hypothesis. Clicking one such row (say ID = 47) immediately re-draws the Mohr
                     tab with segment 47's point highlighted with a bold outline and "ID 47" annotation sitting on or
                     beyond the shaded failure envelope, and simultaneously highlights the same segment on the Map
-                    and Stereonet tabs — allowing the analyst to confirm both the stress-space position (Mohr) and
+                    and Stereonet tabs - allowing the analyst to confirm both the stress-space position (Mohr) and
                     the real-world geometric position and orientation (Map/Stereonet) of that specific fracture in
                     one interactive step.
                 </p>
 
-                <h3 id="12.3">12.3 Example 3 — Comparing Legacy and Corrected Fracture Susceptibility</h3>
+                <h3 id="12.3">12.3 Example 3 - Comparing Legacy and Corrected Fracture Susceptibility</h3>
                 <p>
                     When importing results intended to reproduce an older MATLAB workflow that used the original
                     Sf = σₙ − τ/μ formula (no pore-pressure correction), the analyst compares the Sf (Pf-corr.) and
@@ -754,12 +754,12 @@ SfLegacy (original)           =  σₙ − τ / μ
                     check the Failure Criteria card's Cohesion (MPa) field.
                 </p>
 
-                <h3 id="12.4">12.4 Example 4 — Exporting Full Results for a Technical Report</h3>
+                <h3 id="12.4">12.4 Example 4 - Exporting Full Results for a Technical Report</h3>
                 <p>
                     For inclusion of a complete segment-level results appendix in a technical report, the analyst
                     clicks Export Excel, saves the workbook, and opens it in Excel or an equivalent spreadsheet
-                    application; every row of <code>self.results</code> — not merely the 1000 rows visible in the
-                    on-screen table for a large network — is present, including columns (such as raw pixel
+                    application; every row of <code>self.results</code> - not merely the 1000 rows visible in the
+                    on-screen table for a large network - is present, including columns (such as raw pixel
                     coordinates, RawX1/RawY1/RawX2/RawY2, or focal-mechanism metadata for geographic datasets) that
                     are not shown in the Table Tab's fifteen-column view at all.
                 </p>
@@ -775,24 +775,24 @@ SfLegacy (original)           =  σₙ − τ / μ
                     slip/dilation-tendency derivatives:
                 </p>
                 <ul>
-                    <li><strong>Fault/fracture reactivation risk assessment</strong> — rows with high TsNorm and
+                    <li><strong>Fault/fracture reactivation risk assessment</strong> - rows with high TsNorm and
                     CSF = "Yes" identify the subset of a mapped fracture network most susceptible to shear
                     reactivation under the assumed in-situ or induced stress state, directly informing
                     induced-seismicity risk screening around injection or production operations.</li>
-                    <li><strong>Fluid-flow pathway prediction</strong> — high-Td fractures are preferentially
+                    <li><strong>Fluid-flow pathway prediction</strong> - high-Td fractures are preferentially
                     interpreted as open, dilated conduits, whereas high-Ts, low-Td fractures are better candidates
                     for shear-enhanced (but not necessarily dilated) permeability; comparing the Td and Ts (norm)
                     columns row-by-row across a population supports discriminating between these two
                     permeability-enhancement mechanisms.</li>
-                    <li><strong>Wellbore-stability and completion design</strong> — the Sf column's sign and
+                    <li><strong>Wellbore-stability and completion design</strong> - the Sf column's sign and
                     magnitude for fractures intersecting a planned or existing wellbore trajectory is a standard
                     input into whether a given natural fracture is likely to be a fluid-loss zone or a slip hazard
                     during drilling or stimulation.</li>
-                    <li><strong>Stress-tensor sensitivity testing</strong> — because every column updates
+                    <li><strong>Stress-tensor sensitivity testing</strong> - because every column updates
                     immediately after a recalculation, an analyst can iterate the σ1/σ2/σ3 magnitudes or
                     orientation inputs and observe, row-by-row in the Table Tab, how sensitive the
                     critically-stressed subset (CSF) and the slip/dilation-tendency rankings are to the assumed
-                    stress state — a standard uncertainty-bracketing exercise given that in-situ stress magnitudes
+                    stress state - a standard uncertainty-bracketing exercise given that in-situ stress magnitudes
                     and orientations are rarely known with high precision
                     <a class="cite" href="#ref-zoback2007">(Zoback, 2007)</a>.</li>
                 </ul>
@@ -800,7 +800,7 @@ SfLegacy (original)           =  σₙ − τ / μ
                 <!-- ================================================= -->
                 <h2 id="implementation">14. Implementation Notes</h2>
                 <ul>
-                    <li><strong>Mixin architecture</strong> — <code>TableTab</code> is a bare Python mixin class
+                    <li><strong>Mixin architecture</strong> - <code>TableTab</code> is a bare Python mixin class
                     (it does not inherit from <code>ctk.CTkFrame</code> or any Qt widget); its methods assume the
                     presence of <code>self.tabs</code>, <code>self.results</code>,
                     <code>self.selected_segment_id</code>, <code>self.appearance_var</code>,
@@ -808,13 +808,13 @@ SfLegacy (original)           =  σₙ − τ / μ
                     supplied by <code>SlipTendencyApp</code> at composition time via Python's standard
                     multiple-inheritance MRO (<code>SlipTendencyApp(WorkspaceHeaderMixin, MapTab, RoseTab, MohrTab,
                     TableTab, MethodTab, StereonetTab, ctk.CTkFrame)</code>).</li>
-                    <li><strong>Widget technology</strong> — the Table Tab is the only tab in the Dynamic Analyzer
+                    <li><strong>Widget technology</strong> - the Table Tab is the only tab in the Dynamic Analyzer
                     that uses the <code>ui_common.qtk.ttk.Treeview</code>/<code>Scrollbar</code> widgets rather
                     than the regular <code>CTk*</code> controls (there is no built-in multi-column tabular
                     <code>CTk*</code> widget); the Treeview is a <code>QTreeWidget</code> subclass, which
                     is why it requires its own explicit <code>ttk.Style</code> theming rather than relying on the
                     automatic light/dark colour tuples the other qtk widgets accept.</li>
-                    <li><strong>Item identifiers (iids)</strong> — using <code>str(int(row.ID))</code> as the
+                    <li><strong>Item identifiers (iids)</strong> - using <code>str(int(row.ID))</code> as the
                     Treeview iid, rather than an auto-generated internal iid, is what allows O(1)
                     mapping between a clicked row and its underlying segment ID, and what allows selection
                     restoration (<a href="#7.4">Section 7.4</a>, step 6) to work by simple string containment testing ("in
@@ -825,10 +825,10 @@ SfLegacy (original)           =  σₙ − τ / μ
                     <code>iterrows()</code> for this row count and, unlike <code>iterrows()</code>, preserves each
                     column's native dtype as an attribute (<code>row.ID</code>, <code>row.StrikeDeg</code>, etc.)
                     rather than boxing every value into a single mixed-type Series per row.</li>
-                    <li><strong>No sorting state is persisted or implemented</strong> — clicking a column heading
+                    <li><strong>No sorting state is persisted or implemented</strong> - clicking a column heading
                     does not resort the Treeview in the current implementation; the table always reflects
                     <code>self.results</code>' native row order (segment ID order).</li>
-                    <li><strong>Thread safety</strong> — <code>refresh_table()</code> and
+                    <li><strong>Thread safety</strong> - <code>refresh_table()</code> and
                     <code>on_table_select()</code> are both expected to run exclusively on the Qt main thread,
                     consistent with the rest of the Dynamic Analyzer; no locking or thread-marshalling is
                     implemented because no other thread ever mutates <code>self.results</code> or

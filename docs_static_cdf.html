@@ -40,7 +40,7 @@
                     tab (implemented as the class <code>StaticCDFTab</code>) is the platform's dedicated module for
                     quantitative fracture‑length statistics. Where the Fracture Map, Histogram, and Rose Plot tabs
                     address the spatial and orientation character of a fracture network, the CDF tab addresses its
-                    <em>size distribution</em> — arguably the single most diagnostic statistical property of a
+                    <em>size distribution</em> - arguably the single most diagnostic statistical property of a
                     fracture population for reservoir characterisation, fractured‑basement modelling, geohazard
                     assessment, and outcrop‑analogue studies.
                 </p>
@@ -48,8 +48,8 @@
                     The module computes empirical cumulative statistics (frequency counts, CDF, complementary CDF,
                     and rank‑based Q‑Q/P‑P comparisons) directly from the segment or trace geometry produced by the
                     Static Analyzer's SVG or Excel/CSV loading pipeline, and offers rigorous maximum‑likelihood
-                    fitting of five candidate theoretical models — power‑law, exponential, log‑normal,
-                    stretched‑exponential (Weibull), and truncated power‑law — using the statistical methodology of
+                    fitting of five candidate theoretical models - power‑law, exponential, log‑normal,
+                    stretched‑exponential (Weibull), and truncated power‑law - using the statistical methodology of
                     Clauset, Shalizi and Newman (2009), as implemented by the open‑source <code>powerlaw</code>
                     Python package.
                 </p>
@@ -99,7 +99,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 1.1</strong> — Overall layout of the CDF Analyzer tab: settings sidebar (left) with stacked configuration cards, main CDF/CCDF plot (right), and the toolbar with the Save Image action.</span>
+                    <span class="ph-caption"><strong>Figure 1.1</strong> - Overall layout of the CDF Analyzer tab: settings sidebar (left) with stacked configuration cards, main CDF/CCDF plot (right), and the toolbar with the Save Image action.</span>
                 </figure>
 
                 <h3 id="1.1">1.1 Sidebar Card Groups</h3>
@@ -190,7 +190,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 2.1</strong> — Empirical complementary CDF of the 2,023 segment lengths, in centimetres, with Complementary CCDF and Log-Log selected. Each point expresses the fraction of observations exceeding a length threshold. Distribution Fit Model is None: no fitted model, goodness-of-fit conclusion, or bootstrap confidence envelope is shown. A curved or locally straight tail on log-log axes alone does not establish a power-law distribution.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 2.1</strong> - Empirical complementary CDF of the 2,023 segment lengths, in centimetres, with Complementary CCDF and Log-Log selected. Each point expresses the fraction of observations exceeding a length threshold. Distribution Fit Model is None: no fitted model, goodness-of-fit conclusion, or bootstrap confidence envelope is shown. A curved or locally straight tail on log-log axes alone does not establish a power-law distribution.</figcaption>
                 </figure>
                 <!-- static-visual:cdf-empirical:end -->
 
@@ -215,11 +215,11 @@
                     <tbody><tr><th>Control</th><th>Type</th><th>Effect</th></tr>
                     <tr><td>Distribution Fit Model</td><td>Dropdown</td><td>None; Power‑law; Exponential; Log‑normal; Weibull; Truncated Power‑law; Auto Best Fit. "Auto Best Fit" runs the full model‑selection procedure.</td></tr>
                     <tr><td>Model Comparison</td><td>Button + dialog</td><td>Opens a dialog letting the user choose an arbitrary subset of models to compare side‑by‑side using AIC/BIC/KS/LRT machinery, without being constrained to the full five‑model panel.</td></tr>
-                    <tr><td>Fit x_min cutoff — Automatic (MLE)</td><td>Radio button</td><td>The tail threshold x_min is estimated by the <code>powerlaw</code> library by scanning candidate cutoffs and minimising the KS distance between the empirical and fitted tail.</td></tr>
-                    <tr><td>Fit x_min cutoff — Manual</td><td>Radio + entry + Update button</td><td>Fixes x_min to a user‑supplied value. Requires pressing Update Fit (or Enter) to apply and forces a fresh MLE refit.</td></tr>
+                    <tr><td>Fit x_min cutoff - Automatic (MLE)</td><td>Radio button</td><td>The tail threshold x_min is estimated by the <code>powerlaw</code> library by scanning candidate cutoffs and minimising the KS distance between the empirical and fitted tail.</td></tr>
+                    <tr><td>Fit x_min cutoff - Manual</td><td>Radio + entry + Update button</td><td>Fixes x_min to a user‑supplied value. Requires pressing Update Fit (or Enter) to apply and forces a fresh MLE refit.</td></tr>
                     <tr><td>Click to Set Fit x_min on Plot</td><td>Toggle button</td><td>Enters an interactive picking mode: the next mouse click on the plot reads the clicked x‑coordinate, writes it into the Manual x_min field, switches to Manual mode, and triggers a refit.</td></tr>
-                    <tr><td>Truncated PL — Fix α =</td><td>Checkbox + entry</td><td>Locks the truncated‑power‑law scaling exponent to a user‑supplied value; the truncation rate λ is then re‑optimised for that fixed α.</td></tr>
-                    <tr><td>Truncated PL — Fix λ =</td><td>Checkbox + entry</td><td>Locks the truncation rate; α is then re‑derived in closed form for that fixed λ.</td></tr>
+                    <tr><td>Truncated PL - Fix α =</td><td>Checkbox + entry</td><td>Locks the truncated‑power‑law scaling exponent to a user‑supplied value; the truncation rate λ is then re‑optimised for that fixed α.</td></tr>
+                    <tr><td>Truncated PL - Fix λ =</td><td>Checkbox + entry</td><td>Locks the truncation rate; α is then re‑derived in closed form for that fixed λ.</td></tr>
                     <tr><td>Apply Override / Clear</td><td>Buttons</td><td>Apply Override recomputes the constrained truncated power‑law fit and its KS statistic; Clear removes both overrides and restores the ordinary two‑parameter MLE fit.</td></tr>
                 </tbody></table>
 
@@ -230,8 +230,8 @@
                     <tr><td>Resamples (n)</td><td>Numeric entry</td><td>10</td><td>Number of bootstrap resamples drawn (with replacement) for both the parameter confidence interval and the goodness‑of‑fit p‑value. Higher values tighten the interval at proportionally higher computation cost.</td></tr>
                     <tr><td>Level</td><td>Dropdown</td><td>95%</td><td>Confidence level (90 / 95 / 99 %) used to compute the percentile bootstrap interval.</td></tr>
                     <tr><td>Show Parametric CI Envelope</td><td>Checkbox</td><td>Off</td><td>Overlays a shaded envelope on the CDF/CCDF curve spanning every combination of the bootstrap parameter confidence bounds (a conservative visual band, not itself a formal CI on the curve). Each bound curve is re‑conditioned at x_min by the same <code>(F(x) − F(x_min)) / (1 − F(x_min))</code> identity used for the central fit (<a href="#4.9">Section 4.9</a>), so the envelope closes to zero width at the cutoff rather than fanning out from it.</td></tr>
-                    <tr><td>Calculate</td><td>Button</td><td>—</td><td>Runs the bootstrap procedure for every model currently selected for plotting and caches the result.</td></tr>
-                    <tr><td>Clear</td><td>Button</td><td>—</td><td>Disables bootstrapping and removes cached bootstrap results from the current redraw (the model fit itself is retained).</td></tr>
+                    <tr><td>Calculate</td><td>Button</td><td>-</td><td>Runs the bootstrap procedure for every model currently selected for plotting and caches the result.</td></tr>
+                    <tr><td>Clear</td><td>Button</td><td>-</td><td>Disables bootstrapping and removes cached bootstrap results from the current redraw (the model fit itself is retained).</td></tr>
                 </tbody></table>
 
                 <h3 id="3.4">3.4 Plot Toggles</h3>
@@ -261,8 +261,8 @@
                     <tbody><tr><th>Control</th><th>Type</th><th>Effect</th></tr>
                     <tr><td>X min / X max / Y min / Y max</td><td>Numeric entries (blank = auto)</td><td>Overrides matplotlib's automatic axis limits on the corresponding axis. Only applied when both a lower and upper value are supplied and the lower value is smaller than the upper.</td></tr>
                     <tr><td>Reset Bounds to Auto</td><td>Button</td><td>Clears all four manual bound fields.</td></tr>
-                    <tr><td>Plot Area Size — Width / Height (px)</td><td>Numeric entries</td><td>Rebuilds the matplotlib Figure and its Qt canvas at an explicit pixel size (default 700 × 850, a portrait‑leaning box matching the conventional aspect of published CDF/CCDF figures).</td></tr>
-                    <tr><td>Reset Size to Auto</td><td>Button</td><td>Resets the Width/Height entry fields to 700 × 850 px. Note: the canvas rebuild triggered by this button currently reconstructs the figure at 1000 × 1000 px rather than the 700 × 850 px shown in the fields — a known discrepancy between the displayed defaults and the rebuilt canvas size.</td></tr>
+                    <tr><td>Plot Area Size - Width / Height (px)</td><td>Numeric entries</td><td>Rebuilds the matplotlib Figure and its Qt canvas at an explicit pixel size (default 700 × 850, a portrait‑leaning box matching the conventional aspect of published CDF/CCDF figures).</td></tr>
+                    <tr><td>Reset Size to Auto</td><td>Button</td><td>Resets the Width/Height entry fields to 700 × 850 px. Note: the canvas rebuild triggered by this button currently reconstructs the figure at 1000 × 1000 px rather than the 700 × 850 px shown in the fields - a known discrepancy between the displayed defaults and the rebuilt canvas size.</td></tr>
                 </tbody></table>
 
                 <h3 id="3.7">3.7 Statistics Summary Panel</h3>
@@ -313,8 +313,8 @@ F̂(x)  = P(L ≤ x) = 1 − r(x)/n                  (Cumulative CDF)
 Ŝ(x)  = P(L &gt; x) = r(x)/n                       (Complementary CCDF)</div>
                 <p>
                     The Complementary CCDF is the conventional choice for fractal/scaling analysis because a true
-                    power‑law tail appears as a straight line on log–log axes, making deviations from linearity —
-                    and hence departures from pure scale‑invariance — visually apparent. Working with the
+                    power‑law tail appears as a straight line on log–log axes, making deviations from linearity -
+                    and hence departures from pure scale‑invariance - visually apparent. Working with the
                     complementary cumulative form rather than a binned histogram is also the recommended practice for
                     heavy-tailed data, because it uses every observation and introduces no binning parameter
                     <a class="cite" href="#ref-clauset2009">(Clauset et al., 2009)</a>.
@@ -335,8 +335,8 @@ P(L &gt; x | L ≥ x_min) = (x / x_min)^(−α + 1)</div>
                 <div class="note-box">
                     <p>
                         <strong>Every survival function in this section is conditional on x ≥ x_min.</strong> Each
-                        model is fitted to the tail above x_min only, so the distribution being estimated — and the
-                        curve actually drawn — is the conditional one,
+                        model is fitted to the tail above x_min only, so the distribution being estimated - and the
+                        curve actually drawn - is the conditional one,
                     </p>
                     <div class="formula-block">P(L &gt; x | L ≥ x_min)  =  [ S(x) − 0 ] / S(x_min)  =  S(x) / S(x_min)</div>
                     <p>
@@ -346,7 +346,7 @@ P(L &gt; x | L ≥ x_min) = (x / x_min)^(−α + 1)</div>
                         <a class="cite" href="#ref-alstott2014">Alstott et al., 2014</a>). A correctly
                         conditioned model has F(x_min) = 0 by construction. Printing the
                         <em>unconditional</em> S(x) as the fitted equation misstates the annotation by the factor
-                        1/S(x_min) — measured on synthetic tails, that error reached 62% for the exponential, 98.5%
+                        1/S(x_min) - measured on synthetic tails, that error reached 62% for the exponential, 98.5%
                         for the log‑normal, and roughly 100% for the stretched exponential. The power‑law form above
                         happens to be already conditional as written, since (x/x_min)^(−α+1) equals 1 at x = x_min;
                         the other four need their normalising denominator shown explicitly, and do so below.
@@ -366,7 +366,7 @@ P(L &gt; x | L ≥ x_min) = (x / x_min)^(−α + 1)</div>
                 <p>β is the shape parameter (β = 1 recovers the exponential model) and λ is a scale parameter. FracSTAT labels this Weibull in the user interface because that is the more familiar name in geoscience and reliability contexts. The subtracted (λ·x_min)^β term is the conditioning supplied by <code>powerlaw</code>'s conditional CDF and is not negligible at realistic x_min.</p>
 
                 <h3 id="4.7">4.7 Truncated Power‑law Model</h3>
-                <p>The density is a power law with an exponential cutoff, and its survival function is obtained by integrating that density from x to infinity — which yields an <strong>upper incomplete gamma function</strong>, not the density's own shape:</p>
+                <p>The density is a power law with an exponential cutoff, and its survival function is obtained by integrating that density from x to infinity - which yields an <strong>upper incomplete gamma function</strong>, not the density's own shape:</p>
                 <div class="formula-block">
 p(x)                  ∝ x^(−α) · e^(−λx)                         for x ≥ x_min
 P(L &gt; x | L ≥ x_min)  = Γ(1 − α, λx) / Γ(1 − α, λ·x_min)</div>
@@ -376,7 +376,7 @@ P(L &gt; x | L ≥ x_min)  = Γ(1 − α, λx) / Γ(1 − α, λ·x_min)</div>
                     <a class="cite" href="#ref-clauset2009">Clauset et al., 2009, table 2.3</a>). This
                     model superimposes an exponential cutoff on a power‑law scaling regime and is frequently
                     invoked when a genuinely scale‑invariant fracturing process is bounded by a finite physical
-                    control, such as mechanical layer thickness — the situation in which power-law scaling in real
+                    control, such as mechanical layer thickness - the situation in which power-law scaling in real
                     fracture populations is expected to break down at large lengths
                     <a class="cite" href="#ref-marrett1999">(Marrett et al., 1999)</a>.
                 </p>
@@ -424,9 +424,9 @@ P(L &gt; x | L ≥ x_min)  = Γ(1 − α, λx) / Γ(1 − α, λ·x_min)</div>
                         (<a href="#5.4">Section 5.4</a>) is the mechanism for quantifying this, and
                         <a class="cite" href="#ref-clauset2009">Clauset et al. (2009, §3.3, §4)</a>
                         discuss both the KS-based selection rule and its cost. In fracture data specifically, the
-                        cutoff often has a physical interpretation — the resolution limit below which short traces
+                        cutoff often has a physical interpretation - the resolution limit below which short traces
                         were not mapped <a class="cite" href="#ref-pickering1995">(Pickering et al.,
-                        1995)</a> — and comparing the fitted x_min against the known mapping resolution is a useful
+                        1995)</a> - and comparing the fitted x_min against the known mapping resolution is a useful
                         sanity check.
                     </p>
                 </div>
@@ -440,7 +440,7 @@ P(L &gt; x | L ≥ x_min)  = Γ(1 − α, λx) / Γ(1 − α, λ·x_min)</div>
                     the visual overlay directly comparable to the empirical curve across the full displayed range.
                 </p>
                 <p>
-                    Anchoring is a display transform only — it moves the conditional curve of
+                    Anchoring is a display transform only - it moves the conditional curve of
                     <a href="#4.3">Section 4.3</a> onto the empirical scale; it does not make an unconditional
                     formula correct. The two are separate steps and must not be conflated. The model curve fed to
                     the anchor is always evaluated as
@@ -451,7 +451,7 @@ P(L &gt; x | L ≥ x_min)  = Γ(1 − α, λx) / Γ(1 − α, λ·x_min)</div>
                     is applied. This is also the identity used by the bootstrap confidence‑band routine, which
                     conditions each resampled model with the same expression rather than reusing the parent fit's
                     scaling. A model that arrives at the anchor with F(x_min) ≠ 0 has not been conditioned and will
-                    show a visible offset at the left edge of the fitted range — that discrepancy is the diagnostic
+                    show a visible offset at the left edge of the fitted range - that discrepancy is the diagnostic
                     for the error, and it is why the equations in Sections 4.4–4.7 carry their x_min terms
                     explicitly.
                 </p>
@@ -506,7 +506,7 @@ for model_name in ALL_MODELS:
     ks_stat, ks_p = stats.ks_1samp(tail, dist.cdf)
     cache[model_name] = dict(ll=ll, aic=aic, bic=bic, ks=ks_stat, ks_p=ks_p)</code></pre>
                 </div>
-                <p>The cache evicts the oldest entry once more than three distinct configurations are stored — a small LRU‑style bound that keeps memory bounded while still covering rapid toggling between recently examined models.</p>
+                <p>The cache evicts the oldest entry once more than three distinct configurations are stored - a small LRU‑style bound that keeps memory bounded while still covering rapid toggling between recently examined models.</p>
 
                 <h3 id="5.3">5.3 Auto Best Fit / Model Comparison Selection</h3>
                 <p>
@@ -564,7 +564,7 @@ for model_name in ALL_MODELS:
                 </p>
                 <p>
                     The p-value answers whether the data are consistent with the fitted model, and a large value is
-                    therefore weak evidence — it means the model cannot be ruled out, not that it is correct, and
+                    therefore weak evidence - it means the model cannot be ruled out, not that it is correct, and
                     several of the five candidates may well be un-rejectable on the same sample
                     <a class="cite" href="#ref-clauset2009">(Clauset et al., 2009)</a>. The
                     resolution of the p-value is also bounded by n_boot: with the default of 10 resamples the
@@ -578,7 +578,7 @@ for model_name in ALL_MODELS:
                     When mouse‑picking mode is enabled, the next left‑click registered inside the plot axes is
                     intercepted: its data‑space x‑coordinate is written into the Manual x_min field (to four
                     significant figures), the cutoff mode is switched to Manual, picking mode is deactivated, and
-                    a refit is triggered — giving the user an immediate, visual way to test how sensitive the
+                    a refit is triggered - giving the user an immediate, visual way to test how sensitive the
                     fitted parameters are to the choice of tail cutoff.
                 </p>
 
@@ -595,7 +595,7 @@ for model_name in ALL_MODELS:
                 </tbody></table>
 
                 <div class="note-box">
-                    <strong>Note:</strong> the asymptotic SciPy KS p‑value is not statistically valid on its own once x_min and model parameters have been estimated from the same data — the classical null distribution assumes a fully specified, independently chosen model <a class="cite" href="#ref-clauset2009">(Clauset et al., 2009, §4)</a>. Only the bootstrap‑based GOF p‑value is methodologically appropriate for that purpose, and it is not computed automatically — the user must explicitly run the Bootstrap CI &amp; GOF card.
+                    <strong>Note:</strong> the asymptotic SciPy KS p‑value is not statistically valid on its own once x_min and model parameters have been estimated from the same data - the classical null distribution assumes a fully specified, independently chosen model <a class="cite" href="#ref-clauset2009">(Clauset et al., 2009, §4)</a>. Only the bootstrap‑based GOF p‑value is methodologically appropriate for that purpose, and it is not computed automatically - the user must explicitly run the Bootstrap CI &amp; GOF card.
                 </div>
 
                 <h3 id="6.2">6.2 Dvoretzky–Kiefer–Wolfowitz (DKW) Confidence Band</h3>
@@ -608,7 +608,7 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                     <a class="cite" href="#ref-dvoretzky1956">(Dvoretzky et al., 1956)</a>, making it a
                     useful visual companion to (but not a substitute for) a specific model's parametric confidence
                     interval. Because ε depends only on <em>n</em>, the band is a constant vertical width on the
-                    probability axis — which appears strongly asymmetric once plotted on logarithmic axes, and is
+                    probability axis - which appears strongly asymmetric once plotted on logarithmic axes, and is
                     correspondingly uninformative in the extreme tail where F̂ is itself close to 0 or 1.
                 </p>
 
@@ -644,7 +644,7 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                     <a class="cite" href="#ref-clauset2009">Clauset et al. (2009, appendix C)</a>.
                     A positive R favours the first‑named model, a negative R favours the second; p &lt;
                     0.05 is treated as a statistically significant preference, while p ≥ 0.05 is treated as the
-                    two models being statistically indistinguishable — a result the module reports explicitly
+                    two models being statistically indistinguishable - a result the module reports explicitly
                     rather than silently defaulting to whichever model happened to have the lower AIC.
                 </p>
 
@@ -698,7 +698,7 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 7.2</strong> — Example Auto Best Fit comparison showing multiple candidate model curves and the accompanying model‑comparison table rendered in the Statistics Summary panel.</span>
+                    <span class="ph-caption"><strong>Figure 7.2</strong> - Example Auto Best Fit comparison showing multiple candidate model curves and the accompanying model‑comparison table rendered in the Statistics Summary panel.</span>
                 </figure>
 
                 <h3 id="7.5">7.5 Save Image</h3>
@@ -715,7 +715,7 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                 <!-- ================================================= -->
                 <h2 id="workflow">8. Step‑by‑Step Example Workflows</h2>
 
-                <h3 id="8.1">8.1 Example 1 — Diagnosing Scale‑Invariant Behaviour</h3>
+                <h3 id="8.1">8.1 Example 1 - Diagnosing Scale‑Invariant Behaviour</h3>
                 <ol class="step-list">
                     <li>Load an SVG fracture trace map (or a spatial Excel/CSV table) in the Static Analyzer and confirm the Fracture Map tab renders correctly.</li>
                     <li>Open the CDF tab; leave Data Source at Segment Lengths and set Plot Type to Complementary CCDF with Axis Scaling set to Log‑Log.</li>
@@ -724,7 +724,7 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                     <li>Enable Bootstrap CI &amp; GOF with 100–500 resamples to obtain a defensible confidence interval on α before quoting it in a report.</li>
                 </ol>
 
-                <h3 id="8.2">8.2 Example 2 — Comparing Segment vs. Trace Populations</h3>
+                <h3 id="8.2">8.2 Example 2 - Comparing Segment vs. Trace Populations</h3>
                 <p>
                     Run the Auto Best Fit procedure once with Data Source set to Segment Lengths, and once with
                     it set to Trace Total Lengths. A material difference in the preferred model or in x_min
@@ -734,13 +734,13 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                     conclusions from either population alone.
                 </p>
 
-                <h3 id="8.3">8.3 Example 3 — Testing Sensitivity to the Tail Cutoff</h3>
+                <h3 id="8.3">8.3 Example 3 - Testing Sensitivity to the Tail Cutoff</h3>
                 <ol class="step-list">
                     <li>With any single model selected, enable <strong>Click to Set Fit x_min on Plot</strong> and click at several different points along the empirical curve.</li>
-                    <li>Observe how the fitted parameter values, KS statistic, and AIC/BIC change as x_min moves — a fit whose parameters are stable across a wide range of x_min choices is considerably more defensible than one that changes sharply with small adjustments to the cutoff.</li>
+                    <li>Observe how the fitted parameter values, KS statistic, and AIC/BIC change as x_min moves - a fit whose parameters are stable across a wide range of x_min choices is considerably more defensible than one that changes sharply with small adjustments to the cutoff.</li>
                 </ol>
 
-                <h3 id="8.4">8.4 Example 4 — Truncated Power‑law with a Known Physical Boundary</h3>
+                <h3 id="8.4">8.4 Example 4 - Truncated Power‑law with a Known Physical Boundary</h3>
                 <ol class="step-list">
                     <li>If independent evidence (e.g. measured bed thickness) suggests a specific truncation length scale, select Truncated Power‑law, check <strong>Fix λ =</strong>, enter the corresponding rate, and press Apply Override.</li>
                     <li>Compare the resulting constrained fit's KS statistic and AIC against the unconstrained MLE truncated‑power‑law fit and against a plain power‑law fit, to test whether the proposed physical control is statistically consistent with the observed data.</li>
@@ -765,8 +765,8 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                 <div class="note-box">
                     <p>
                         <strong>A power-law fit over a limited range is not evidence of fractal geology.</strong>
-                        Observed scaling in fracture populations is bounded — below by mapping resolution and above by
-                        the size of the sampled area — and the range over which it can even be tested is usually only
+                        Observed scaling in fracture populations is bounded - below by mapping resolution and above by
+                        the size of the sampled area - and the range over which it can even be tested is usually only
                         one to two orders of magnitude
                         <a class="cite" href="#ref-marrett1999">(Marrett et al., 1999)</a>. Over so
                         narrow a range, several distributions are difficult to distinguish, which is why the
@@ -779,7 +779,7 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                 <h4 id="9.2">9.2 Exponential Behaviour</h4>
                 <p>
                     An exponential model implies a single characteristic length scale (1/λ), often interpreted as
-                    evidence of a single dominant mechanical control — such as fracture growth arrested by a
+                    evidence of a single dominant mechanical control - such as fracture growth arrested by a
                     specific bed thickness, an early joint set with a narrow length range, or a
                     sampling/measurement artefact that truncates the population before scale‑invariance can
                     develop.
@@ -789,14 +789,14 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                 <p>
                     A log‑normal fit is frequently interpreted as evidence that fracture length is the
                     multiplicative product of several independent, comparably influential growth‑limiting factors,
-                    rather than a single dominant control — a pattern also common in populations affected by
+                    rather than a single dominant control - a pattern also common in populations affected by
                     measurement/digitisation resolution limits at the short end of the range.
                 </p>
 
                 <h4 id="9.4">9.4 Truncated Power‑law Behaviour</h4>
                 <p>
-                    A preferred truncated‑power‑law fit — scale‑invariant at short‑to‑intermediate lengths but
-                    decaying faster than a pure power‑law at the longest lengths — is the classic signature of
+                    A preferred truncated‑power‑law fit - scale‑invariant at short‑to‑intermediate lengths but
+                    decaying faster than a pure power‑law at the longest lengths - is the classic signature of
                     scale‑invariant fracture growth that is ultimately bounded by a finite physical control, most
                     often mechanical layer (bed) thickness in layer‑bound fracture systems. The fitted λ can, with
                     care, be compared against independently measured layer thickness as a consistency check.
@@ -822,7 +822,7 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                     Every completed MLE fit is cached keyed on the exact configuration that produced it, so
                     switching back and forth between recently examined models, data sources, or x_min settings
                     does not repeatedly pay the cost of a fresh non‑linear optimisation. The cache is
-                    deliberately small (three entries) to bound memory use while still covering the common
+                    kept small (three entries) to bound memory use while still covering the common
                     "compare a couple of models" workflow.
                 </p>
 
@@ -888,7 +888,7 @@ band = [ F̂(x) − ε,  F̂(x) + ε ]  clipped to [0, 1]</div>
                 </p>
                 <p>
                     The α entered in the <strong>Fix α =</strong> field is the conventional pdf exponent of
-                    <a href="#4.7">Section 4.7</a> — the exponent of x in p(x) ∝ x^(−α) e^(−λx) — which is also
+                    <a href="#4.7">Section 4.7</a> - the exponent of x in p(x) ∝ x^(−α) e^(−λx) - which is also
                     exactly what the library stores and what the annotation reports. There is no offset between the
                     value typed in, the value optimised, and the value displayed, so a value taken from a published
                     truncated‑power‑law fit can be entered directly.

@@ -51,7 +51,7 @@ if ("scrollRestoration" in history) {
 }());
 
 // ---------------------------------------------------------
-// Single source of truth for the sidebar — edit this array only.
+// Single source of truth for the sidebar - edit this array only.
 // Every page's <aside id="docsSidebar"></aside> gets its contents
 // generated from here, so adding/renaming/reordering a page in the
 // docs only requires one edit instead of touching every HTML file.
@@ -120,7 +120,7 @@ const SIDEBAR_SECTIONS = [
 
 // ---------------------------------------------------------
 // Small-text footer links shown at the very bottom of the sidebar,
-// below every collapsible section — Privacy Policy, License,
+// below every collapsible section - Privacy Policy, License,
 // Disclaimer, Contact. These are deliberately NOT an accordion
 // section: they're rendered as a single row of small, plain-text
 // links (see renderSidebar()'s footer block below and the
@@ -155,7 +155,7 @@ function renderSidebar() {
     const currentPage = window.location.pathname.split("/").pop() || "introduction.html";
 
     const sectionsHtml = SIDEBAR_SECTIONS.map(section => {
-        // Standalone button-style entry — no dropdown, no sub-links,
+        // Standalone button-style entry - no dropdown, no sub-links,
         // just a direct link styled as a button (e.g. Video Tutorials).
         if (section.isButton) {
             const activeCls = section.href === currentPage ? " active" : "";
@@ -189,7 +189,7 @@ function renderSidebar() {
 
     // Small plain-text row (Privacy Policy · License · Disclaimer ·
     // Contact) pinned to the bottom of the sidebar, below every
-    // collapsible section — not a section of its own.
+    // collapsible section - not a section of its own.
     const footerLinksHtml = SIDEBAR_FOOTER_LINKS.map(l => {
         const activeCls = l.href === currentPage ? ' class="active"' : "";
         return `<a href="${l.href}"${activeCls}>${l.label}</a>`;
@@ -200,7 +200,7 @@ function renderSidebar() {
 }
 
 // ---------------------------------------------------------
-// Auto-generated Previous/Next pagination — bottom of the reading
+// Auto-generated Previous/Next pagination - bottom of the reading
 // content only. This is deliberately its OWN ordered list, kept
 // separate from SIDEBAR_SECTIONS above: the sidebar groups pages by
 // section/category for navigation, while pagination cares only about
@@ -210,7 +210,7 @@ function renderSidebar() {
 //
 // Every docs page previously hand-coded its own
 // <div class="pagination-nav">...</div> at the bottom of the content
-// with hard-wired hrefs/labels — meaning inserting a page required
+// with hard-wired hrefs/labels - meaning inserting a page required
 // manually re-editing the links inside two *other* files too. Now
 // that div only ever needs to exist (even empty); renderPaginationNav()
 // finds it inside .docs-content-inner (i.e. below the reading content,
@@ -264,7 +264,7 @@ function renderPaginationNav() {
     const idx = PAGE_ORDER.findIndex(function (p) { return p.href === currentPage; });
 
     // Page isn't part of the documented reading order (admin.html, a
-    // brand-new unregistered draft page, etc.) — leave any existing
+    // brand-new unregistered draft page, etc.) - leave any existing
     // markup untouched rather than guessing.
     if (idx === -1) return;
 
@@ -287,7 +287,7 @@ function renderPaginationNav() {
 
     // Only ever inserted below the reading content (appended to
     // .docs-content-inner), and only if the page doesn't already have
-    // a pagination-nav div — this function never touches #docsSidebar.
+    // a pagination-nav div - this function never touches #docsSidebar.
     let nav = container.querySelector(".pagination-nav");
     if (!nav) {
         nav = document.createElement("div");
@@ -297,7 +297,7 @@ function renderPaginationNav() {
     nav.innerHTML = prevHtml + nextHtml;
 }
 // ============================================================
-//  Video Tutorials page (tutorial.html) — interactivity
+//  Video Tutorials page (tutorial.html) - interactivity
 //  Extracted from tutorial.html's own inline <script> and moved here
 //  because the AJAX docs router (loadPage() below) only swaps
 //  .docs-content-inner's HTML between navigations; a page-specific
@@ -311,7 +311,7 @@ function initTutorialVideoPage() {
     "use strict";
 
     var videoGrid = document.getElementById("videoGrid");
-    if (!videoGrid) return; // not the tutorial page — nothing to do
+    if (!videoGrid) return; // not the tutorial page - nothing to do
 
 
         // ---- 1. Generate a coloured placeholder thumbnail for cards
@@ -619,7 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 img.addEventListener("load", reveal, { once: true });
                 // Reveal on error too, so a broken image link doesn't
-                // shimmer forever — the browser's broken-image icon
+                // shimmer forever - the browser's broken-image icon
                 // will show instead.
                 img.addEventListener("error", reveal, { once: true });
             }
@@ -633,7 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3b. Shimmer reveal for standalone lazy images (index.html
     //     mockup screenshot, card banners, institute logos) that use
     //     the .lazy-wrap wrapper instead of .figure-img-wrap.
-    //     Runs once — these images aren't swapped by the docs router.
+    //     Runs once - these images aren't swapped by the docs router.
     //     A minimum visible duration is enforced so a fast/cached load
     //     doesn't finish before the shimmer has a chance to paint.
     // ---------------------------------------------------------
@@ -766,7 +766,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // On desktop, .docs-content is its own scrolling box, so
             // resetting its scrollTop is what matters. On mobile
             // (<=900px), a media query makes .docs-content non-scrolling
-            // and the page/window scrolls instead — so we also reset the
+            // and the page/window scrolls instead - so we also reset the
             // window/document scroll position, or the mobile view stays
             // wherever it was on the previous page.
             //
@@ -774,7 +774,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // deliberate: .docs-content has `scroll-behavior: smooth` in
             // CSS, so scrollTo() would animate the reset instead of
             // jumping instantly, and that animation can be cut short by
-            // the layout shifting underneath it (see below) — leaving
+            // the layout shifting underneath it (see below) - leaving
             // the page stopped partway instead of at the very top.
             const resetScrollToTop = () => {
                 contentContainer.scrollTop = 0;
@@ -810,7 +810,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 2. Accordion Sidebar Logic (Exclusive Open) — delegated so it
+    // 2. Accordion Sidebar Logic (Exclusive Open) - delegated so it
     //    keeps working after renderSidebar() rebuilds the sidebar's
     //    innerHTML on every page load/navigation.
     // ---------------------------------------------------------
@@ -858,7 +858,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ---------------------------------------------------------
-    // 6. Image Lightbox — click a figure screenshot (or its
+    // 6. Image Lightbox - click a figure screenshot (or its
     //    zoom icon) to view it enlarged
     // ---------------------------------------------------------
     function ensureLightbox() {

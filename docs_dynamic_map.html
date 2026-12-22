@@ -41,8 +41,8 @@
                     <strong>Dynamic Analyzer</strong> workspace within FracSTAT. Whereas the Static Analyzer's
                     Fracture Map tab presents purely geometric information (trace geometry, segment length,
                     orientation), the Dynamic Analyzer's Map Tab overlays the mechanical response of each fracture
-                    segment — its resolved slip tendency, dilation tendency, fracture susceptibility, or binary
-                    critical-stress state — onto the same spatial or angular reference frame from which the segment
+                    segment - its resolved slip tendency, dilation tendency, fracture susceptibility, or binary
+                    critical-stress state - onto the same spatial or angular reference frame from which the segment
                     was digitized.
                 </p>
                 <p>
@@ -134,8 +134,8 @@
                     <code>FigureCanvasTkAgg</code>, containing one primary Axes object (<code>self.map_ax</code>) for
                     the spatial or angular plot and one auxiliary Axes object (<code>self.map_cbar_ax</code>) reserved
                     for the colour bar. The canvas supports mouse-wheel zoom, click-and-drag pan (left button),
-                    segment/event picking (for focal-mechanism data), and — when Move Elements mode is enabled from
-                    the shared workspace header — direct dragging of the plot and colour-bar axes to arbitrary
+                    segment/event picking (for focal-mechanism data), and - when Move Elements mode is enabled from
+                    the shared workspace header - direct dragging of the plot and colour-bar axes to arbitrary
                     positions within the figure.
                 </p>
 
@@ -143,8 +143,8 @@
                 <p>
                     The settings panel is a <code>CTkScrollableFrame</code>, 230&nbsp;px wide, that is not built into
                     the layout until the user first opens it via the ⚙ Settings toolbar button
-                    (<code>toggle_map_settings</code>). It is organized into four labelled sections — Display
-                    Options, Map Elements, Colour Bar, and Background Image — followed by a
+                    (<code>toggle_map_settings</code>). It is organized into four labelled sections - Display
+                    Options, Map Elements, Colour Bar, and Background Image - followed by a
                     <strong>Reset Map Defaults</strong> button. Every control in the panel is wired to immediately
                     redraw the map with <code>preserve_view=True</code>, so pan/zoom position is not lost while the
                     user experiments with appearance settings.
@@ -157,7 +157,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 3.1</strong> — Annotated screenshot of the Map Tab toolbar, plot canvas, and expanded settings panel.</span>
+                    <span class="ph-caption"><strong>Figure 3.1</strong> - Annotated screenshot of the Map Tab toolbar, plot canvas, and expanded settings panel.</span>
                 </figure>
 
                 <!-- ================================================= -->
@@ -178,7 +178,7 @@
                 <h3 id="3.1">3.1 Required and Optional Columns</h3>
                 <p>Depending on the branch selected, the following results columns are read:</p>
                 <ul>
-                    <li><strong>Cartesian / SVG mode:</strong> <code>X1, Y1, X2, Y2</code> (scaled, real-world units) and <code>RawX1, RawY1, RawX2, RawY2</code> (unscaled SVG pixel coordinates, used only when the profile has not yet been calibrated — see <a href="#5.3">Section 5.3</a>).</li>
+                    <li><strong>Cartesian / SVG mode:</strong> <code>X1, Y1, X2, Y2</code> (scaled, real-world units) and <code>RawX1, RawY1, RawX2, RawY2</code> (unscaled SVG pixel coordinates, used only when the profile has not yet been calibrated - see <a href="#5.3">Section 5.3</a>).</li>
                     <li><strong>Orientation-wheel mode:</strong> <code>StrikeDeg</code>, <code>DipDeg</code>, <code>ID</code>.</li>
                     <li><strong>Geographic mode:</strong> <code>Lat</code>, <code>Lon</code>, <code>PlaneName</code>, <code>EventLabel</code>, <code>Region</code>, <code>BeachballURL</code>.</li>
                     <li><strong>All modes:</strong> <code>ID</code> (for selection), plus whichever attribute column is selected for colouring (<code>SlipTendency</code>/<code>SlipTendencyNorm</code>, <code>DilationTendency</code>, <code>FractureSusceptibility</code>/<code>FractureSusceptibilityNorm</code>, or <code>CriticalStateValue</code>).</li>
@@ -190,7 +190,7 @@
                     profile box. If the profile has not yet been calibrated (Width and Length sidebar fields still at
                     their uncalibrated defaults of 260 and 100), the module falls back to plotting the raw, unscaled
                     SVG pixel coordinates so that the original digitized proportions are preserved rather than being
-                    artificially stretched to fill a default 260 × 100 box — see the raw-coordinate detection logic
+                    artificially stretched to fill a default 260 × 100 box - see the raw-coordinate detection logic
                     described in <a href="#6.2">Section 6.2</a>.
                 </p>
 
@@ -206,13 +206,13 @@
                 <table>
                     <tbody><tr><th>Control</th><th>Widget</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Line width (SVG/Geo)</td><td>Text entry</td><td>1.8</td><td>Sets the LineCollection stroke width (points) for Cartesian traces, and separately scales the marker size of focal-mechanism event points (base_size = 85 × value) and orientation-wheel tick width.</td></tr>
-                    <tr><td>Custom title (blank = auto)</td><td>Text entry</td><td>(empty)</td><td>Overrides the automatically generated plot title. When blank, a descriptive title is automatically generated based on the map mode (e.g., "Slip tendency by fracture segment" for Cartesian maps, "Slip tendency — fracture orientation wheel" for legacy Excel files, or "Slip tendency — focal mechanism map" for geographic data).</td></tr>
+                    <tr><td>Custom title (blank = auto)</td><td>Text entry</td><td>(empty)</td><td>Overrides the automatically generated plot title. When blank, a descriptive title is automatically generated based on the map mode (e.g., "Slip tendency by fracture segment" for Cartesian maps, "Slip tendency - fracture orientation wheel" for legacy Excel files, or "Slip tendency - focal mechanism map" for geographic data).</td></tr>
                     <tr><td>Show compass (Wheel Map)</td><td>Checkbox</td><td>On</td><td>Toggles the N/E/S/W compass labels drawn around the orientation wheel. Has no visible effect in Cartesian or geographic modes.</td></tr>
                     <tr><td>Map Style (<code>map_plot_style_var</code>)</td><td>Dropdown</td><td>Fracture segments</td><td>Selects the surface rendering mode for Cartesian maps: <strong>Fracture segments</strong> (the default vector <code>LineCollection</code> rendering described in <a href="#6.2">Section 6.2</a>, no interpolation), <strong>Grid Heatmap</strong> (a Kriged/interpolated <code>pcolormesh</code> surface), <strong>Contour (Filled)</strong> (filled contour bands with optional line overlay), or <strong>Contour (Lines Only)</strong> (labelled contour lines with no fill). See <a href="#6.6">Section 6.6</a>.</td></tr>
                     <tr><td>Contour Levels (<code>map_contour_levels_var</code>)</td><td>Text entry</td><td>15</td><td>Requested number of contour bands/lines when Map Style is one of the two contour modes; passed to <code>_map_contour_levels()</code> (<a href="#6.6">Section 6.6</a>). Reverts to 15 if the entered value cannot be parsed.</td></tr>
                     <tr><td>Show fracture traces / points (<code>map_show_traces_var</code>)</td><td>Checkbox</td><td>On</td><td>Toggles whether the underlying fracture segments (or selection markers) are drawn on top of/underneath an interpolated surface. When Map Style is "Fracture segments" this is the only visible content; in surface modes it overlays the raw data on the Kriged surface for QC.</td></tr>
                     <tr><td>Layer Order (<code>map_layer_order_var</code>)</td><td>Dropdown</td><td>Traces above surface</td><td>"Traces above surface" or "Surface above traces". Controls the stacking (z-order) of the fracture traces relative to the interpolated surface when both are shown together.</td></tr>
-                    <tr><td>Upper Layer Opacity (<code>map_top_layer_opacity_var</code>)</td><td>Slider</td><td>0.8 (80%)</td><td>Alpha blending factor (10%–100%) applied to whichever layer — traces or surface — is currently on top, per the Layer Order setting, allowing the underlying layer to remain partially visible.</td></tr>
+                    <tr><td>Upper Layer Opacity (<code>map_top_layer_opacity_var</code>)</td><td>Slider</td><td>0.8 (80%)</td><td>Alpha blending factor (10%–100%) applied to whichever layer - traces or surface - is currently on top, per the Layer Order setting, allowing the underlying layer to remain partially visible.</td></tr>
                     <tr><td>Kriging Variogram Model (<code>map_kriging_model_var</code>)</td><td>Dropdown</td><td>linear</td><td>The variogram model passed to PyKrige's <code>OrdinaryKriging</code>: <code>linear</code>, <code>power</code>, <code>gaussian</code>, <code>spherical</code>, or <code>exponential</code>. Governs how spatial correlation is assumed to decay with distance during interpolation (<a href="#6.6">Section 6.6</a>).</td></tr>
                     <tr><td>Grid Resolution (<code>map_grid_resolution_var</code>)</td><td>Text entry</td><td>150</td><td>Number of interpolation grid points per axis (valid range 30–400) used when computing the Kriged/interpolated surface. Higher values produce smoother surfaces at increased computation cost.</td></tr>
                     <tr><td>Sample along segment length (<code>map_segment_sampling_var</code>)</td><td>Checkbox</td><td>On</td><td>When enabled, each fracture segment contributes three sample points (start, midpoint, end) to the interpolation input rather than just its midpoint, preventing long traces from collapsing to a single point and distorting the surface (<a href="#6.6">Section 6.6</a>).</td></tr>
@@ -248,7 +248,7 @@
                     <tbody><tr><th>Control</th><th>Widget</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Show real photo behind traces</td><td>Checkbox</td><td>Off</td><td>Enables the calibrated background photograph overlay. If no image path is known, checking this box immediately opens a file-selection dialog; if the user cancels, the checkbox is reverted to off.</td></tr>
                     <tr><td>Status label</td><td>Read-only label</td><td>"No image set"</td><td>Displays the file name of the currently associated background image, or "No image set".</td></tr>
-                    <tr><td>Change Image…</td><td>Button</td><td>—</td><td>Opens a file dialog (PNG/JPG/JPEG/BMP/TIFF/TIF/WEBP) to select or replace the background image; redraws immediately if the overlay is currently enabled.</td></tr>
+                    <tr><td>Change Image…</td><td>Button</td><td>-</td><td>Opens a file dialog (PNG/JPG/JPEG/BMP/TIFF/TIF/WEBP) to select or replace the background image; redraws immediately if the overlay is currently enabled.</td></tr>
                     <tr><td>Image opacity (0–1)</td><td>Text entry</td><td>1.0</td><td>Alpha blending factor applied to the background image via <code>imshow</code>, clamped to [0, 1].</td></tr>
                 </tbody></table>
 
@@ -277,33 +277,33 @@
                 <table>
                     <tbody><tr><th>Map Display Mode</th><th>Normalized column</th><th>Raw column</th><th>Formula</th></tr>
                     <tr><td>Slip tendency</td><td>SlipTendencyNorm</td><td>SlipTendency</td><td>Tₛ = τ / σₙ</td></tr>
-                    <tr><td>Dilation tendency</td><td>— (always shown raw)</td><td>DilationTendency</td><td>T_d = (σ₁ − σₙ) / (σ₁ − σ₃)</td></tr>
+                    <tr><td>Dilation tendency</td><td>- (always shown raw)</td><td>DilationTendency</td><td>T_d = (σ₁ − σₙ) / (σ₁ − σ₃)</td></tr>
                     <tr><td>Fracture susceptibility</td><td>FractureSusceptibilityNorm</td><td>FractureSusceptibility</td><td>S_f = σₙ − P_f − (τ − C₀) / μ</td></tr>
-                    <tr><td>Critical fractures</td><td>CriticalStateValue</td><td>—</td><td>0 = Stable, 1 = Near Critical, 2 = Critical, 3 = Unstable, 4 = Non-compressive. Shear bands use Fsi at 0.50, 0.75 and 1.00</td></tr>
+                    <tr><td>Critical fractures</td><td>CriticalStateValue</td><td>-</td><td>0 = Stable, 1 = Near Critical, 2 = Critical, 3 = Unstable, 4 = Non-compressive. Shear bands use Fsi at 0.50, 0.75 and 1.00</td></tr>
                 </tbody></table>
 
                 <h4 id="5.1.1">5.1.1 Definition of Terms</h4>
                 <ul>
-                    <li><strong>σₙ</strong> — normal stress resolved on the fracture plane (MPa), from the standard Cauchy stress transformation <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>.</li>
-                    <li><strong>τ</strong> — shear stress resolved on the fracture plane (MPa).</li>
-                    <li><strong>σ₁, σ₃</strong> — maximum and minimum principal stresses (MPa).</li>
-                    <li><strong>P_f</strong> — pore-fluid pressure (MPa).</li>
-                    <li><strong>C₀</strong> — cohesion of the fracture surface (MPa).</li>
-                    <li><strong>μ</strong> — coefficient of friction (dimensionless).</li>
-                    <li><strong>Tₛ (Slip Tendency)</strong> — the ratio of resolved shear to normal stress; a plane slips when Tₛ approaches or exceeds μ <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>.</li>
-                    <li><strong>T_d (Dilation Tendency)</strong> — the propensity of a fracture to open (dilate) under the current stress state, normalized between the two principal stress extremes <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>.</li>
-                    <li><strong>S_f (Fracture Susceptibility)</strong> — a Mohr-Coulomb failure-margin proxy combining effective normal stress and cohesion-corrected shear stress; lower (more negative) values indicate closer proximity to shear failure, and the value is read most naturally as a tolerable pore-pressure increase <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>.</li>
+                    <li><strong>σₙ</strong> - normal stress resolved on the fracture plane (MPa), from the standard Cauchy stress transformation <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>.</li>
+                    <li><strong>τ</strong> - shear stress resolved on the fracture plane (MPa).</li>
+                    <li><strong>σ₁, σ₃</strong> - maximum and minimum principal stresses (MPa).</li>
+                    <li><strong>P_f</strong> - pore-fluid pressure (MPa).</li>
+                    <li><strong>C₀</strong> - cohesion of the fracture surface (MPa).</li>
+                    <li><strong>μ</strong> - coefficient of friction (dimensionless).</li>
+                    <li><strong>Tₛ (Slip Tendency)</strong> - the ratio of resolved shear to normal stress; a plane slips when Tₛ approaches or exceeds μ <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>.</li>
+                    <li><strong>T_d (Dilation Tendency)</strong> - the propensity of a fracture to open (dilate) under the current stress state, normalized between the two principal stress extremes <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>.</li>
+                    <li><strong>S_f (Fracture Susceptibility)</strong> - a Mohr-Coulomb failure-margin proxy combining effective normal stress and cohesion-corrected shear stress; lower (more negative) values indicate closer proximity to shear failure, and the value is read most naturally as a tolerable pore-pressure increase <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>.</li>
                     <li><strong>Shear state (Critical Fractures)</strong> uses the compressive-contact failure index Fsi and flags non-compressive contact separately.</li>
                 </ul>
 
                 <h4 id="5.1.2">5.1.2 Normalization</h4>
                 <p>
                     When "Color by normalized Tₛ" is enabled, Slip Tendency is divided by a theoretical maximum
-                    Tₛ,max computed analytically from σ₁ and σ₃ alone (independent of the sampled fracture set — see
+                    Tₛ,max computed analytically from σ₁ and σ₃ alone (independent of the sampled fracture set - see
                     <code>core.calculator._theoretical_max_slip_tendency</code>), guaranteeing that
                     which fractures happen to be present in the loaded dataset. <code>FractureSusceptibilityNorm</code>
                     is instead a min–max rescaling across the loaded fracture population, <em>inverted</em>:
-                    1 − (S_f − S_f,min) / (S_f,max − S_f,min). The inversion matters for reading the map — because a
+                    1 − (S_f − S_f,min) / (S_f,max − S_f,min). The inversion matters for reading the map - because a
                     lower S_f means a smaller remaining pore-pressure margin, the least stable fractures are the ones
                     that map to 1.0 and therefore render at the "hot" end of the colormap; without it the colour
                     scale would run backwards. It also means S_f,norm is dataset-relative: 1.0 marks the least stable
@@ -323,7 +323,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 5.1</strong> — Dilation tendency on the existing SVG fracture network (2,023 calculated segments). The native 0–1 colour scale shows orientation-dependent dilation tendency along the traces, not an interpolated surface. Axes retain the project&#x27;s centimetre calibration. Principal stresses are 100/50/25 MPa; cohesion and pore pressure are 0 MPa, with friction coefficient 0.6.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 5.1</strong> - Dilation tendency on the existing SVG fracture network (2,023 calculated segments). The native 0–1 colour scale shows orientation-dependent dilation tendency along the traces, not an interpolated surface. Axes retain the project&#x27;s centimetre calibration. Principal stresses are 100/50/25 MPa; cohesion and pore pressure are 0 MPa, with friction coefficient 0.6.</figcaption>
                 </figure>
                 <!-- dynamic-visual:map-dilation:end -->
 
@@ -366,7 +366,7 @@
                 <div class="formula-block">half = 0.12 · sin(δ · π/180)</div>
                 <p>
                     so that a vertical fracture (δ = 90°) is drawn as the longest possible tick, while a horizontal
-                    (bedding-parallel, δ = 0°) fracture collapses to a point — an intuitive visual analogue of true
+                    (bedding-parallel, δ = 0°) fracture collapses to a point - an intuitive visual analogue of true
                     dip magnitude. The wheel therefore encodes strike as angular position around the circle and dip
                     as radial tick length, giving a compact one-glance summary of the orientation population without
                     requiring real spatial coordinates.
@@ -415,11 +415,11 @@
                 </p>
                 <table>
                     <tbody><tr><th>Step</th><th>Condition Tested</th><th>Routine Invoked</th></tr>
-                    <tr><td>1</td><td><code>data_source == "excel"</code> and <code>segments[0]._has_map_geometry is False</code></td><td><code>_draw_map_no_geometry</code> — explanatory empty-state message</td></tr>
-                    <tr><td>2</td><td><code>data_source == "excel"</code>, geometry present, and "Lat" column has at least one non-null value</td><td><code>_draw_map_geo</code> — geographic focal-mechanism map</td></tr>
-                    <tr><td>3</td><td><code>data_source == "excel"</code>, geometry present, no Lat data, and "Length" column is not uniformly zero</td><td><code>_draw_map_svg</code> — Cartesian map using the genuine X/Y coordinates supplied by the spreadsheet</td></tr>
-                    <tr><td>4</td><td><code>data_source == "excel"</code>, none of the above (legacy Strike/Dip table)</td><td><code>_draw_map_excel</code> — synthetic orientation wheel</td></tr>
-                    <tr><td>5</td><td><code>data_source == "svg"</code> (default branch)</td><td><code>_draw_map_svg</code> — Cartesian map from digitized trace geometry</td></tr>
+                    <tr><td>1</td><td><code>data_source == "excel"</code> and <code>segments[0]._has_map_geometry is False</code></td><td><code>_draw_map_no_geometry</code> - explanatory empty-state message</td></tr>
+                    <tr><td>2</td><td><code>data_source == "excel"</code>, geometry present, and "Lat" column has at least one non-null value</td><td><code>_draw_map_geo</code> - geographic focal-mechanism map</td></tr>
+                    <tr><td>3</td><td><code>data_source == "excel"</code>, geometry present, no Lat data, and "Length" column is not uniformly zero</td><td><code>_draw_map_svg</code> - Cartesian map using the genuine X/Y coordinates supplied by the spreadsheet</td></tr>
+                    <tr><td>4</td><td><code>data_source == "excel"</code>, none of the above (legacy Strike/Dip table)</td><td><code>_draw_map_excel</code> - synthetic orientation wheel</td></tr>
+                    <tr><td>5</td><td><code>data_source == "svg"</code> (default branch)</td><td><code>_draw_map_svg</code> - Cartesian map from digitized trace geometry</td></tr>
                 </tbody></table>
 
                 <div class="code-window">
@@ -432,7 +432,7 @@
         segs = getattr(self, "segments", None)
         has_geometry = bool(segs) and getattr(segs[0], "_has_map_geometry", True)
 
-        # 0. No real spatial coordinates and no Lat/Lon — e.g. a legacy
+        # 0. No real spatial coordinates and no Lat/Lon - e.g. a legacy
         #    fracture-plane file or a Trend/Plunge pole file. There is no
         #    meaningful map to draw, so show an explanatory empty state.
         if not has_geometry:
@@ -466,7 +466,7 @@
                     <li>Resolve the active colouring attribute and its colormap/normalization (<a href="#5.1">Sections 5.1–5.2</a>), build the <code>LineCollection</code> with per-segment colour values, and add it to the Axes.</li>
                     <li>If a segment is currently selected (<code>selected_segment_id</code>), redraw it with a two-layer halo-and-core highlight (a thick under-stroke in the text colour, a slightly narrower over-stroke in the failure/accent colour) plus endpoint markers, so the selection remains visible against any colormap.</li>
                     <li>Position and populate the colour bar according to the chosen dock position (<a href="#5.4">Section 5.4</a>), or hide it and expand the plot Axes if "None" is selected.</li>
-                    <li>Apply axis limits (respecting the Y-axis reversal setting), then set the aspect ratio to 'equal' with <code>adjustable='box'</code> — deliberately applied after the limits so the plot area shrinks to fit the data rather than stretching the data to fill the plot area.</li>
+                    <li>Apply axis limits (respecting the Y-axis reversal setting), then set the aspect ratio to 'equal' with <code>adjustable='box'</code> - applied after the limits so the plot area shrinks to fit the data rather than stretching the data to fill the plot area.</li>
                     <li>Store the resulting (pre-aspect-correction) tight data bounds as the new "home" view for the Reset View button and zoom-percentage calculation.</li>
                     <li>Apply axis labels, title, gridlines, and boundary spine styling; refresh the zoom label; request an idle canvas redraw.</li>
                 </ol>
@@ -484,7 +484,7 @@
                     <li>Reduce the results table to one representative row per event: rows tagged <code>PlaneName == "FP1"</code> are preferred when present (so two-nodal-plane focal mechanisms are not double-plotted); otherwise rows are de-duplicated on the (Lat, Lon) pair.</li>
                     <li>Resolve the active attribute for colouring and build a single scatter plot of all events, with marker size proportional to the Line width control.</li>
                     <li>Compute padded longitude/latitude limits (12% of the data range, or a fixed 0.5–1.0° minimum pad for single-point or degenerate datasets) and apply the latitude-corrected aspect ratio from <a href="#5.5">Section 5.5</a>.</li>
-                    <li>If a segment/event is selected, draw a double concentric-ring highlight around it, an event-label annotation, and — if a Beachball URL is present for that event — invoke the beachball inset renderer (<a href="#9.2">Section 9.2</a>).</li>
+                    <li>If a segment/event is selected, draw a double concentric-ring highlight around it, an event-label annotation, and - if a Beachball URL is present for that event - invoke the beachball inset renderer (<a href="#9.2">Section 9.2</a>).</li>
                     <li>Position the colour bar and finalize styling as in the other two modes.</li>
                 </ol>
 
@@ -492,7 +492,7 @@
                 <p>
                     When the loaded Excel/CSV table has neither spatial coordinates nor latitude/longitude columns
                     (e.g. a legacy fracture-plane file lacking even orientation-wheel-compatible fields, or a
-                    Trend/Plunge pole file), the module deliberately avoids drawing a misleading synthetic map.
+                    Trend/Plunge pole file), the module avoids drawing a misleading synthetic map.
                     Instead it clears the Axes, hides the colour bar, and displays a centred, word-wrapped
                     explanatory message directing the user to the Table, Rose, Mohr, and Stereonet tabs, where
                     orientation and stress results remain fully available.
@@ -509,11 +509,11 @@
                     <a class="cite" href="#ref-chiles2012">Chilès and Delfiner, 2012)</a>:
                 </p>
                 <ol class="step-list">
-                    <li><strong>Sample-point extraction</strong> — each fracture segment contributes one (midpoint-only) or three (start, midpoint, end — see <a href="#6.6b">below</a>) spatial sample points, depending on the "Sample along segment length" setting, each tagged with the segment's value for the active colouring attribute.</li>
-                    <li><strong>Cache lookup</strong> — a BLAKE2b hash is computed over the sample dataset, the selected value column, the spatial bounds, the chosen variogram model, and the grid resolution. If an identical hash is found in <code>self._map_krige_cache</code>, the previously computed grid is reused immediately and no recomputation occurs — this makes toggling between Map Style options or cosmetic settings instantaneous after the first interpolation.</li>
-                    <li><strong>Asynchronous computation</strong> — on a cache miss, <code>_show_map_kriging_loader()</code> displays a progress overlay on the plot canvas and the interpolation itself is dispatched to a background daemon thread, keeping the Qt main thread (and therefore the rest of the UI) responsive while the surface is computed.</li>
-                    <li><strong>Interpolation fallback chain</strong> — the engine first attempts <code>OrdinaryKriging</code> from the PyKrige library using the selected variogram model. If PyKrige is not installed, or the kriging system is singular for the current sample configuration (raising a <code>LinAlgWarning</code>), the engine falls back to SciPy's <code>griddata</code> <a class="cite" href="#ref-virtanen2020">(Virtanen et al., 2020)</a>, itself attempted in order of decreasing interpolation quality: <code>cubic</code> → <code>linear</code> → <code>nearest</code>, so that a surface is always produced even for degenerate or sparse sample sets.</li>
-                    <li><strong>Result caching and marshalling</strong> — once the background thread completes, the resulting grid is stored in <code>self._map_krige_cache</code> keyed by the hash computed in step 2, and the map is redrawn; the redraw call that triggered the original cache miss will, on completion, hit the now-populated cache.</li>
+                    <li><strong>Sample-point extraction</strong> - each fracture segment contributes one (midpoint-only) or three (start, midpoint, end - see <a href="#6.6b">below</a>) spatial sample points, depending on the "Sample along segment length" setting, each tagged with the segment's value for the active colouring attribute.</li>
+                    <li><strong>Cache lookup</strong> - a BLAKE2b hash is computed over the sample dataset, the selected value column, the spatial bounds, the chosen variogram model, and the grid resolution. If an identical hash is found in <code>self._map_krige_cache</code>, the previously computed grid is reused immediately and no recomputation occurs - this makes toggling between Map Style options or cosmetic settings instantaneous after the first interpolation.</li>
+                    <li><strong>Asynchronous computation</strong> - on a cache miss, <code>_show_map_kriging_loader()</code> displays a progress overlay on the plot canvas and the interpolation itself is dispatched to a background daemon thread, keeping the Qt main thread (and therefore the rest of the UI) responsive while the surface is computed.</li>
+                    <li><strong>Interpolation fallback chain</strong> - the engine first attempts <code>OrdinaryKriging</code> from the PyKrige library using the selected variogram model. If PyKrige is not installed, or the kriging system is singular for the current sample configuration (raising a <code>LinAlgWarning</code>), the engine falls back to SciPy's <code>griddata</code> <a class="cite" href="#ref-virtanen2020">(Virtanen et al., 2020)</a>, itself attempted in order of decreasing interpolation quality: <code>cubic</code> → <code>linear</code> → <code>nearest</code>, so that a surface is always produced even for degenerate or sparse sample sets.</li>
+                    <li><strong>Result caching and marshalling</strong> - once the background thread completes, the resulting grid is stored in <code>self._map_krige_cache</code> keyed by the hash computed in step 2, and the map is redrawn; the redraw call that triggered the original cache miss will, on completion, hit the now-populated cache.</li>
                 </ol>
 
                 <h4 id="6.6b">6.6.1 Three-Point Segment Sampling</h4>
@@ -534,9 +534,9 @@
                     renders it according to the selected Map Style:
                 </p>
                 <ul>
-                    <li><strong>Grid Heatmap</strong> — the interpolated grid is drawn with <code>pcolormesh</code>, coloured by the active attribute's colormap and normalization (<a href="#5.1">Sections 5.1–5.2</a>).</li>
-                    <li><strong>Contour (Filled)</strong> — the grid is drawn with <code>contourf</code> using levels computed by <code>_map_contour_levels()</code>, optionally with a thin <code>contour</code> line overlay on top in the configured Contour Line Color/Width for band-boundary clarity.</li>
-                    <li><strong>Contour (Lines Only)</strong> — only <code>contour</code> is called (no fill), with each line styled per the Contour Line Color/Width controls and directly labelled with its numerical value via Matplotlib's contour-label mechanism.</li>
+                    <li><strong>Grid Heatmap</strong> - the interpolated grid is drawn with <code>pcolormesh</code>, coloured by the active attribute's colormap and normalization (<a href="#5.1">Sections 5.1–5.2</a>).</li>
+                    <li><strong>Contour (Filled)</strong> - the grid is drawn with <code>contourf</code> using levels computed by <code>_map_contour_levels()</code>, optionally with a thin <code>contour</code> line overlay on top in the configured Contour Line Color/Width for band-boundary clarity.</li>
+                    <li><strong>Contour (Lines Only)</strong> - only <code>contour</code> is called (no fill), with each line styled per the Contour Line Color/Width controls and directly labelled with its numerical value via Matplotlib's contour-label mechanism.</li>
                 </ul>
                 <p>
                     <code>_map_contour_levels()</code> determines the tick/level values passed to <code>contourf</code>/<code>contour</code>: it uses Matplotlib's <code>MaxNLocator</code> (or, when "Force 0 to 1 scale" is enabled, fixed interval steps across [0, 1]) to generate the requested number of levels (Contour Levels setting) spanning the surface's data-driven or forced min/max.
@@ -560,7 +560,7 @@
                     <li><code>SlipTendencyApp.refresh_plots()</code> is called, which invokes <code>MapTab._draw_map(preserve_view=...)</code> alongside the Rose, Mohr, and Stereonet tabs' own redraw methods.</li>
                     <li><code>_draw_map()</code> runs the dispatch algorithm of <a href="#6.1">Section 6.1</a> and delegates to the appropriate renderer.</li>
                     <li>The renderer clears and repopulates the Matplotlib Axes, updates <code>self._map_home_limits</code>, and calls <code>draw_idle()</code> on the <code>FigureCanvasTkAgg</code> for an efficient, non-blocking repaint.</li>
-                    <li>Subsequent user interactions — mouse-wheel zoom, click-drag pan, segment selection in this or another tab, or a settings-panel change — call <code>_draw_map(preserve_view=True)</code> so the current pan/zoom state (rather than the freshly computed home view) is retained across cosmetic or selection-only updates.</li>
+                    <li>Subsequent user interactions - mouse-wheel zoom, click-drag pan, segment selection in this or another tab, or a settings-panel change - call <code>_draw_map(preserve_view=True)</code> so the current pan/zoom state (rather than the freshly computed home view) is retained across cosmetic or selection-only updates.</li>
                 </ol>
 
                 <h3 id="7.1">7.1 Cross-Tab Segment Selection</h3>
@@ -571,7 +571,7 @@
                     <code>_map_geo_ids</code> array and calls the shared <code>select_segment()</code> method on the
                     parent application. This, in turn, updates <code>selected_segment_id</code> and triggers a
                     synchronized redraw of the Map, Mohr, and Stereonet tabs, and refreshes the Table tab's active
-                    row — so a fracture identified as critically stressed in the Mohr diagram can be located
+                    row - so a fracture identified as critically stressed in the Mohr diagram can be located
                     instantly on the map, and vice versa.
                 </p>
 
@@ -612,7 +612,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> — Critical-fracture classification of the same SVG network and stress state as Figure 5.1. Green segments are Stable and yellow segments are Near Critical; no segments occupy the orange Critical or red Unstable classes in this calculation. The complete four-state legend is retained to distinguish classification from a continuous tendency scale.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> - Critical-fracture classification of the same SVG network and stress state as Figure 5.1. Green segments are Stable and yellow segments are Near Critical; no segments occupy the orange Critical or red Unstable classes in this calculation. The complete four-state legend is retained to distinguish classification from a continuous tendency scale.</figcaption>
                 </figure>
                 <!-- dynamic-visual:map-critical:end -->
 
@@ -620,8 +620,8 @@
                 <p>
                     Focal-mechanism datasets may contain one or two nodal-plane rows per physical earthquake. The Map
                     Tab's de-duplication step (preferring the FP1-tagged row, or otherwise the first occurrence of
-                    each unique Lat/Lon pair) ensures that summary statistics implied by the map — the number of
-                    markers, their spatial density — correctly reflect the number of physical events rather than the
+                    each unique Lat/Lon pair) ensures that summary statistics implied by the map - the number of
+                    markers, their spatial density - correctly reflect the number of physical events rather than the
                     number of nodal-plane table rows.
                 </p>
 
@@ -673,7 +673,7 @@
                 <ul>
                     <li>A bold title line showing the event label (or "Focal mechanism" if unavailable);</li>
                     <li>The downloaded beachball image, once available, rendered via <code>OffsetImage</code>;</li>
-                    <li>A live "Loading…" placeholder — a circular ring with a coloured arc segment mimicking a spinner — while the image is still downloading;</li>
+                    <li>A live "Loading…" placeholder - a circular ring with a coloured arc segment mimicking a spinner - while the image is still downloading;</li>
                     <li>An "Image unavailable" placeholder if the download failed.</li>
                 </ul>
                 <p>
@@ -688,8 +688,8 @@
                     consistent two-layer "halo and core" technique: a wider stroke in the workspace text colour is
                     drawn first, followed by a narrower stroke in the failure/accent colour on top, producing a
                     high-contrast outline that remains legible regardless of the underlying colormap. Endpoint or
-                    event markers are added in the accent colour with a contrasting edge, and — in geographic and
-                    wheel modes — a short text label identifying the segment ID or event label is annotated nearby.
+                    event markers are added in the accent colour with a contrasting edge, and - in geographic and
+                    wheel modes - a short text label identifying the segment ID or event label is annotated nearby.
                 </p>
 
                 <h3 id="9.4">9.4 Background Photograph Overlay</h3>
@@ -708,7 +708,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 10.1</strong> — Example Cartesian map with a calibrated background photograph, coloured by normalized Slip Tendency, with a selected segment highlighted.</span>
+                    <span class="ph-caption"><strong>Figure 10.1</strong> - Example Cartesian map with a calibrated background photograph, coloured by normalized Slip Tendency, with a selected segment highlighted.</span>
                 </figure>
 
                 
@@ -722,8 +722,8 @@
                     module), clicking and dragging inside the map or colour-bar Axes repositions that Axes' bounding
                     box within the figure, in real time, by translating the mouse displacement in screen pixels into
                     figure-fraction coordinates. This allows the user to manually compose a publication-ready layout
-                    — for example, shrinking the plot slightly and relocating the colour bar to an unconventional
-                    position — before using Save Image to export a high-resolution figure. The Map Tab intercepts
+                    - for example, shrinking the plot slightly and relocating the colour bar to an unconventional
+                    position - before using Save Image to export a high-resolution figure. The Map Tab intercepts
                     these press/motion/release events itself (<code>_on_layout_press</code>,
                     <code>_on_layout_motion</code>, <code>_on_layout_release</code>) rather than relying solely on
                     the generic cross-tab layout-editing handlers used by the Rose, Mohr, and Stereonet tabs, because
@@ -750,17 +750,17 @@
                     ("&lt;name&gt;_bg.png"), automatically written by the Trace Map tool when a photograph was
                     calibrated there; (3) a photograph already calibrated in the Static Analyzer workspace for the
                     same project, shared live via the launcher's cross-workspace state. This means a single
-                    calibration performed anywhere in the application — the Trace Map tool, the Static Analyzer, or
-                    the Dynamic Analyzer's own Scale dialog — becomes available to the Map Tab without repetition.
+                    calibration performed anywhere in the application - the Trace Map tool, the Static Analyzer, or
+                    the Dynamic Analyzer's own Scale dialog - becomes available to the Map Tab without repetition.
                 </p>
 
                 <h3 id="10.3">10.3 Asynchronous Beachball Retrieval</h3>
                 <p>
                     Beachball diagram images are fetched over HTTP in a background <code>ThreadPoolExecutor</code>
                     (four worker threads) rather than on the Qt main thread, so downloading a diagram from an
-                    external URL never freezes the user interface. Each URL is tracked in one of three sets —
+                    external URL never freezes the user interface. Each URL is tracked in one of three sets -
                     cached (successfully loaded), pending (download in progress), or failed (download attempted and
-                    unsuccessful) — and a completed download is marshalled back onto the main thread via the
+                    unsuccessful) - and a completed download is marshalled back onto the main thread via the
                     Qt <code>after()</code> scheduling mechanism, which then triggers a targeted redraw of the
                     map only if the just-loaded image belongs to the currently selected event.
                 </p>
@@ -790,17 +790,17 @@
                 <!-- ================================================= -->
                 <h2 id="workflow-examples">12. Practical Examples</h2>
 
-                <h3 id="12.1">12.1 Example 1 — Mapping Slip Tendency on a Digitized Fault Network</h3>
+                <h3 id="12.1">12.1 Example 1 - Mapping Slip Tendency on a Digitized Fault Network</h3>
                 <ol class="step-list">
                     <li>Load a fracture-trace SVG via the workspace header's Load SVG button.</li>
                     <li>Calibrate the profile scale (Scale button) against a known reference length in the source image.</li>
                     <li>Enter appropriate principal stress magnitudes and orientation in the sidebar, then click Calculate.</li>
                     <li>On the Map Tab, confirm the sidebar's Map Display mode is set to "Slip tendency" and "Color by normalized Tₛ" is checked.</li>
-                    <li>Segments rendered in the colour bar's upper range represent fractures whose resolved shear-to-normal stress ratio approaches the frictional threshold — the most mechanically favourable orientations for reactivation under the current stress state.</li>
+                    <li>Segments rendered in the colour bar's upper range represent fractures whose resolved shear-to-normal stress ratio approaches the frictional threshold - the most mechanically favourable orientations for reactivation under the current stress state.</li>
                     <li>Click a segment of interest in the Table tab to see it highlighted with the halo-and-core marker on the Map, and cross-check its exact Tₛ and Mohr-diagram position in the Mohr tab.</li>
                 </ol>
 
-                <h3 id="12.2">12.2 Example 2 — Visualizing a Legacy Fracture-Plane Spreadsheet</h3>
+                <h3 id="12.2">12.2 Example 2 - Visualizing a Legacy Fracture-Plane Spreadsheet</h3>
                 <ol class="step-list">
                     <li>Load an Excel/CSV file containing only ID, Strike, and Dip columns (no spatial coordinates).</li>
                     <li>The Map Tab automatically falls back to the orientation-wheel renderer, since no genuine geometry is present.</li>
@@ -808,7 +808,7 @@
                     <li>Enable "Show compass (Wheel Map)" to retain the N/E/S/W frame of reference while interpreting tick azimuths as fracture strike.</li>
                 </ol>
 
-                <h3 id="12.3">12.3 Example 3 — Focal-Mechanism Regional Stress Screening</h3>
+                <h3 id="12.3">12.3 Example 3 - Focal-Mechanism Regional Stress Screening</h3>
                 <ol class="step-list">
                     <li>Load a Global-CMT-style Excel file with Lat, Lon, FP1 Strike/Dip/Slip (and optionally FP2) columns.</li>
                     <li>The Map Tab automatically renders a geographic scatter map; enter a candidate regional stress tensor and click Calculate.</li>
@@ -848,7 +848,7 @@
                     (MPa) rather than as a dimensionless ratio, making it directly comparable to engineering
                     pressure changes (e.g. planned pore-pressure increases during injection). Areas or orientation
                     sets with low (near-zero or negative) susceptibility values are closest to failure and warrant
-                    the greatest operational caution — the same reasoning used to set sustainable injection pressures
+                    the greatest operational caution - the same reasoning used to set sustainable injection pressures
                     for subsurface storage <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>.
                 </p>
 
@@ -868,8 +868,8 @@
                 <p>
                     Because the orientation wheel discards spatial position entirely, it is best interpreted as a
                     structural-domain summary: clusters of ticks at particular azimuths with consistently high-risk
-                    colouring indicate that an entire joint or fault set — irrespective of where individual examples
-                    are located — is mechanically unfavourable under the current stress assumptions, which is often
+                    colouring indicate that an entire joint or fault set - irrespective of where individual examples
+                    are located - is mechanically unfavourable under the current stress assumptions, which is often
                     the more actionable finding for regional structural-domain characterization than any single
                     mapped trace.
                 </p>
@@ -954,7 +954,7 @@
                     <li id="ref-cressie1993">Cressie, N. A. C. (1993). <em>Statistics for Spatial Data</em> (Revised ed.). John Wiley &amp; Sons. <a href="https://doi.org/10.1002/9781119115151" target="_blank" rel="noopener">https://doi.org/10.1002/9781119115151</a></li>
                     <li id="ref-harris2020">Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., … Oliphant, T. E. (2020). Array programming with NumPy. <em>Nature</em>, 585(7825), 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-020-2649-2</a></li>
                     <li id="ref-hunter2007">Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. <em>Computing in Science &amp; Engineering</em>, 9(3), 90–95. <a href="https://doi.org/10.1109/MCSE.2007.55" target="_blank" rel="noopener">https://doi.org/10.1109/MCSE.2007.55</a></li>
-                    <li id="ref-snyder1987">Snyder, J. P. (1987). <em>Map Projections — A Working Manual</em>. U.S. Geological Survey Professional Paper 1395. <a href="https://doi.org/10.3133/pp1395" target="_blank" rel="noopener">https://doi.org/10.3133/pp1395</a></li>
+                    <li id="ref-snyder1987">Snyder, J. P. (1987). <em>Map Projections - A Working Manual</em>. U.S. Geological Survey Professional Paper 1395. <a href="https://doi.org/10.3133/pp1395" target="_blank" rel="noopener">https://doi.org/10.3133/pp1395</a></li>
                     <li id="ref-virtanen2020">Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., … van Mulbregt, P. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. <em>Nature Methods</em>, 17(3), 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2" target="_blank" rel="noopener">https://doi.org/10.1038/s41592-019-0686-2</a></li>
                 </ul>
 
@@ -963,11 +963,11 @@
                     a publication, the details below are what a reader needs in order to reproduce it, and are what
                     the citations above assume:</p>
                     <p>Map of <em>n</em> fracture traces (or focal-mechanism epicentres) coloured by the selected
-                    stress-tendency metric — slip tendency
+                    stress-tendency metric - slip tendency
                     <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>, dilation tendency
                     <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>, fracture susceptibility
                     <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>, or the categorical
-                    critical-state code — for σ₁/σ₂/σ₃ = … MPa,
+                    critical-state code - for σ₁/σ₂/σ₃ = … MPa,
                     P_f = … MPa, C₀ = … MPa and μ = …
                     <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>. Where a heatmap or contour
                     style is used, the surface is an ordinary-kriging interpolation with the stated variogram model

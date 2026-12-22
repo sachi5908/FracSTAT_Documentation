@@ -42,18 +42,18 @@
                     Stereonet, Connectivity, and Intensity &amp; Density tabs each perform a specialised geometric
                     or statistical analysis on a loaded fracture network, the Results tab aggregates the outputs of
                     every one of those analyses into a single, coherent scientific record. It serves three
-                    complementary purposes: <strong>consolidation</strong> — collecting geometry, length,
+                    complementary purposes: <strong>consolidation</strong> - collecting geometry, length,
                     orientation, connectivity/topology, intensity/density, and probability-distribution-fitting
-                    results into one unified dashboard; <strong>verification</strong> — exposing every derived
+                    results into one unified dashboard; <strong>verification</strong> - exposing every derived
                     quantity side by side so an analyst can sanity-check the network before it is carried into
-                    downstream engineering work; and <strong>reporting and dissemination</strong> — exporting the
+                    downstream engineering work; and <strong>reporting and dissemination</strong> - exporting the
                     same figures into portable PDF, Word, plain-text, Excel, and CSV formats suitable for a report
                     or publication, without requiring the recipient to have FracSTAT installed.
                 </p>
                 <p>
                     The Results tab performs no geometric or statistical computation of its own; it is a read-only
                     presentation-and-export layer. Every numeric value shown originates from calculations already
-                    performed by sibling tabs — principally the Fracture Map tab for geometry, the Histogram tab
+                    performed by sibling tabs - principally the Fracture Map tab for geometry, the Histogram tab
                     for length/mode statistics, the Connectivity tab for I-Y-X topology, the Intensity &amp;
                     Density tab for P21/P20 circular-scanline intensity, and the CDF tab for maximum-likelihood
                     distribution fitting. This design keeps the expensive statistical machinery implemented in
@@ -93,13 +93,13 @@
                     exported for use outside FracSTAT entirely.
                 </p>
                 <ol class="step-list">
-                    <li><strong>Consolidation</strong> — collects every derived quantity computed across the
+                    <li><strong>Consolidation</strong> - collects every derived quantity computed across the
                     workspace into one unified dashboard.</li>
-                    <li><strong>Verification</strong> — lets an analyst sanity-check node counts, connectivity
+                    <li><strong>Verification</strong> - lets an analyst sanity-check node counts, connectivity
                     indices, distribution parameters, and goodness-of-fit statistics side by side before the
                     results are used in downstream geomechanical work (e.g. slip-tendency analysis in the Dynamic
                     Analyzer).</li>
-                    <li><strong>Reporting and dissemination</strong> — exports the same figures used inside
+                    <li><strong>Reporting and dissemination</strong> - exports the same figures used inside
                     FracSTAT into portable, shareable, and archivable document formats (PDF, Word, plain text,
                     Excel, CSV) suitable for a technical report, thesis, or publication.</li>
                 </ol>
@@ -121,7 +121,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 2.1</strong> — Overall layout of the Results tab: left sidebar with Export Summary Data, Export Raw Segment Data, and Refresh cards; right panel with the Summary / Raw Segment Data inner tab view.</span>
+                    <span class="ph-caption"><strong>Figure 2.1</strong> - Overall layout of the Results tab: left sidebar with Export Summary Data, Export Raw Segment Data, and Refresh cards; right panel with the Summary / Raw Segment Data inner tab view.</span>
                 </figure>
 
                 <h3 id="2.1">2.1 Sidebar (Left Panel)</h3>
@@ -175,14 +175,14 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 3.1</strong> — Native Results summary for Static_Project, including 430 traces, 2,023 segments, 934 I-Y-X nodes, and 967 branches. Geometry, length, connectivity, intensity, and provenance cards provide a cross-check before export; the summary scrolls below the visible area. Summary export (PDF, Word, Text) is separate from raw-segment export (Excel, CSV, Text). These are application outputs, not an independent validation of the geological interpretation; inspect the underlying rows when a summary value needs checking.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 3.1</strong> - Native Results summary for Static_Project, including 430 traces, 2,023 segments, 934 I-Y-X nodes, and 967 branches. Geometry, length, connectivity, intensity, and provenance cards provide a cross-check before export; the summary scrolls below the visible area. Summary export (PDF, Word, Text) is separate from raw-segment export (Excel, CSV, Text). These are application outputs, not an independent validation of the geological interpretation; inspect the underlying rows when a summary value needs checking.</figcaption>
                 </figure>
                 <!-- static-visual:results-summary:end -->
 
                 <h2 id="controls">4. Settings and Controls</h2>
                 <p>
                     Unlike the plotting tabs, the Results tab exposes no numeric parameters, colour pickers, or
-                    sliders — its "settings" are entirely action buttons that trigger export or refresh operations.
+                    sliders - its "settings" are entirely action buttons that trigger export or refresh operations.
                 </p>
 
                 <h3 id="4.1">4.1 Sidebar Controls</h3>
@@ -247,7 +247,7 @@ Mean Segment Length = (1/nₛ) · Σ Lᵢ</div>
 
                 <h3 id="5.2">5.2 Circular (Axial) Orientation Statistics</h3>
                 <p>
-                    Fracture strikes are axial data — a fracture measured at azimuth θ is physically
+                    Fracture strikes are axial data - a fracture measured at azimuth θ is physically
                     indistinguishable from one measured at θ + 180°. Ordinary (linear) circular statistics would
                     therefore be biased; the module instead uses the doubled-angle method for
                     axial data <a class="cite" href="#ref-mardia2000">(Mardia and Jupp, 2000, sec. 2.3.4)</a>. Each strike θᵢ (already folded into 0°–180°) is doubled to 2θᵢ, mapped onto the
@@ -263,7 +263,7 @@ Circular Std. Dev. = ½ · √(−2 ln R)  (in degrees, after conversion from ra
                     close to 1 indicates a strongly preferred orientation (a single dominant fracture set), while R
                     close to 0 indicates near-uniform, poorly organised orientations. The Dominant Orientation
                     statistic reported alongside the circular mean is instead the histogram-modal bin centre
-                    (<a href="#6.1">Section 6.1</a>) — it can differ from the circular mean whenever the strike distribution is
+                    (<a href="#6.1">Section 6.1</a>) - it can differ from the circular mean whenever the strike distribution is
                     multi-modal (e.g. two conjugate fracture sets), since the circular mean of two symmetric peaks
                     straddling a gap is not itself a peak.
                 </p>
@@ -302,7 +302,7 @@ Connections per Branch:  N_B = (N_I + 3N_Y + 4N_X) / 2  C_B = (3N_Y + 4N_X) / N_
                     on a fully crossing network, 2 for C_B) as the network becomes progressively better connected.
                     The N_B expression is the node-degree identity: each I node terminates one branch, each Y node
                     three, each X node four, and every branch has exactly two ends, hence the division by two. It
-                    follows that N_B is always an integer for a correct classification — a fractional value is a
+                    follows that N_B is always an integer for a correct classification - a fractional value is a
                     diagnostic that some contact has been given the wrong node type.
                 </p>
                 <p>
@@ -323,11 +323,11 @@ Connections per Branch:  N_B = (N_I + 3N_Y + 4N_X) / 2  C_B = (3N_Y + 4N_X) / N_
                     </p>
                 </div>
                 <p>
-                    A branch is the portion of a trace lying between two adjacent nodes (of any type) — it is a
+                    A branch is the portion of a trace lying between two adjacent nodes (of any type) - it is a
                     topological object, so an isolated trace drawn with one segment and the same trace drawn with
                     fifty both contain exactly one branch. Every branch is classified by the type of node at each of
                     its two ends into one of three topological
-                    classes: I-I (isolated at both ends), I-C (isolated at one end, connected — Y or X — at the
+                    classes: I-I (isolated at both ends), I-C (isolated at one end, connected - Y or X - at the
                     other), and C-C (connected at both ends). Their counts, n<sub>II</sub>, n<sub>IC</sub>,
                     n<sub>CC</sub>, are reported directly, sum to the Branch Count, and feed the branch-topology
                     (Sanderson) ternary diagram on the Connectivity tab. The Dimensionless Intensity, B22, is the
@@ -340,7 +340,7 @@ Connections per Branch:  N_B = (N_I + 3N_Y + 4N_X) / 2  C_B = (3N_Y + 4N_X) / N_
                     raw segment count in its place would make the value fall as the same traces were drawn with
                     more vertices. Note that the Sample Area here is the Connectivity tab's sampling window when
                     one has been entered, which need not equal the <em>Map Area (L x B)</em> field reported in the
-                    Fracture Intensity &amp; Density card — that field is always the data's own bounding box.
+                    Fracture Intensity &amp; Density card - that field is always the data's own bounding box.
                 </p>
 
                 <h3 id="5.4">5.4 Fracture Intensity and Density (P21, P20)</h3>
@@ -356,8 +356,8 @@ P20 (areal fracture density)   = Number of traces  / Map area                 [u
                     P20 counts <strong>whole traces</strong> (<code>df["Trace"].nunique()</code>), following the
                     P<sub>ij</sub> definition of <a class="cite" href="#ref-dershowitz1992">Dershowitz and Herda (1992)</a> in which the density of
                     zero-dimensional features is a count of fractures per unit area. A digitised-segment count in
-                    its place would report a density proportional to how finely the traces were drawn — ten times
-                    too high for traces stored as ten segments each — while leaving P21 unaffected, since summed
+                    its place would report a density proportional to how finely the traces were drawn - ten times
+                    too high for traces stored as ten segments each - while leaving P21 unaffected, since summed
                     length telescopes over polyline vertices.
                 </p>
                 <p>
@@ -486,8 +486,8 @@ Truncated Power-law:        P(L&gt;x) = C · x^(−α+1) · exp(−λx)</div>
                 <p>
                     Rather than re-running the (potentially slow) maximum-likelihood fitting procedure,
                     <code>_collect_cdf_summary_values()</code> reads the most recently computed entry from the CDF
-                    tab's internal fit cache (<code>self._cdf_fit_cache</code>) — a dictionary keyed by a
-                    fingerprint of the input data and the active fitting settings — and extracts the
+                    tab's internal fit cache (<code>self._cdf_fit_cache</code>) - a dictionary keyed by a
+                    fingerprint of the input data and the active fitting settings - and extracts the
                     <code>powerlaw.Fit</code> object's five sub-model attributes (<code>power_law</code>,
                     <code>exponential</code>, <code>lognormal</code>, <code>stretched_exponential</code>,
                     <code>truncated_power_law</code>) directly. From that single cached fit, the algorithm
@@ -495,7 +495,7 @@ Truncated Power-law:        P(L&gt;x) = C · x^(−α+1) · exp(−λx)</div>
                     95% (or user-selected level) bootstrap confidence interval (if a bootstrap run has been
                     performed), tail sample size and percentage, log-likelihood, AIC, BIC, the powerlaw library's
                     native Kolmogorov–Smirnov D statistic, an independently computed SciPy asymptotic KS statistic
-                    and p-value, and — if available — the parametric-bootstrap goodness-of-fit p-value. This
+                    and p-value, and - if available - the parametric-bootstrap goodness-of-fit p-value. This
                     backfill approach means the Results tab always shows every candidate distribution's statistics
                     side by side, even though the CDF tab's own plot only ever actively displays the single model
                     currently selected in its dropdown.
@@ -507,7 +507,7 @@ Truncated Power-law:        P(L&gt;x) = C · x^(−α+1) · exp(−λx)</div>
                     dictionary populated live as the CDF tab redraws) recovers information that is not part of the
                     cached Fit object itself: the raw descriptive statistics block, any manually overridden
                     Truncated Power-law parameters (α, λ fixed by the user rather than found by MLE), bootstrap
-                    confidence-interval strings, and — when present — the full Model Comparison / Auto Best Fit
+                    confidence-interval strings, and - when present - the full Model Comparison / Auto Best Fit
                     narrative text and pairwise likelihood-ratio table. Section markers in the dictionary (keys
                     formatted as "── SectionName ──") are used to prefix subsequent keys with their originating
                     distribution name (e.g. turning a bare "xmin" key into "Power-law xmin"), except for the
@@ -534,8 +534,8 @@ Truncated Power-law:        P(L&gt;x) = C · x^(−α+1) · exp(−λx)</div>
                 <p>
                     The Results tab participates in the application-wide tab-change and dirty-tracking machinery
                     already used by the other Static Analyzer tabs, extended with its own staleness flag so that
-                    its two moderately expensive population routines — <code>_populate_summary()</code> and
-                    <code>_populate_raw_data()</code> — are only ever run when actually needed.
+                    its two moderately expensive population routines - <code>_populate_summary()</code> and
+                    <code>_populate_raw_data()</code> - are only ever run when actually needed.
                 </p>
 
                 <h3 id="7.1">7.1 Construction Sequence</h3>
@@ -543,7 +543,7 @@ Truncated Power-law:        P(L&gt;x) = C · x^(−α+1) · exp(−λx)</div>
                     <li><code>_build_static_results_tab()</code> is called once, during workspace start-up, after
                     every other tab has been built. It constructs the sidebar cards, the inner Summary/Raw Segment
                     Data tabview, and every statistic-card label placeholder (each pre-populated with the em-dash
-                    "—" as a not-yet-computed sentinel).</li>
+                    "-" as a not-yet-computed sentinel).</li>
                     <li>It then wraps the outer CTkTabview's existing on-tab-change command (which already performs
                     autosave and other bookkeeping for the other tabs) with an additional check: if the newly
                     selected tab is "Results" and <code>self._results_stale</code> is True,
@@ -586,8 +586,8 @@ self.tabs.configure(command=_on_tab_click)</code></pre>
                 <h3 id="7.3">7.3 Loader Routine</h3>
                 <p>
                     <code>_load_results_with_loader()</code> shows the shared global loading overlay ("Compiling
-                    Results Data…"), then — after a short <code>after()</code> delay so the overlay has a chance
-                    to paint before the main thread is blocked — calls <code>_populate_summary()</code> followed
+                    Results Data…"), then - after a short <code>after()</code> delay so the overlay has a chance
+                    to paint before the main thread is blocked - calls <code>_populate_summary()</code> followed
                     by <code>_populate_raw_data()</code>, clears the stale flag, and hides the overlay. Both
                     population routines run synchronously on the Qt main thread; no background threading is
                     used for the Results tab itself (unlike the SVG/Excel loaders in the Fracture Map tab, which do
@@ -611,7 +611,7 @@ self.tabs.configure(command=_on_tab_click)</code></pre>
                 <h3 id="7.5">7.5 Raw Data Population</h3>
                 <p>
                     <code>_populate_raw_data()</code> first tears down any previously built <code>ttk.Treeview</code>
-                    (since the column set can legitimately change between loads — e.g. switching from an SVG file
+                    (since the column set can legitimately change between loads - e.g. switching from an SVG file
                     to a focal-mechanism Excel table), determines the appropriate column set via
                     <code>_raw_data_column_set()</code> (<a href="#6.2">Section 6.2</a>), configures ttk.Style Treeview colours to
                     track the current qtk light/dark appearance, and inserts one row per DataFrame record
@@ -626,10 +626,10 @@ self.tabs.configure(command=_on_tab_click)</code></pre>
                     <pre><code class="language-python">def _raw_fmt_value(val):
     if isinstance(val, float):
         if pd.isna(val):
-            return "—"
+            return "-"
         return f"{val:.4g}"
     if val is None or (isinstance(val, str) and not val.strip()):
-        return "—"
+        return "-"
     return str(val)</code></pre>
                 </div>
                 <p class="ph-caption" style="text-align:left; margin: -1rem 0 1.5rem 0;">The value-formatting helper used for every cell inserted into the Raw Segment Data Treeview.</p>
@@ -697,7 +697,7 @@ self.tabs.configure(command=_on_tab_click)</code></pre>
                     When rendered, the dynamic Model Comparison table (<a href="#6.6">Section 6.6</a>) appears beneath the main card
                     grid inside its own bordered card, using a horizontally scrollable CTkScrollableFrame so that
                     wide multi-column comparison tables (Distribution, k, Log-Likelihood, KS, KS p, AIC, ΔAIC,
-                    AICc, BIC, ΔBIC, Akaike weight, BIC weight, LRT R, LRT p, Rank, Recommendation — sixteen
+                    AICc, BIC, ΔBIC, Akaike weight, BIC weight, LRT R, LRT p, Rank, Recommendation - sixteen
                     columns) remain fully navigable without shrinking individual cell text below legibility.
                 </p>
 
@@ -753,7 +753,7 @@ self.tabs.configure(command=_on_tab_click)</code></pre>
                         <button class="copy-btn">Copy</button>
                     </div>
                     <pre><code class="language-python"># Clean unicode superscripts for safe Word rendering
-raw_val = str(summary.get(f, "—"))
+raw_val = str(summary.get(f, "-"))
 clean_val = raw_val.replace("⁻¹", "^-1").replace("⁻²", "^-2").replace("²", "^2")
 row_cells[1].text = clean_val</code></pre>
                 </div>
@@ -763,8 +763,8 @@ row_cells[1].text = clean_val</code></pre>
                 <p>
                     To avoid unnecessary recomputation, several upstream tabs (most notably the CDF tab, whose MLE
                     fitting is the single most expensive computation in the whole workspace) use a lightweight
-                    fingerprint — typically (row count, rounded sum of a key numeric column, active setting values)
-                    — to decide whether a data-dependent cache entry is still valid. The Results tab's backfill
+                    fingerprint - typically (row count, rounded sum of a key numeric column, active setting values)
+                    - to decide whether a data-dependent cache entry is still valid. The Results tab's backfill
                     logic in <a href="#6.4">Section 6.4</a> relies on, and benefits from, this same caching discipline: it never
                     triggers a new distribution fit itself, so opening the Results tab is always fast, but it
                     always reflects whatever the most recent CDF computation produced.
@@ -784,16 +784,16 @@ row_cells[1].text = clean_val</code></pre>
                 <!-- ================================================= -->
                 <h2 id="examples">12. Practical Examples</h2>
 
-                <h3 id="12.1">12.1 Example 1 — Verifying a Newly Loaded SVG Trace Map</h3>
+                <h3 id="12.1">12.1 Example 1 - Verifying a Newly Loaded SVG Trace Map</h3>
                 <ol class="step-list">
                     <li>Load an SVG fracture trace map via the Fracture Map tab's Load SVG button, and confirm the map renders as expected.</li>
                     <li>Open the Connectivity tab once to trigger its (independently lazy) I-Y-X computation, since the Results tab's Connectivity card depends on that cache being populated.</li>
-                    <li>Click the Results tab. Confirm the Geometry Overview card's Traces count matches the number of distinct traces visible on the map (Segments will be larger whenever traces were digitised as polylines), and sanity-check the node census against twice the <em>trace</em> count: every trace has exactly two tips, so N_I cannot exceed 2 × Traces, and each Y or X consumes tips or interiors from that budget. Then check that (N_I + 3N_Y + 4N_X) / 2 is a whole number — a fractional result means a contact has been mis-typed.</li>
+                    <li>Click the Results tab. Confirm the Geometry Overview card's Traces count matches the number of distinct traces visible on the map (Segments will be larger whenever traces were digitised as polylines), and sanity-check the node census against twice the <em>trace</em> count: every trace has exactly two tips, so N_I cannot exceed 2 × Traces, and each Y or X consumes tips or interiors from that budget. Then check that (N_I + 3N_Y + 4N_X) / 2 is a whole number - a fractional result means a contact has been mis-typed.</li>
                     <li>Inspect the Length Statistics card: an unexpectedly large Segment Max Length relative to the Median often indicates a digitising error (e.g. two traces that should have been separate objects were accidentally merged into one long path during SVG creation).</li>
                     <li>Export the summary as a PDF for inclusion in a field-mapping QC report using Export to PDF (.pdf).</li>
                 </ol>
 
-                <h3 id="12.2">12.2 Example 2 — Selecting a Length Distribution Model for Reporting</h3>
+                <h3 id="12.2">12.2 Example 2 - Selecting a Length Distribution Model for Reporting</h3>
                 <ol class="step-list">
                     <li>On the CDF tab, set Distribution Fit Model to Auto Best Fit and, optionally, enable Bootstrap CI &amp; GOF with a chosen resample count.</li>
                     <li>Switch to the Results tab. The CDF: Power-law, CDF: Exponential, CDF: Log-normal, CDF: Weibull, and CDF: Truncated Power-law cards will all be populated simultaneously from the single cached fit, letting every candidate model's AIC, BIC, and KS statistic be compared at a glance without switching the CDF tab's dropdown five times.</li>
@@ -801,7 +801,7 @@ row_cells[1].text = clean_val</code></pre>
                     <li>Scroll to the dynamically rendered Comparison Table beneath the card grid for the full pairwise likelihood-ratio evidence underlying that recommendation, then export the whole page to Word for inclusion in a manuscript's supplementary materials.</li>
                 </ol>
 
-                <h3 id="12.3">12.3 Example 3 — Exporting Raw Data for External GIS or Statistical Software</h3>
+                <h3 id="12.3">12.3 Example 3 - Exporting Raw Data for External GIS or Statistical Software</h3>
                 <ol class="step-list">
                     <li>Switch to the Raw Segment Data inner tab and confirm the displayed column set matches the loaded data format (spatial X1/Y1/X2/Y2 columns for SVG data; Lat/Lon/PlaneName for a focal-mechanism table).</li>
                     <li>Use Export to CSV (.csv) in the sidebar to produce a file directly importable into GIS software (e.g. QGIS) for spatial cross-referencing against other datasets, or Export to Excel (.xlsx) for further manual analysis in a spreadsheet.</li>
@@ -816,7 +816,7 @@ row_cells[1].text = clean_val</code></pre>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 12.1</strong> — Raw Segment Data view with 2,023 rows loaded; only the first visible rows and columns are shown. IDs, trace membership, endpoints, segment length, strike, and repeated whole-trace length support numerical checks against the plots. Coordinates and lengths use the active centimetre calibration. Use the scrollbars to inspect the remaining data and the raw export buttons to retain the full table; do not sum repeated TraceLength values as if each row were a different trace.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 12.1</strong> - Raw Segment Data view with 2,023 rows loaded; only the first visible rows and columns are shown. IDs, trace membership, endpoints, segment length, strike, and repeated whole-trace length support numerical checks against the plots. Coordinates and lengths use the active centimetre calibration. Use the scrollbars to inspect the remaining data and the raw export buttons to retain the full table; do not sum repeated TraceLength values as if each row were a different trace.</figcaption>
                 </figure>
                 <!-- static-visual:results-segments:end -->
 
@@ -830,7 +830,7 @@ row_cells[1].text = clean_val</code></pre>
                 <p>
                     High values of Connected Fraction and C_L/C_B, together with a large proportion of X and C-C
                     nodes relative to I nodes, indicate a network capable of supporting significant fluid or gas
-                    through-flow — relevant to reservoir permeability, contaminant transport, and slope-stability
+                    through-flow - relevant to reservoir permeability, contaminant transport, and slope-stability
                     seepage analysis. A network dominated by I nodes and I-I branches, by contrast, behaves closer
                     to a set of isolated, disconnected discontinuities.
                 </p>
@@ -839,7 +839,7 @@ row_cells[1].text = clean_val</code></pre>
                 <p>
                     A Power-law fit with a low AIC/BIC relative to the Exponential and Log-normal alternatives,
                     combined with a high KS p-value, supports treating the fracture-length population as
-                    approximately scale-invariant over the sampled range — a common finding for tectonic joint sets
+                    approximately scale-invariant over the sampled range - a common finding for tectonic joint sets
                     <a class="cite" href="#ref-bonnet2001">(Bonnet et al., 2001)</a>
                     and consistent with self-similar brittle deformation processes; note that the scaling range is
                     itself usually finite <a class="cite" href="#ref-marrett1999">(Marrett et al., 1999)</a>. An Exponential or Log-normal
@@ -855,7 +855,7 @@ row_cells[1].text = clean_val</code></pre>
                     regional stress field). A high circular standard deviation, or a Dominant Orientation that
                     diverges substantially from the circular mean, is a signature of either two conjugate sets or a
                     poorly organised, possibly non-tectonic (e.g. cooling-joint or weathering-related) fracture
-                    population — best confirmed by cross-checking against the Rose Plot tab.
+                    population - best confirmed by cross-checking against the Rose Plot tab.
                 </p>
 
                 <h4 id="13.4">13.4 How intense is fracturing, and is it representative of the true rock mass?</h4>
@@ -896,7 +896,7 @@ row_cells[1].text = clean_val</code></pre>
                     to Trace Total Lengths) or its fitting cutoff (x_min mode) and then immediately visiting the
                     Results tab without letting the CDF tab redraw first can momentarily show statistics computed
                     under the previous settings; visiting the CDF tab at least once after any such change ensures
-                    the cache — and therefore the Results tab — reflects the new settings.</li>
+                    the cache - and therefore the Results tab - reflects the new settings.</li>
                 </ul>
 
                 <!-- ================================================= -->

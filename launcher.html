@@ -37,7 +37,7 @@
         <main class="docs-content">
             <div class="docs-content-inner">
                 <h1>FracSTAT Home Page</h1>
-                <p>The launcher serves as the primary entry point and home screen for the entire FracSTAT application. It operates as a single root window that embeds both the Analyzer modules and project settings, allowing the software to behave as one continuous desktop program without opening multiple detached windows.</p>
+                <p>The launcher is the main entry point and home screen of FracSTAT. It runs as a single desktop window that holds both the Analyzer modules and your project settings, so you can move between tools without managing separate windows.</p>
 
                 <div class="toc-box">
                     <p>On this page</p>
@@ -61,7 +61,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption">FracSTAT application workflow — from data acquisition through the GUI into the Static, Dynamic and Uncertainty calculation modules.</span>
+                    <span class="ph-caption">FracSTAT application workflow - from data acquisition through the GUI into the Static, Dynamic, and Uncertainty calculation modules.</span>
                 </figure>
                 
                 <p>The general workflow includes:</p>
@@ -73,7 +73,7 @@
                 </ul>
 
                 <h2 id="navigating">Navigating the Launcher Interface</h2>
-                <p>The Home Window is designed to be user-friendly, organizing project management on the left and analytical modules on the right.</p>
+                <p>The Home window places project management in the left sidebar and the three analytical modules on the right.</p>
                 
                 <figure class="figure-block">
                     <div class="figure-img-wrap img-loaded">
@@ -82,27 +82,27 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption">Annotated FracSTAT Launcher interface — project management on the left, analytical module cards on the right.</span>
+                    <span class="ph-caption">Annotated FracSTAT Launcher interface - project management on the left, analytical module cards on the right.</span>
                 </figure>
                 <h4 id="sidebar-panel">1. The Sidebar (Left Panel)</h4>
                 <p>The left panel is your control center for application navigation and managing project files.</p>
                 <ul>
                     <li><strong>Version Type of FracSTAT:</strong> A badge below the logo indicates your current running version (e.g., v1.0.2).</li>
                     <li><strong>Workspace Navigation:</strong> Use the sidebar links to switch between Home, Projects, Documentation, Settings, and About pages.</li>
-                    <li><strong>Project Information:</strong> A dedicated form allows you to easily create a new
-                        workspace. Only the <em>Project Name</em> is mandatory (marked with an asterisk); a
+                    <li><strong>Project Information:</strong> Use this form to create a new
+                        workspace. Only the <em>Project Name</em> is mandatory (marked with an asterisk);
                         <em>Location / Site</em> is optional, and the <em>Save Directory</em> defaults to your home
-                        folder if you do not browse for another one. Fill all three anyway — the location is
-                        what labels the entry in the Projects list, and the save directory is where per-project
-                        session state is written so a workspace reopens where you left it.</li>
+                        folder unless you pick another location. Filling in all three is good practice: the
+                        location labels the entry in your Projects list, and the save directory stores the
+                        project session so your workspace reopens where you left off.</li>
                     <li><strong>Loaded and Saved Projects:</strong> A scrollable "Recent Projects" list allows you to quickly load previous sessions with a single click.</li>
                 </ul>
 
                 <h4 id="header-bar">2. The Top Header Bar</h4>
                 <p>The top right corner of the home interface provides two shortcut buttons:</p>
                 <ul>
-                    <li><strong>Documentation:</strong> Opens the built-in Documentation page inside the launcher —
-                        it does not leave the application or require a network connection.</li>
+                    <li><strong>Documentation:</strong> Opens the built-in Documentation page inside the launcher;
+                        it stays inside the app and works offline.</li>
                     <li><strong>GitHub:</strong> Opens the project's source-code repository in your default web
                         browser.</li>
                 </ul>
@@ -114,9 +114,9 @@
                     <li><strong>Dynamic Module:</strong> Focused on stress-based fracture evaluation. Features include Slip &amp; dilation tendency, Mohr circle stress visualization, susceptibility mapping, and stereonet projections.</li>
                     <li><strong>Uncertainty Module:</strong> Dedicated to probabilistic risk evaluation, with a
                         Monte Carlo Simulation (MCS) tab and a Latin Hypercube Sampling (LHS) tab. Both are full
-                        workspaces in v1.0.2 — each opens the same six analysis modules (Geomechanics,
+                        workspaces in v1.0.2: each opens the same six analysis modules (Geomechanics,
                         Statistics, Sensitivity, Visualization, Spatial Probability Map, and Validation &amp; Export)
-                        and differs only in how the uncertain stress inputs are sampled.</li>
+                        and differs only in how uncertain stress inputs are sampled.</li>
                     <li><strong>Click to open Module:</strong> At the bottom of each card is a prominent button used to launch that specific environment with your defined project parameters.</li>
                 </ul>
 

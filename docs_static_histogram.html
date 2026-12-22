@@ -38,8 +38,8 @@
                 <p>
                     Located at <code>static_analyzer/tabs/static_histogram_tab.py</code>, the <strong>Histogram
                     Tab</strong> (implemented as the class <code>StaticLengthsTab</code>) is the second workspace in
-                    the Static Analyzer, sitting between the Fracture Map tab — which supplies the underlying
-                    per‑segment geometry table — and the CDF tab, which performs power‑law and other distributional
+                    the Static Analyzer, sitting between the Fracture Map tab - which supplies the underlying
+                    per‑segment geometry table - and the CDF tab, which performs power‑law and other distributional
                     fitting on the same length data. The Histogram Tab is dedicated to the statistical
                     characterisation of scalar fracture attributes: segment length, trace length, and segment
                     orientation (strike angle), together with an integrated bivariate <strong>Cross Plot</strong>
@@ -71,7 +71,7 @@
                 <p>
                     The Histogram Tab uses the same two‑column layout as every other Static Analyzer tab: a
                     fixed‑width (290&nbsp;px), vertically scrollable control sidebar on the left, and an expandable
-                    plotting card on the right. The sidebar is organised into a stack of titled cards — <em>Data
+                    plotting card on the right. The sidebar is organised into a stack of titled cards - <em>Data
                     Settings</em>, <em>Options</em>, <em>Plot Appearance</em>, <em>Element Styling</em>, <em>Text
                     &amp; Axis Styling</em>, <em>Statistics</em>, and, only when Cross Plot mode is active,
                     <em>Cross Plot Settings</em>. The plot card contains a small toolbar with a "Save Image" button
@@ -84,7 +84,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 1.1</strong> — Overall layout of the Histogram Tab: scrollable settings sidebar (left) and the histogram/cross‑plot canvas with its toolbar (right).</span>
+                    <span class="ph-caption"><strong>Figure 1.1</strong> - Overall layout of the Histogram Tab: scrollable settings sidebar (left) and the histogram/cross‑plot canvas with its toolbar (right).</span>
                 </figure>
 
                 <h3 id="1.1">1.1 Sidebar Cards at a Glance</h3>
@@ -129,8 +129,8 @@
                 </p>
                 <p>Two broad data modalities are supported, distinguished internally by whether the loaded segments carry a pre‑set orientation rather than pixel geometry:</p>
                 <ul>
-                    <li><strong>SVG mode</strong> — each fracture trace is digitised as one or more straight segments with real pixel endpoints (X1, Y1, X2, Y2). Segment length and strike angle are derived directly from this geometry after pixel‑to‑real‑world scaling.</li>
-                    <li><strong>Excel/CSV mode</strong> — fracture planes are supplied as tabular Strike/Dip (optionally with Length and Aperture columns) or as Trend/Plunge pole orientations converted to Strike/Dip. Because no true spatial geometry exists in this format, segment endpoints are synthetic (placed on a unit circle purely to preserve orientation for downstream calculations), and any Length/Aperture values come directly from optional spreadsheet columns rather than being derived from geometry.</li>
+                    <li><strong>SVG mode</strong> - each fracture trace is digitised as one or more straight segments with real pixel endpoints (X1, Y1, X2, Y2). Segment length and strike angle are derived directly from this geometry after pixel‑to‑real‑world scaling.</li>
+                    <li><strong>Excel/CSV mode</strong> - fracture planes are supplied as tabular Strike/Dip (optionally with Length and Aperture columns) or as Trend/Plunge pole orientations converted to Strike/Dip. Because no true spatial geometry exists in this format, segment endpoints are synthetic (placed on a unit circle purely to preserve orientation for downstream calculations), and any Length/Aperture values come directly from optional spreadsheet columns rather than being derived from geometry.</li>
                 </ul>
 
                 <h3 id="2.2">2.2 Columns Consumed</h3>
@@ -150,13 +150,13 @@
                 <p>
                     If no data has been loaded (both <code>self._static_results</code> and <code>self.results</code>
                     are empty or <code>None</code>), both drawing routines display a centred, muted placeholder
-                    message directly on the axes — "Load SVG or Excel data to plot distributions" or "Load data
-                    first" — instead of raising an exception, and every entry in the Statistics card is reset to an
+                    message directly on the axes - "Load SVG or Excel data to plot distributions" or "Load data
+                    first" - instead of raising an exception, and every entry in the Statistics card is reset to an
                     em‑dash. This defensive placeholder pattern is used throughout FracSTAT so that an empty project
                     never presents a blank or crashed plotting surface.
                 </p>
                 <div class="note-box">
-                    <strong>Note:</strong> a second guard applies once data does exist — after selecting the
+                    <strong>Note:</strong> a second guard applies once data does exist - after selecting the
                     requested attribute and removing non‑finite values, if zero rows remain (for example, a
                     focal‑mechanism dataset with no Segment Length/Aperture information while the default Cross Plot
                     axes are still selected), the module shows "No valid data for the selected X/Y axes" and clears
@@ -181,7 +181,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 2.1</strong> — Native segment-length histogram for the same calibrated SVG: n = 2,023, 20 bins, with Censor edge traces switched off. Blue bars show counts on the left axis and the corresponding percentages on the right; red lines mark the observed minimum and maximum. These are digitised segment lengths, not whole-trace lengths. Change the data selector to Trace lengths for a fracture-trace distribution, and consider boundary censoring before interpreting the long tail.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 2.1</strong> - Native segment-length histogram for the same calibrated SVG: n = 2,023, 20 bins, with Censor edge traces switched off. Blue bars show counts on the left axis and the corresponding percentages on the right; red lines mark the observed minimum and maximum. These are digitised segment lengths, not whole-trace lengths. Change the data selector to Trace lengths for a fracture-trace distribution, and consider boundary censoring before interpreting the long tail.</figcaption>
                 </figure>
                 <!-- static-visual:histogram-segments:end -->
 
@@ -203,14 +203,14 @@
                 <table>
                     <tbody><tr><th>Control</th><th>Widget</th><th>Default</th><th>Valid range</th><th>Effect</th></tr>
                     <tr><td>Number of bins</td><td>Text entry</td><td>20</td><td>Clamped to 3–200 on commit</td><td>Sets the histogram bin count used to partition the length or angle range into equal‑width intervals. Committed on <kbd>Enter</kbd> or on focus‑out.</td></tr>
-                    <tr><td>Update Plot</td><td>Button</td><td>—</td><td>—</td><td>Manually forces a redraw; provided for consistency of interaction pattern even though most controls already redraw automatically.</td></tr>
+                    <tr><td>Update Plot</td><td>Button</td><td>-</td><td>-</td><td>Manually forces a redraw; provided for consistency of interaction pattern even though most controls already redraw automatically.</td></tr>
                 </tbody></table>
 
                 <h3 id="3.3">3.3 Plot Appearance Card</h3>
                 <table>
                     <tbody><tr><th>Control</th><th>Widget</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Custom title (blank = auto)</td><td>Text entry</td><td>"" (auto title)</td><td>Overrides the automatically generated plot title. The automatic title reports the plotted quantity and sample size n (and, in Cross Plot mode, the X/Y axis labels).</td></tr>
-                    <tr><td>Outer background</td><td>Colour swatch</td><td>#FFFFFF</td><td>Sets the Matplotlib Figure facecolor — the canvas area outside the axes bounding box.</td></tr>
+                    <tr><td>Outer background</td><td>Colour swatch</td><td>#FFFFFF</td><td>Sets the Matplotlib Figure facecolor - the canvas area outside the axes bounding box.</td></tr>
                     <tr><td>Plot background</td><td>Colour swatch</td><td>#FFFFFF</td><td>Sets the Axes facecolor (the area inside the plot frame).</td></tr>
                     <tr><td>Plot boundary colour</td><td>Colour swatch</td><td>#475569</td><td>Sets the colour of all four Matplotlib spines (top, bottom, left, right).</td></tr>
                     <tr><td>Plot boundary width</td><td>Text entry (float)</td><td>1.0</td><td>Sets the line width of the plot spines, in points.</td></tr>
@@ -218,9 +218,9 @@
                     <tr><td>Grid colour</td><td>Colour swatch</td><td>#DDDDDD</td><td>Sets the colour of the gridlines when shown.</td></tr>
                     <tr><td>Grid width</td><td>Text entry (float)</td><td>0.6</td><td>Sets the gridline width, in points.</td></tr>
                     <tr><td>Legend position</td><td>Option menu</td><td>upper right</td><td>One of: upper right, upper left, lower right, lower left, center, Outside Right, Outside Bottom, or None. "Outside Right"/"Outside Bottom" place the legend beyond the axes bounding box using a <code>bbox_to_anchor</code> offset; "None" suppresses the legend entirely.</td></tr>
-                    <tr><td>Plot Area Size — Width (px)</td><td>Text entry (int)</td><td>700</td><td>Sets the target pixel width of the rendered figure by destroying and recreating the canvas at the requested size (see <a href="#canvas-rebuild-algorithm">Section 5.4</a>).</td></tr>
-                    <tr><td>Plot Area Size — Height (px)</td><td>Text entry (int)</td><td>600</td><td>Sets the target pixel height of the rendered figure, using the same rebuild mechanism as Width.</td></tr>
-                    <tr><td>Reset Size to Auto</td><td>Button</td><td>—</td><td>Rebuilds the canvas at the fixed default of 700 × 600 px (7.0 × 6.0 inches at 100 dpi).</td></tr>
+                    <tr><td>Plot Area Size - Width (px)</td><td>Text entry (int)</td><td>700</td><td>Sets the target pixel width of the rendered figure by destroying and recreating the canvas at the requested size (see <a href="#canvas-rebuild-algorithm">Section 5.4</a>).</td></tr>
+                    <tr><td>Plot Area Size - Height (px)</td><td>Text entry (int)</td><td>600</td><td>Sets the target pixel height of the rendered figure, using the same rebuild mechanism as Width.</td></tr>
+                    <tr><td>Reset Size to Auto</td><td>Button</td><td>-</td><td>Rebuilds the canvas at the fixed default of 700 × 600 px (7.0 × 6.0 inches at 100 dpi).</td></tr>
                 </tbody></table>
 
                 <h3 id="3.4">3.4 Element Styling Card (Histogram Modes)</h3>
@@ -259,7 +259,7 @@
                 <h4>Segment Angles Mode</h4>
                 <table>
                     <tbody><tr><th>Field</th><th>Description</th><th>Units</th></tr>
-                    <tr><td>Max</td><td><strong>End</strong> of the shortest arc that contains every observed strike, traversed in the direction of increasing angle. This is the circular range endpoint, not <code>max()</code> — see <a href="#5.6">Section 5.6</a>.</td><td>degrees</td></tr>
+                    <tr><td>Max</td><td><strong>End</strong> of the shortest arc that contains every observed strike, traversed in the direction of increasing angle. This is the circular range endpoint, not <code>max()</code> - see <a href="#5.6">Section 5.6</a>.</td><td>degrees</td></tr>
                     <tr><td>Min</td><td><strong>Start</strong> of that same shortest containing arc. Because the arc may wrap through 0°, Min can be numerically <em>larger</em> than Max; that is the correct reading of a wrapping quantity and not a fault.</td><td>degrees</td></tr>
                     <tr><td>CircMean</td><td>180°‑periodic circular axial mean of strike angles, computed by double‑angle vector summation.</td><td>degrees</td></tr>
                     <tr><td>CircStdDev</td><td>Circular standard deviation of the strike distribution.</td><td>degrees</td></tr>
@@ -318,7 +318,7 @@
                 </div>
                 <div class="note-box">
                     <strong>Dynamic unit labelling:</strong> whichever attribute is selected for the X axis, Y
-                    axis, or "Colour points by" — Segment Length, Trace Length, or Length — has the workspace's
+                    axis, or "Colour points by" - Segment Length, Trace Length, or Length - has the workspace's
                     currently active display unit appended automatically to its axis/colourbar label (e.g.
                     "Segment Length (m)"), via an internal <code>_label_with_unit</code> helper. Every other
                     option (angles, Aperture, Dip, IDs) is shown with its label unchanged, since those attributes
@@ -342,7 +342,7 @@ Segment angle (image-ref): θi = atan2( x2 − x1 , −(y2 − y1) )  (mod 180°
                     The negation of the y‑component accounts for the fact that SVG/screen coordinate systems
                     increase downward, whereas the geological azimuth convention (0° = up‑page / north‑referenced)
                     increases in the opposite sense. The resulting angle is reduced modulo 180° because fracture
-                    strike is an axial (undirected line) quantity — a segment trending 040° is geometrically
+                    strike is an axial (undirected line) quantity - a segment trending 040° is geometrically
                     identical to one trending 220°.
                 </p>
                 <p>
@@ -409,8 +409,8 @@ total span:  Lmin − step/2  to  Lmax + step/2
                         Freedman–Diaconis rule
                         <a class="cite" href="#ref-freedman1981">(Freedman and Diaconis, 1981)</a>,
                         each of which selects a width that balances resolution against sampling noise. Because
-                        fracture-length samples are usually strongly right-skewed, the classical rules — derived
-                        under near-normal assumptions — tend to be conservative for this kind of data, and inspecting
+                        fracture-length samples are usually strongly right-skewed, the classical rules - derived
+                        under near-normal assumptions - tend to be conservative for this kind of data, and inspecting
                         two or three bin counts before choosing one is more reliable than trusting any single value.
                     </p>
                 </div>
@@ -432,7 +432,7 @@ Percentage axis limit = ( max(Ck) / n ) × 100 × 1.05
                 <p>
                     The 1.05 multiplier provides a 5% headroom margin above the tallest bar so that the bar outline
                     is never clipped against the top of the plotting frame. Because both axes are tied to the same
-                    underlying bar heights, they are always mutually consistent — the percentage axis is a pure
+                    underlying bar heights, they are always mutually consistent - the percentage axis is a pure
                     linear rescaling of the count axis, not an independently binned distribution.
                 </p>
 
@@ -545,7 +545,7 @@ s   = ½ · √( −2 · ln R̄ )     (in degrees after conversion)</div>
                     Wrapping also invalidates the ordinary extremes. On a mod‑180° coordinate, <code>min()</code>
                     and <code>max()</code> are decided by where the coordinate happens to have been cut, not by the
                     data: a population clustered on 000° has members just under 180° and just over 0°, so the
-                    arithmetic pair reports "Min 0.1°, Max 179.9°" — an apparent spread of the entire domain — for
+                    arithmetic pair reports "Min 0.1°, Max 179.9°" - an apparent spread of the entire domain - for
                     fractures whose real angular spread may be two degrees. The well‑defined replacement is the
                     <strong>circular range</strong>, the shortest arc containing every observation:
                 </p>
@@ -560,8 +560,8 @@ circular range = 180° − widest gap          (the complement of that empty sec
                     returned pair traverses
                     the arc in the direction of increasing angle and may wrap through the origin, exactly as the
                     orientations do; the algorithm is given in <a href="#5.6">Section 5.6</a>. Note that neither the
-                    plain extremes nor the circular range is a robust statistic — a single stray outlier still
-                    controls the arc — so the circular range describes the sample's angular support, not the
+                    plain extremes nor the circular range is a robust statistic - a single stray outlier still
+                    controls the arc - so the circular range describes the sample's angular support, not the
                     concentration of the population, for which CircStdDev is the appropriate measure.
                 </p>
 
@@ -577,7 +577,7 @@ circular range = 180° − widest gap          (the complement of that empty sec
                 <ol class="step-list">
                     <li>Normalise the label by stripping any parenthetical unit suffix (e.g. "(°)") and collapsing whitespace, then case‑fold it for comparison.</li>
                     <li>Attempt to resolve the corresponding DataFrame column directly (e.g. StrikeDeg, Length_m, Aperture, DipDeg, ID, Trace), tolerating either the modern FracSTAT export naming or common synonyms.</li>
-                    <li>For "Segment Angle" and "Segment Length" specifically, fall back to reconstructing the value from raw SVG endpoint columns (X1, Y1, X2, Y2) if the derived column is absent — this occurs for older or partially restored project sessions that predate a schema change.</li>
+                    <li>For "Segment Angle" and "Segment Length" specifically, fall back to reconstructing the value from raw SVG endpoint columns (X1, Y1, X2, Y2) if the derived column is absent - this occurs for older or partially restored project sessions that predate a schema change.</li>
                     <li>For "Trace Angle" and "Trace Length", aggregate per‑trace values using a pandas <code>groupby</code> on the Trace column (mean strike per trace, or summed length per trace) rather than reading a per‑segment value directly.</li>
                     <li>Return <code>None</code> if no resolution path succeeds, allowing the caller to attempt a further SVG‑geometry fallback or, failing that, present the "axis not available" empty state.</li>
                 </ol>
@@ -651,7 +651,7 @@ X'i = (Xi − x_min) × scale_x,   Y'i = (Yi − y_min) × scale_y
                     When FracSTAT's global "Move Elements" editing mode is active, the Matplotlib legend on the
                     histogram or cross‑plot axes becomes draggable. To ensure a manually dragged legend does not
                     snap back to its default corner on the next redraw, the module records the legend's
-                    bounding‑box position — in axes‑fraction coordinates — on every mouse‑button‑release event, and
+                    bounding‑box position - in axes‑fraction coordinates - on every mouse‑button‑release event, and
                     reuses that stored anchor point (<code>bbox_to_anchor</code> with <code>loc='lower left'</code>)
                     on all subsequent redraws until the legend position preset in the Plot Appearance card is
                     explicitly changed, at which point the stored anchor is cleared and the newly selected preset
@@ -669,8 +669,8 @@ X'i = (Xi − x_min) × scale_x,   Y'i = (Yi − y_min) × scale_y
                     <li>Return <code>(0.0, 0.0)</code> for an empty sample and <code>(θ, θ)</code> for a single observation.</li>
                     <li>Compute the gaps between successive sorted angles, and separately the wrap gap <code>(θ₁ + 180°) − θ_n</code> that spans the cut at the origin.</li>
                     <li>Find the widest of the successive gaps.</li>
-                    <li>If the wrap gap is at least as wide as that widest interior gap, the sample already occupies one unbroken run inside the domain and the plain extremes are the arc endpoints — return <code>(θ₁, θ_n)</code>.</li>
-                    <li>Otherwise the widest empty sector lies inside the domain, so the containing arc is its complement and wraps through the origin — return <code>(θ_{k+1}, θ_k)</code>, the angle immediately after the gap as the start and the angle immediately before it as the end.</li>
+                    <li>If the wrap gap is at least as wide as that widest interior gap, the sample already occupies one unbroken run inside the domain and the plain extremes are the arc endpoints - return <code>(θ₁, θ_n)</code>.</li>
+                    <li>Otherwise the widest empty sector lies inside the domain, so the containing arc is its complement and wraps through the origin - return <code>(θ_{k+1}, θ_k)</code>, the angle immediately after the gap as the start and the angle immediately before it as the end.</li>
                 </ol>
                 <div class="code-window">
                     <div class="code-header">
@@ -708,7 +708,7 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                     <tr><td>n</td><td>count of filtered, positive observations</td><td>Effective sample size available for interpretation; small n (roughly below 30) warrants caution when generalising the distribution shape.</td></tr>
                     <tr><td>Minimum / Maximum (lengths)</td><td>min(x), max(x)</td><td>Bounds of the observed range; in fracture studies the minimum is frequently a mapping‑resolution artefact (the shortest resolvable trace) rather than a true geological minimum.</td></tr>
                     <tr><td>Min / Max (angles)</td><td>endpoints of the shortest containing arc (<a href="#5.6">Section 5.6</a>)</td><td>Angular support of the sample, wrap‑aware. Not order statistics: the pair may run "backwards" (Min &gt; Max) when the arc crosses 0°, and the difference Max − Min must be taken modulo 180° to recover the circular range.</td></tr>
-                    <tr><td>Mean</td><td>(1/n) Σ xi</td><td>Central tendency; for heavy‑tailed (power‑law‑like) fracture length distributions the mean can be strongly influenced by a small number of very long traces and may not represent a "typical" fracture — the CDF tab's median and quantile statistics are often more robust.</td></tr>
+                    <tr><td>Mean</td><td>(1/n) Σ xi</td><td>Central tendency; for heavy‑tailed (power‑law‑like) fracture length distributions the mean can be strongly influenced by a small number of very long traces and may not represent a "typical" fracture - the CDF tab's median and quantile statistics are often more robust.</td></tr>
                     <tr><td>Total Length / Sum</td><td>Σ xi</td><td>Aggregate fracture length in the sample area; directly relevant to fracture‑intensity metrics such as P21 computed elsewhere in FracSTAT (Intensity &amp; Density tab).</td></tr>
                     <tr><td>Censored count</td><td>count of excluded boundary‑touching observations</td><td>Quantifies the magnitude of the truncation‑bias correction; a large censored fraction relative to n signals that the mapped area may be too small relative to the characteristic fracture length for unbiased length statistics <a class="cite" href="#ref-priest1981">(Priest and Hudson, 1981)</a>.</td></tr>
                 </tbody></table>
@@ -726,16 +726,16 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                 <h3 id="6.1">6.1 Relationship to the CDF Tab</h3>
                 <p>
                     The Histogram Tab intentionally limits itself to elementary descriptive statistics and
-                    equal‑width binning. Rigorous distributional inference — maximum‑likelihood fitting of power‑law,
+                    equal‑width binning. Rigorous distributional inference - maximum‑likelihood fitting of power‑law,
                     exponential, log‑normal, Weibull, or truncated power‑law models; Kolmogorov–Smirnov
-                    goodness‑of‑fit; information‑criterion model selection; and bootstrap confidence intervals — is
+                    goodness‑of‑fit; information‑criterion model selection; and bootstrap confidence intervals - is
                     the responsibility of the dedicated CDF tab, which operates on the same underlying
                     <code>Length_m</code> / <code>TraceLengthM</code> data. Analysts requiring a defensible power‑law
                     exponent or a formal comparison between candidate distributional models should proceed to the
                     CDF tab rather than inferring such conclusions from the equal‑width histogram alone, since bin
                     width and placement are well known to bias the visual appearance of heavy‑tailed distributions
                     <a class="cite" href="#ref-clauset2009">(Clauset et al., 2009)</a>. Estimating a
-                    power-law exponent by regressing on binned frequencies — the procedure a histogram invites — is
+                    power-law exponent by regressing on binned frequencies - the procedure a histogram invites - is
                     known to be biased, and maximum-likelihood estimation on the unbinned data is the recommended
                     alternative <a class="cite" href="#ref-clauset2009">(Clauset et al., 2009)</a>.
                 </p>
@@ -751,7 +751,7 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                     power‑law rather than linear scaling
                     <a class="cite" href="#ref-vermilye1995">(Vermilye and Scholz, 1995;</a>
                     <a class="cite" href="#ref-olson2003">Olson, 2003)</a>, in which case a log–log
-                    transformation prior to interpretation — not currently automated by this tab — would be more
+                    transformation prior to interpretation - not currently automated by this tab - would be more
                     appropriate).
                 </p>
 
@@ -760,12 +760,12 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
 
                 <h3 id="7.1">7.1 Histogram Figure Components</h3>
                 <ul>
-                    <li><strong>Bars</strong> — one bar per bin, centred on the bin midpoint, width equal to the bin step, coloured and outlined per the Element Styling card.</li>
-                    <li><strong>Left y‑axis (Frequency)</strong> — absolute bin counts, labelled and coloured per the Text &amp; Axis Styling card, with an integer‑only tick locator so fractional count ticks never appear.</li>
-                    <li><strong>Right y‑axis (Frequency, %)</strong> — the same bar heights rescaled to percentage of n, sharing the x‑axis via a twin axis.</li>
-                    <li><strong>Minimum/Maximum reference lines</strong> — full‑height vertical lines marking the sample extremes, each with its own colour and width and included in the legend. In Segment angles mode they mark the endpoints of the shortest containing arc instead (<a href="#5.6">Section 5.6</a>), so they can appear inside the cluster rather than at the edges of the axis.</li>
-                    <li><strong>Title</strong> — automatically composed from the selected mode and sample size, e.g. "Segment lengths, n=1,204", with censored‑count annotation appended when applicable; replaced verbatim by the Custom Title field when non‑blank.</li>
-                    <li><strong>Z‑order correction</strong> — because Matplotlib's twin axis by default stacks the new (right) axis above the original, the tab explicitly reassigns z‑order and patch visibility so the left axis (and therefore its legend) remains clickable and visible in front of the right‑axis background.</li>
+                    <li><strong>Bars</strong> - one bar per bin, centred on the bin midpoint, width equal to the bin step, coloured and outlined per the Element Styling card.</li>
+                    <li><strong>Left y‑axis (Frequency)</strong> - absolute bin counts, labelled and coloured per the Text &amp; Axis Styling card, with an integer‑only tick locator so fractional count ticks never appear.</li>
+                    <li><strong>Right y‑axis (Frequency, %)</strong> - the same bar heights rescaled to percentage of n, sharing the x‑axis via a twin axis.</li>
+                    <li><strong>Minimum/Maximum reference lines</strong> - full‑height vertical lines marking the sample extremes, each with its own colour and width and included in the legend. In Segment angles mode they mark the endpoints of the shortest containing arc instead (<a href="#5.6">Section 5.6</a>), so they can appear inside the cluster rather than at the edges of the axis.</li>
+                    <li><strong>Title</strong> - automatically composed from the selected mode and sample size, e.g. "Segment lengths, n=1,204", with censored‑count annotation appended when applicable; replaced verbatim by the Custom Title field when non‑blank.</li>
+                    <li><strong>Z‑order correction</strong> - because Matplotlib's twin axis by default stacks the new (right) axis above the original, the tab explicitly reassigns z‑order and patch visibility so the left axis (and therefore its legend) remains clickable and visible in front of the right‑axis background.</li>
                 </ul>
                 <figure class="figure-block">
                     <div class="figure-img-wrap img-loaded">
@@ -774,15 +774,15 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 7.1</strong> — Example segment‑length histogram with dual Frequency / Frequency (%) axes, minimum and maximum reference lines, and legend.</span>
+                    <span class="ph-caption"><strong>Figure 7.1</strong> - Example segment‑length histogram with dual Frequency / Frequency (%) axes, minimum and maximum reference lines, and legend.</span>
                 </figure>
 
                 <h3 id="7.2">7.2 Cross‑Plot Figure Components</h3>
                 <ul>
-                    <li><strong>Scatter markers</strong> — either solid‑coloured or continuously colour‑mapped by the selected third attribute.</li>
-                    <li><strong>Colourbar</strong> — rendered on the requested side (Right/Left/Bottom/Top) only when a colour‑by attribute is active, labelled with that attribute's name.</li>
-                    <li><strong>OLS trend line (optional)</strong> — a single straight line spanning the observed x‑range, with a legend entry reporting the fitted slope, intercept, and R².</li>
-                    <li><strong>Title, axis labels, spines, and gridlines</strong> — styled identically in spirit to the histogram mode, using the same Plot Appearance controls.</li>
+                    <li><strong>Scatter markers</strong> - either solid‑coloured or continuously colour‑mapped by the selected third attribute.</li>
+                    <li><strong>Colourbar</strong> - rendered on the requested side (Right/Left/Bottom/Top) only when a colour‑by attribute is active, labelled with that attribute's name.</li>
+                    <li><strong>OLS trend line (optional)</strong> - a single straight line spanning the observed x‑range, with a legend entry reporting the fitted slope, intercept, and R².</li>
+                    <li><strong>Title, axis labels, spines, and gridlines</strong> - styled identically in spirit to the histogram mode, using the same Plot Appearance controls.</li>
                 </ul>
                 <figure class="figure-block">
                     <div class="figure-img-wrap img-loaded">
@@ -791,7 +791,7 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <span class="ph-caption"><strong>Figure 7.2</strong> — Example Cross Plot: Segment Length vs Aperture, points coloured by Strike (°), with colourbar and an OLS trend‑line overlay.</span>
+                    <span class="ph-caption"><strong>Figure 7.2</strong> - Example Cross Plot: Segment Length vs Aperture, points coloured by Strike (°), with colourbar and an OLS trend‑line overlay.</span>
                 </figure>
 
                 <h3 id="7.3">7.3 Save Image</h3>
@@ -801,37 +801,37 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                     <code>save_figure_tight()</code> and <code>collect_export_extra_artists()</code> in
                     <code>ui_common/plot_text.py</code>), which writes the current Figure to a timestamped PNG file
                     inside a per‑project "FracSTAT_plot_exports" folder at the export DPI configured in the
-                    application Settings page (default 300&nbsp;dpi). Every visible legend, annotation, or overlay —
+                    application Settings page (default 300&nbsp;dpi). Every visible legend, annotation, or overlay -
                     including <code>in_layout=False</code> elements dragged outside the plot axes in Move Elements
-                    mode — is explicitly collected into <code>bbox_extra_artists</code> with
+                    mode - is explicitly collected into <code>bbox_extra_artists</code> with
                     <code>bbox_inches="tight"</code> so nothing positioned outside the plot area is clipped.
                 </p>
 
                 <!-- ================================================= -->
                 <h2 id="workflow">8. Step‑by‑Step Example Workflows</h2>
 
-                <h3 id="8.1">8.1 Example 1 — Segment‑Length Distribution from an SVG Trace Map</h3>
+                <h3 id="8.1">8.1 Example 1 - Segment‑Length Distribution from an SVG Trace Map</h3>
                 <ol class="step-list">
                     <li>In the Fracture Map tab, load an SVG containing digitised fracture traces and confirm the profile width/length and display unit are correctly calibrated.</li>
                     <li>Switch to the Histogram Tab. The Data Settings dropdown defaults to "Segment lengths".</li>
-                    <li>Set "Number of bins" to a value appropriate to the sample size — a common heuristic is nBins ≈ √n or nBins ≈ 1 + log₂(n) (Sturges' rule), though the module does not enforce either automatically and leaves the choice to the analyst.</li>
+                    <li>Set "Number of bins" to a value appropriate to the sample size - a common heuristic is nBins ≈ √n or nBins ≈ 1 + log₂(n) (Sturges' rule), though the module does not enforce either automatically and leaves the choice to the analyst.</li>
                     <li>Enable "Censor edge traces" if the mapped area is known to be smaller than the characteristic fracture length, to reduce truncation bias in the reported Mean and Total Length statistics.</li>
                     <li>Record the Statistics card's n, Minimum, Maximum, Mean, and Total Length values for the project report, and use "Save Image" to export a publication‑ready PNG of the histogram.</li>
                 </ol>
 
-                <h3 id="8.2">8.2 Example 2 — Comparing Segment vs Trace Length</h3>
+                <h3 id="8.2">8.2 Example 2 - Comparing Segment vs Trace Length</h3>
                 <p>
                     Switching the Data Settings dropdown between "Segment lengths" and "Trace lengths" on the same
                     loaded dataset allows a direct comparison between the length distribution of individual
                     digitised segments (influenced by how finely a curved trace was sampled during digitisation) and
                     the length distribution of complete traces (summed across all of a trace's constituent segments).
-                    A pronounced discrepancy between the two — for example, a segment‑length histogram dominated by
-                    very short bins while the trace‑length histogram shows a broader spread — can indicate
+                    A pronounced discrepancy between the two - for example, a segment‑length histogram dominated by
+                    very short bins while the trace‑length histogram shows a broader spread - can indicate
                     over‑segmentation of curved traces during the SVG tracing step (see the Trace Map tool's "Curve
                     step" parameter) rather than a genuine geological signal.
                 </p>
 
-                <h3 id="8.3">8.3 Example 3 — Cross‑Plotting Length against Aperture</h3>
+                <h3 id="8.3">8.3 Example 3 - Cross‑Plotting Length against Aperture</h3>
                 <ol class="step-list">
                     <li>Load an Excel/CSV fracture‑plane table containing Length (m) and Aperture (mm) columns.</li>
                     <li>In the Histogram Tab, set Data Settings to "Cross Plot".</li>
@@ -846,8 +846,8 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                 <h4 id="9.1">9.1 Fracture Length Distributions</h4>
                 <p>
                     Fracture (and joint, vein, and fault) length populations in nature are widely documented to
-                    follow heavy‑tailed distributions — commonly approximated by power‑law, log‑normal, or truncated
-                    power‑law forms over some intermediate range of scales — reflecting scale‑invariant growth and
+                    follow heavy‑tailed distributions - commonly approximated by power‑law, log‑normal, or truncated
+                    power‑law forms over some intermediate range of scales - reflecting scale‑invariant growth and
                     coalescence processes during fracture propagation
                     <a class="cite" href="#ref-bonnet2001">(Bonnet et al., 2001)</a>. A histogram
                     that appears strongly right‑skewed, with most bars concentrated at short lengths and a long thin
@@ -904,7 +904,7 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                     summary statistics are wrap‑aware:
                     CircMean and CircStdDev use 180°‑periodic double‑angle summation, and Min/Max are the endpoints
                     of the shortest containing arc (<a href="#4.4">Section 4.4</a>). The <em>bars</em>, however, are
-                    not — the bin grid is a linear partition of the folded 0–180° domain, so a population whose true
+                    not - the bin grid is a linear partition of the folded 0–180° domain, so a population whose true
                     dominant orientation straddles the 0°/180° boundary is split between the first and last bins and
                     can appear artificially bimodal in this view even though CircMean correctly reports a single
                     mode. Where the histogram and CircMean disagree in that way, the wrap is the explanation and
@@ -940,7 +940,7 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                     <tr><td>Censoring is handled by exclusion, not estimation</td><td>Boundary-touching traces are discarded rather than used to estimate the underlying length distribution, which preferentially removes long traces and leaves a residual low bias (<a href="#9.2">Section 9.2</a>). Window-based estimators that retain censored observations are described by <a class="cite" href="#ref-mauldon1998">Mauldon (1998)</a> and <a class="cite" href="#ref-zhang2000">Zhang and Einstein (2000)</a>.</td></tr>
                     <tr><td>No correction for resolution truncation</td><td>Short traces below the mapping or digitisation resolution are simply absent from the sample. No lower truncation limit is estimated or reported, so the shape of the small-length end of the histogram reflects the mapping process as much as the geology <a class="cite" href="#ref-pickering1995">(Pickering et al., 1995)</a>.</td></tr>
                     <tr><td>Binning is linear, not circular</td><td>Segment‑angle <em>summary statistics</em> are wrap‑aware (circular axial mean and standard deviation, and a circular‑range Min/Max), but the histogram bins themselves are a linear partition of the folded 0–180° domain. A set straddling 0°/180° is therefore split across the two end bins and may read as bimodal; cross‑check against CircMean and the Rose Plot tab.</td></tr>
-                    <tr><td>Circular range is not robust</td><td>The shortest containing arc is fixed by the two observations bounding the widest empty sector, so one stray strike widens it as much as a genuinely dispersed population would. It measures angular support, not concentration — use CircStdDev for the latter.</td></tr>
+                    <tr><td>Circular range is not robust</td><td>The shortest containing arc is fixed by the two observations bounding the widest empty sector, so one stray strike widens it as much as a genuinely dispersed population would. It measures angular support, not concentration - use CircStdDev for the latter.</td></tr>
                     <tr><td>Angle bin grid spans the observed values, not the full domain</td><td>Bin edges run from <code>min(θ)</code> to <code>max(θ)</code> of the folded sample rather than a fixed 0–180° axis, so the horizontal extent of the bars differs between datasets and the bar positions of two histograms are not directly comparable without setting axis bounds manually.</td></tr>
                     <tr><td>No automatic bin-width rule</td><td>The bin count is taken as entered. Standard data-driven rules <a class="cite" href="#ref-sturges1926">(Sturges, 1926;</a> <a class="cite" href="#ref-scott1979">Scott, 1979;</a> <a class="cite" href="#ref-freedman1981">Freedman and Diaconis, 1981)</a> are not offered, so the visual impression of the distribution remains partly under user control.</td></tr>
                     <tr><td>No uncertainty on any statistic</td><td>Means, sums, and circular statistics are point estimates without standard errors or confidence intervals, and no test against a distributional model is performed. Interval estimates for heavy-tailed samples require resampling <a class="cite" href="#ref-efron1993">(Efron and Tibshirani, 1993)</a>; see the CDF tab.</td></tr>
@@ -962,23 +962,23 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                 <p>
                     Because the two supported data modalities (SVG vs Excel/CSV) have different natural default
                     Cross Plot axis pairs, the module detects and silently corrects the situation where a Cross Plot
-                    was opened before an SVG file had finished loading — in which case the widgets could still hold
+                    was opened before an SVG file had finished loading - in which case the widgets could still hold
                     the Excel‑oriented default pair, Segment Length vs Aperture (mm), which has no meaning for
-                    SVG‑only data — and resets them to the SVG‑appropriate default pair, Segment Angle (°) vs
+                    SVG‑only data - and resets them to the SVG‑appropriate default pair, Segment Angle (°) vs
                     Segment Length, immediately before resolving columns for that redraw.
                 </p>
                 <h3 id="11.3">11.3 Performance Notes</h3>
                 <ul>
-                    <li><strong>Constrained layout over manual <code>tight_layout()</code></strong> — recomputes label/legend spacing analytically on every draw, which is more robust than a single post‑hoc pass when the user is actively changing dimensions, legend position, or the secondary percentage axis.</li>
-                    <li><strong>Deferred redraw via <code>draw_idle()</code></strong> — schedules a repaint on the UI event loop rather than forcing an immediate synchronous render, letting several rapid successive setting changes coalesce into fewer actual repaints.</li>
-                    <li><strong>On‑demand Cross‑Plot geometry reconstruction</strong> — the SVG‑geometry fallback path is only invoked when the primary results table is unavailable, incomplete, or the requested axis pair is the special‑cased Segment‑Angle/Segment‑Length combination for SVG data, avoiding redundant per‑redraw recomputation for datasets with many thousands of segments.</li>
-                    <li><strong>Defensive parsing instead of exceptions</strong> — every user‑editable numeric or colour field is read through a safe‑parsing wrapper that falls back to the last‑known‑good default rather than propagating an error up through the redraw call stack, so an in‑progress, momentarily invalid edit never crashes the plot.</li>
+                    <li><strong>Constrained layout over manual <code>tight_layout()</code></strong> - recomputes label/legend spacing analytically on every draw, which is more robust than a single post‑hoc pass when the user is actively changing dimensions, legend position, or the secondary percentage axis.</li>
+                    <li><strong>Deferred redraw via <code>draw_idle()</code></strong> - schedules a repaint on the UI event loop rather than forcing an immediate synchronous render, letting several rapid successive setting changes coalesce into fewer actual repaints.</li>
+                    <li><strong>On‑demand Cross‑Plot geometry reconstruction</strong> - the SVG‑geometry fallback path is only invoked when the primary results table is unavailable, incomplete, or the requested axis pair is the special‑cased Segment‑Angle/Segment‑Length combination for SVG data, avoiding redundant per‑redraw recomputation for datasets with many thousands of segments.</li>
+                    <li><strong>Defensive parsing instead of exceptions</strong> - every user‑editable numeric or colour field is read through a safe‑parsing wrapper that falls back to the last‑known‑good default rather than propagating an error up through the redraw call stack, so an in‑progress, momentarily invalid edit never crashes the plot.</li>
                 </ul>
                 <p>
                     The Histogram Tab shares its underlying segment and trace length values with the
                     <strong>CDF tab</strong>'s distributional fitting, the <strong>Rose &amp; Stereonet tabs</strong>'
                     orientation analysis, and the <strong>Intensity &amp; Density tab</strong>'s P21/P10/P20
-                    calculations — so nothing computed here is wasted downstream.
+                    calculations - so nothing computed here is wasted downstream.
                 </p>
 
                 <!-- ================================================= -->
