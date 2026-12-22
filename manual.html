@@ -47,17 +47,17 @@
                 </div>
 
                 <h2 id="download">Download or open the manual</h2>
-                <p>Use <strong>Download PDF</strong> to save a local copy, or <strong>Open in new tab</strong> to open the Google Drive viewer outside the embedded frame below.</p>
+                <p>Use <strong>Download PDF</strong> to save a local copy directly, or <strong>Open in new tab</strong> to view the PDF full-screen in your browser outside the embedded frame below.</p>
 
-                <!-- Action row. The download href uses Drive's direct-download
-                     endpoint rather than the /view page, so the browser saves the
-                     file instead of opening Drive's web UI. Both links are
-                     external, so script.js's SPA router deliberately ignores
-                     them (it only intercepts same-site .html hrefs). -->
+                <!-- Action row. Download PDF uses Cloudinary's fl_attachment flag so
+                     the browser saves User Manual v1.0.2-FracSTAT.pdf directly, while
+                     Open in new tab opens the inline PDF URL. Both links are external,
+                     so script.js's SPA router deliberately ignores them. -->
                 <div class="pdf-actions">
                     <a class="pdf-action-btn pdf-action-btn--primary"
-                       href="https://drive.google.com/uc?export=download&amp;id=1_M5egxn7QNQkhbmrVVJpx-x-Jq3oHZ38"
-                       target="_blank" rel="noopener noreferrer">
+                       href="https://res.cloudinary.com/hz875hgf/image/upload/fl_attachment/v1797958249/User_Manual_v1.0.2-FracSTAT.pdf"
+                       download="User_Manual_v1.0.2-FracSTAT.pdf"
+                       rel="noopener noreferrer">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
@@ -66,7 +66,7 @@
                         Download PDF
                     </a>
                     <a class="pdf-action-btn"
-                       href="https://drive.google.com/file/d/1_M5egxn7QNQkhbmrVVJpx-x-Jq3oHZ38/view?usp=sharing"
+                       href="https://res.cloudinary.com/hz875hgf/image/upload/v1797958249/User_Manual_v1.0.2-FracSTAT.pdf"
                        target="_blank" rel="noopener noreferrer">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -83,14 +83,14 @@
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                             <polyline points="14 2 14 8 20 8"></polyline>
                         </svg>
-                        Format: PDF &middot; approximately 8.6 MB &middot; 81 pages
+                        Format: PDF &middot; approximately 8.9 MB &middot; 83 pages
                     </span>
                     <span class="pdf-meta-item">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="10"></circle>
                             <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
-                        User Manual v1.0
+                        User Manual v1.0.2
                     </span>
                     <span class="pdf-meta-item">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -105,40 +105,39 @@
                             <line x1="2" y1="12" x2="22" y2="12"></line>
                             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                         </svg>
-                        Hosted on Google Drive
+                        Hosted on Cloudinary
                     </span>
                 </div>
 
                 <h2 id="viewer">Read it here (embedded viewer)</h2>
-                <p>The frame below is Google Drive's own PDF preview, so it brings its own page navigation, zoom, text search, and download control. No Google account is required — the file is shared publicly for reading.</p>
+                <p>The frame below embeds the PDF directly from Cloudinary using your browser's built-in PDF viewer, bringing native page navigation, zoom, text search, and download controls. No sign-in is required.</p>
 
                 <div class="pdf-viewer-wrap">
                     <iframe class="pdf-viewer-frame"
-                            src="https://drive.google.com/file/d/1_M5egxn7QNQkhbmrVVJpx-x-Jq3oHZ38/preview"
-                            title="FracSTAT PDF User Manual"
+                            src="https://res.cloudinary.com/hz875hgf/image/upload/v1797958249/User_Manual_v1.0.2-FracSTAT.pdf"
+                            title="FracSTAT v1.0.2 PDF User Manual"
                             loading="lazy"
                             allowfullscreen></iframe>
                 </div>
-                <p class="ph-caption">The FracSTAT User Manual, rendered in Google Drive's built-in PDF preview.</p>
+                <p class="ph-caption">The FracSTAT v1.0.2 User Manual (83 pages), rendered in the embedded PDF viewer.</p>
 
                 <h2 id="troubleshooting">If the viewer does not load</h2>
-                <p>The embedded frame is a third-party resource, so a small number of environments will block it. The manual itself is always reachable through the two buttons above; the notes below cover the common causes.</p>
+                <p>Inline PDF rendering inside an embedded frame depends on your browser's built-in PDF viewer and network policy. The manual itself is always reachable through the two buttons above; the notes below cover the common causes.</p>
 
                 <ul>
-                    <li><strong>A blank or grey frame</strong> usually means a privacy extension, a corporate proxy, or a strict browser setting is blocking third-party frames from <code>drive.google.com</code>. Use <em>Open in new tab</em> instead — it loads Drive directly rather than through a frame.</li>
+                    <li><strong>A blank frame or download prompt</strong> usually means a mobile browser without inline PDF framing, a privacy extension, or a corporate proxy is blocking embedded PDFs from <code>res.cloudinary.com</code>. Use <em>Open in new tab</em> or <em>Download PDF</em> instead.</li>
                     <li><strong>Offline reading:</strong> download the file once with <em>Download PDF</em> and open it in any local reader. Inside the desktop application, the launcher's <em>Documentation</em> page includes a <strong>PDF User Manual</strong> shortcut that opens this page in your web browser so you can view or download the manual directly (see <a href="launcher.html">FracSTAT Home Page</a>).</li>
                     <li><strong>Printing:</strong> print from your own PDF reader after downloading rather than from the embedded frame — page breaks and figure scaling are set for A4 in the file itself.</li>
                 </ul>
 
                 <div class="tip-box">
-                    <strong>Note on v1.0.2 updates:</strong> this website is updated first and reflects
-                    <strong>FracSTAT v1.0.2</strong>. The PDF currently hosted on Google Drive is the earlier
-                    <strong>User Manual v1.0</strong> edition (published before the Windows <code>.exe</code>
-                    installer, Conditional Rosenblatt stress-order sampling, shared Strike-Slip / total-T<sub>s</sub>
-                    project defaults, Trace Map v1.0.2 controls, Image Scale Calibration zoom/pan, and Move Layout
-                    Elements export updates). Where a statement in the PDF disagrees with a page on this site,
-                    treat the website as authoritative until the refreshed v1.0.2 PDF is uploaded; you can also
-                    report any discrepancy from the <a href="contact.html">Contact</a> page.
+                    <strong>Synchronized with FracSTAT v1.0.2:</strong> this PDF is the refreshed
+                    <strong>User Manual v1.0.2</strong> edition, matching this documentation portal — including the
+                    step-by-step Windows <code>.exe</code> installer guide, Conditional Rosenblatt stress-order
+                    sampling, shared Strike-Slip and total-T<sub>s</sub> project defaults, Trace Map v1.0.2 controls,
+                    Image Scale Calibration zoom/pan, and Move Layout Elements export behavior. If you spot any
+                    discrepancy between the PDF and a page on this site, please let us know via the
+                    <a href="contact.html">Contact</a> page.
                 </div>
 
                 <p class="ph-caption" style="text-align:left;">

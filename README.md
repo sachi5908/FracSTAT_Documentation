@@ -100,8 +100,7 @@ Deliberately dependency-free: hand-written HTML, one stylesheet, and modular van
 - **`style.css`** — all site styling, including the docs layout, sidebar, download modal, world heatmap, and dark-code blocks
 - **`script.js`** — sidebar generation, Previous/Next pagination, AJAX page routing, tutorial gallery, video lightbox
 - **`fracstat-stats.js`, `fracstat-worldmap.js`, `fracstat-download-popup.js`** — registration-to-download modal and interactive global usage heatmap
-- **Cloudinary** — hosts the logo, favicon, and screenshot assets
-- **Google Drive** — hosts the User Manual PDF, embedded in `manual.html` via a `/preview` iframe
+- **Cloudinary** — hosts the logo, favicon, screenshot assets, and the v1.0.2 User Manual PDF embedded in `manual.html`
 
 ---
 
@@ -140,7 +139,7 @@ Deliberately dependency-free: hand-written HTML, one stylesheet, and modular van
 ├── docs_uncertainty_lhs.html
 │
 ├── tutorial.html                    # Video tutorial gallery
-├── manual.html                      # PDF User Manual viewer (embedded Google Drive preview)
+├── manual.html                      # PDF User Manual v1.0.2 viewer (embedded Cloudinary PDF)
 ├── contact.html                     # ── Legal / informational
 ├── disclaimer.html
 ├── license.html

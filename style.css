@@ -3854,7 +3854,7 @@ body::before {
 
 /* ==========================================================================
    PDF User Manual page (manual.html) — download row, metadata chips and the
-   embedded Google Drive PDF viewer.
+   embedded Cloudinary PDF viewer.
    Lives here rather than in a per-page <style> tag for the same reason as
    every other docs component: the AJAX router (script.js loadPage()) only
    swaps .docs-content-inner's HTML, so a page-local <head> style block would
