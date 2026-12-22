@@ -760,7 +760,7 @@ window.FRACSTAT_CONFIG = {
             sample: !!source.sample || usingSample,
             loadError: lastLoadError,
             configured: {
-                downloadUrl: (source.download && source.download.url) || CONFIG.downloadUrl || "",
+                downloadUrl: CONFIG.downloadUrl || (source.download && source.download.url) || "",
                 dataUrl: CONFIG.dataUrl,
                 backendUrl: CONFIG.backendUrl || ""
             }
