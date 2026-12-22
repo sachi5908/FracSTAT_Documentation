@@ -51,7 +51,7 @@
                     The scientific purpose of the Table Tab is threefold. First, it provides an auditable numerical
                     record of every quantity the Dynamic Analyzer computes for every input fracture segment or
                     fracture plane — orientation, resolved stress, and the four principal geomechanical attributes
-                    (slip tendency, dilation tendency, fracture susceptibility, and the four-tier Coulomb
+                    (slip tendency, dilation tendency, fracture susceptibility, and the Coulomb
                     critical-fracture classification) — so results can be verified, spot-checked against hand
                     calculations, or cross-referenced
                     with the underlying reference implementation in <code>calculator.py</code>. Second, it acts as
@@ -264,8 +264,8 @@
                     <tr><td>12</td><td>Td</td><td>Td</td><td>0.000 (3 dp)</td><td>dimensionless, 0–1</td><td>Dilation tendency, DilationTendency.</td></tr>
                     <tr><td>13</td><td>Sf</td><td>S_f (Pf-corr.)</td><td>0.00 (2 dp)</td><td>MPa</td><td>Fracture susceptibility including pore-pressure and cohesion correction, FractureSusceptibility.</td></tr>
                     <tr><td>14</td><td>SfLegacy</td><td>S_f (legacy)</td><td>0.00 (2 dp) or "—"</td><td>MPa</td><td>Original (pre-correction) MATLAB-formula fracture susceptibility, FractureSusceptibilityLegacy; shown as an em-dash if absent.</td></tr>
-                    <tr><td>15</td><td>Factor</td><td>Critical factor</td><td>0.000 (3 dp)</td><td>dimensionless</td><td>The friction coefficient required to resist the resolved shear stress, max(τ − C₀, 0) / (σₙ − Pf), CriticalFactor. Compare against the sidebar's entered friction coefficient μ to gauge how close a plane is to failure; see <a href="#6.6">Section 6.6</a> for the zero/negative effective-stress cases.</td></tr>
-                    <tr><td>16</td><td>State</td><td>State</td><td>text</td><td>—</td><td>The four-tier critical-fracture classification, CriticalState: "Stable" (Factor/μ &lt; 50%), "Near Critical" (50–75%), "Critical" (75–100%), or "Unstable" (&gt;100%); see <a href="#6.6">Section 6.6</a>.</td></tr>
+                    <tr><td>15</td><td>Factor</td><td>Required friction</td><td>0.000 (3 dp)</td><td>dimensionless</td><td>The friction coefficient required to resist the resolved shear stress, max(τ − C₀, 0) / (σₙ − Pf), CriticalFactor. Compare against the sidebar's entered friction coefficient μ to gauge how close a plane is to failure; see <a href="#6.6">Section 6.6</a> for the zero/negative effective-stress cases.</td></tr>
+                    <tr><td>16</td><td>State</td><td>Shear state</td><td>text</td><td>—</td><td>Fsi-based shear state including a separate Non-compressive class; see <a href="#6.6">Section 6.6</a>.</td></tr>
                 </tbody></table>
 
                 <div class="code-window">
@@ -322,11 +322,7 @@ for col in columns:
                 <h3 id="6.2">6.2 Stress Resolution (σₙ, τ, α)</h3>
                 <p>
                     For a plane of given strike and dip, the outward unit normal is constructed from the pole
-                    azimuth (strike + 90°) and the dip angle. In Andersonian mode (σ1 horizontal along the entered
-                    azimuth, σ2 vertical, σ3 horizontal-perpendicular), or in the fully general 3-D mode (σ1, σ2, σ3
-                    each independently oriented from trend/plunge inputs and combined via
-                    <code>principal_stress_axes_fracstat()</code>), the normal is projected onto each principal
-                    axis to obtain direction cosines c0, c1, c2. The resolved normal and shear stresses are then:
+                    azimuth (right-hand-rule strike + 90°) and dip. A measured DipDirection determines the directed strike for orientation rows. The three orthogonal axes come from the selected Andersonian regime or General 3D inputs. Projecting the plane normal onto those axes gives direction cosines c0, c1, c2.
                 </p>
                 <div class="formula-block">
 σₙ = σ1·c0² + σ2·c1² + σ3·c2²
@@ -346,10 +342,9 @@ for col in columns:
                 <p>
                     Slip tendency, following
                     <a class="cite" href="#ref-morris1996">Morris et al. (1996)</a>, expresses how close a plane is
-                    to frictional sliding under the resolved stress state, independent of any assumed cohesion or
-                    pore pressure:
+                    to frictional sliding under the resolved stress state, on the chosen normal-stress basis. Effective Ts requires σₙ − Pᶠ &gt; 0.
                 </p>
-                <div class="formula-block">Ts = τ / σₙ</div>
+                <div class="formula-block">Ts = τ / σₙ (total) or τ / (σₙ − Pᶠ) (effective)</div>
                 <p>
                     The normalised column TsNorm divides this raw value by the theoretical maximum slip tendency
                     attainable by any plane orientation under the same stress tensor. For a diagonal (principal-axis)
@@ -361,7 +356,7 @@ for col in columns:
                     This closed-form expression depends only on σ1 and σ3 (not on σ2, the principal-axis
                     orientation, or which fracture planes happen to be loaded), and reproduces exactly the legacy
                     MATLAB script's TsMax, which is computed there by a dense numerical grid-scan over all φ/θ
-                    orientation pairs. TsNorm therefore always lies in the interval [0, 1], with 1 corresponding to
+                    orientation pairs for compressive principal stresses. Use effective principal stresses on the effective basis. TsNorm is undefined when the minimum principal stress on the chosen basis is non-positive. Otherwise it lies in the interval [0, 1], with 1 corresponding to
                     the single, optimally oriented plane for the given stress tensor. A superseded implementation
                     normalised instead by the maximum Ts found only among the loaded segments; this silently
                     disagreed with the reference value whenever the input dataset did not happen to include a
@@ -403,29 +398,19 @@ SfLegacy (original)           =  σₙ − τ / μ
                 <p>The Mohr–Coulomb failure criterion used throughout FracSTAT is
                     <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007;</a>
                     <a class="cite" href="#ref-sibson1985">Sibson, 1985)</a>:</p>
-                <div class="formula-block">τ ≥ μ·(σₙ − Pf) + C₀   ⇒   plane is critically stressed</div>
+                <div class="formula-block">σₙ − Pf &gt; 0 and τ ≥ μ·(σₙ − Pf) + C₀   ⇒   plane is critically stressed</div>
                 <p>
                     This criterion is evaluated for every row during calculation and stored in the results DataFrame
                     as the boolean <code>CriticalStress</code> flag (with <code>CriticalStressValue</code>,
                     <code>CoulombMargin</code> and <code>EnvelopeDistance</code> alongside it), but it is not one of
                     the Table Tab's 16 visible columns: what the table surfaces is the finer-grained
-                    <strong>Critical factor</strong> and <strong>State</strong> pair derived from the same numbers.
+                    <strong>Required friction</strong> and <strong>Shear state</strong> pair derived from the same numbers.
                     The flag itself is exactly the boolean condition drawn as the Coulomb failure envelope on the
                     Mohr tab and reflected in the map/rose colour scale when "Critical fractures" is the selected
                     attribute.
                 </p>
                 <p>
-                    <code>Critical factor</code> is the friction coefficient the plane would need in order to resist
-                    its resolved shear, max(τ − C₀, 0) / (σₙ − Pf), which is directly comparable with the μ ≈ 0.6–0.85
-                    range measured for most rock types
-                    <a class="cite" href="#ref-byerlee1978">(Byerlee, 1978)</a>, and <code>State</code> bands the
-                    ratio of that demand to the entered μ at 50% / 75% / 100%. Two degenerate cases are handled
-                    explicitly rather
-                    than producing a division error: if the effective normal stress σₙ − Pf is zero or negative the
-                    factor is 0 when there is no driving shear and +∞ otherwise (so a tensile plane carrying shear
-                    reports as Unstable), and if μ itself is zero the ratio is +∞ whenever the factor is positive.
-                    Because the driving shear is floored at zero, a plane whose resolved τ lies below its cohesion
-                    reports a factor of exactly 0 rather than a negative value.
+                    The <strong>Required friction</strong> column reports max(τ − C₀, 0) / σₙ′ for positive σₙ′. Shear state uses Fsi = τ / (C₀ + μσₙ′). Stable (Fsi &lt; 0.50), Near Critical (0.50 ≤ Fsi &lt; 0.75), Critical (0.75 ≤ Fsi &lt; 1), and Unstable (Fsi ≥ 1). These are display thresholds for planes in compressive contact. At σₙ′ ≤ 0 the state is Non-compressive and Fsi is undefined.
                 </p>
 
                 <!-- ================================================= -->
@@ -629,7 +614,7 @@ SfLegacy (original)           =  σₙ − τ / μ
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                         </button>
                     </div>
-                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> — Numerical cross-check of the same selected Excel plane: highlighted row 17 shows strike 51.2°, dip 73.2°, normal stress 52.01 MPa, shear stress 30.32 MPa, raw slip tendency 0.583, normalised slip tendency 0.777, and dilation tendency 0.640. Pore pressure is 0 MPa, so total and effective normal stresses coincide. The State column uses friction-demand bands; Critical here does not mean that the Coulomb failure margin is positive.</figcaption>
+                    <figcaption class="ph-caption"><strong>Figure 8.1</strong> — Numerical cross-check of the same selected Excel plane: highlighted row 17 shows strike 51.2°, dip 73.2°, normal stress 52.01 MPa, shear stress 30.32 MPa, raw slip tendency 0.583, normalised slip tendency 0.777, and dilation tendency 0.640. Pore pressure is 0 MPa, so total and effective normal stresses coincide. This screenshot shows the earlier friction-demand bands; current shear-state thresholds use Fsi. Critical here does not mean that the Coulomb failure margin is positive.</figcaption>
                 </figure>
                 <!-- dynamic-visual:table-linked-selection:end -->
 

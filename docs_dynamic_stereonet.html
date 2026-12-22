@@ -43,7 +43,7 @@
                     of every fracture plane currently loaded into the workspace, plotted as poles (points
                     representing the plane normal). Superimposed on the same projection is a continuous colour
                     field showing how a chosen stress-derived attribute — slip tendency, dilation tendency,
-                    fracture susceptibility, or a four-tier critical-fracture-state classification — would vary across every
+                    fracture susceptibility, or a categorical critical-fracture-state classification — would vary across every
                     conceivable plane orientation for the stress tensor currently defined in the sidebar. The
                     combination of discrete, data-derived poles and a continuous theoretical field is what makes
                     the Stereonet Tab a genuinely predictive tool rather than a simple plotting utility: it lets
@@ -175,7 +175,7 @@
                     <tr><td><code>SlipTendencyNorm</code></td><td>Wallace–Bott resolved shear/normal ratio, normalised by the theoretical maximum</td><td>One of four selectable colour-by metrics.</td></tr>
                     <tr><td><code>DilationTendency</code></td><td>(σ1 − σn)/(σ1 − σ3)</td><td>One of four selectable colour-by metrics.</td></tr>
                     <tr><td><code>FractureSusceptibility</code></td><td>σn − Pf − (τ − C0)/μ</td><td>One of four selectable colour-by metrics.</td></tr>
-                    <tr><td><code>CriticalStateValue</code></td><td>Four-tier friction-demand classification (0–3)</td><td>One of four selectable colour-by metrics; forces a discrete four-colour scale.</td></tr>
+                    <tr><td><code>CriticalStateValue</code></td><td>Fsi shear states and Non-compressive contact state (0–4)</td><td>One of four selectable colour-by metrics; forces a discrete five-colour scale.</td></tr>
                     <tr><td><code>EffectiveSigmaN, Tau</code></td><td>Resolved normal/shear stress at the current stress tensor</td><td>Displayed verbatim in the Pole Inspector card.</td></tr>
                 </tbody></table>
 
@@ -237,8 +237,9 @@ x = r · sin(θ),   y = r · cos(θ)</div>
                 <p>
                     A fracture plane is fully described by its strike (azimuth of the horizontal line contained
                     in the plane, right-hand-rule convention) and dip (angle below horizontal, measured
-                    perpendicular to strike). Its pole is the line perpendicular to the plane, and by the
-                    right-hand rule its trend is exactly 90° counter-clockwise from the dip-direction, i.e.
+                    perpendicular to strike). A measured dip azimuth fixes the right-hand-rule strike at
+                    DipDirection − 90°. On a mapped trace it selects which side of the local segment dips.
+                    The lower-hemisphere pole points opposite the dip direction
                     <a class="cite" href="#ref-allmendinger2012">(Allmendinger et al., 2012)</a>:
                 </p>
                 <div class="formula-block">
@@ -306,10 +307,10 @@ nU = −cos(colat)</div>
                 </p>
                 <table>
                     <tbody><tr><th>Metric</th><th>Formula</th><th>Normalisation</th></tr>
-                    <tr><td>Slip tendency (normalised)</td><td>Ts = τ / max(σn, 10⁻¹²)</td><td>Divided by the closed-form theoretical maximum Ts,max = (σ1 − σ3) / (2·√(σ1·σ3)), <em>not</em> by the largest value on the grid, so the field matches the per-fracture <code>SlipTendencyNorm</code> column exactly (<a href="#section-7-1">Section 7.1</a>).</td></tr>
+                    <tr><td>Slip tendency (normalised)</td><td>Ts = τ / σn or τ / (σn − Pf), on the selected positive stress basis</td><td>Divided by the closed-form theoretical maximum Ts,max = (σ1 − σ3) / (2·√(σ1·σ3)), <em>not</em> by the largest value on the grid, so the field matches the per-fracture <code>SlipTendencyNorm</code> column exactly (<a href="#section-7-1">Section 7.1</a>).</td></tr>
                     <tr><td>Dilation tendency</td><td>Td = (σ1 − σn) / (σ1 − σ3)</td><td>Already dimensionless, 0–1 by construction.</td></tr>
                     <tr><td>Fracture susceptibility</td><td>Sf = σn − Pf − (τ − C0)/μ</td><td>Raw form displayed in stress units (e.g. MPa). The normalised form is rescaled against the <em>loaded</em> fractures' Sf minimum and maximum and then inverted, 1 − (Sf − min)/(max − min), so the least stable orientations map to 1.0, matching the inversion in <code>calculator.py</code>; the field is set to 0 everywhere if that range collapses below 10⁻¹².</td></tr>
-                    <tr><td>Critical fractures</td><td>threshold_ratio = [(τ − C₀) / (σn − Pf)] / μ, banded to 0=Stable, 1=Near Critical, 2=Critical, 3=Unstable at the 50%/75%/100% thresholds</td><td>Discrete four-colour scale (Stable / Near Critical / Critical / Unstable).</td></tr>
+                    <tr><td>Critical fractures</td><td>Fsi = τ / (C₀ + μσn′). Codes 0–3 use the 0.50, 0.75 and 1.00 thresholds. Code 4 denotes non-compressive contact</td><td>Discrete five-colour scale (Stable / Near Critical / Critical / Unstable / Non-compressive).</td></tr>
                 </tbody></table>
                 <p>
                     This same field-evaluation logic is shared with the Mohr tab's own contour computation,
@@ -320,29 +321,12 @@ nU = −cos(colat)</div>
 
                 <h3 id="section-3-5">3.5 Principal Stress Axis Construction</h3>
                 <p>
-                    Two stress-orientation modes are supported, matching the Mohr and Map tabs. In Andersonian
-                    mode <a class="cite" href="#ref-anderson1951">(Anderson, 1951)</a>, σ1 is horizontal along the
-                    entered azimuth, σ2 is exactly vertical, and σ3 is horizontal
-                    and perpendicular to σ1:
-                </p>
-                <div class="formula-block">
-σ1_axis = (sinα, cosα, 0)
-σ2_axis = (0, 0, 1)
-σ3_axis = (cosα, −sinα, 0)</div>
-                <p>
-                    where α is the σ1 azimuth in radians. This is the strike-slip Andersonian regime
-                    (S<sub>v</sub> = σ2) — the only one the simplified mode builds, and now named explicitly as the
-                    default <code>vertical_axis="sigma2"</code> of <code>andersonian_principal_axes()</code>, which
-                    also accepts <code>"sigma1"</code> (normal faulting, S<sub>v</sub> = σ1) and <code>"sigma3"</code>
-                    (reverse/thrust, S<sub>v</sub> = σ3). Note that the Uncertainty Analyzer's default is the
-                    opposite convention, S<sub>v</sub> = σ3, so a stereonet built here and a slip-tendency
-                    distribution built there are not directly comparable unless the same regime is chosen in both.
-                    In General 3-D mode, the fully general routine
-                    <code>principal_stress_axes_fracstat(σ1_trend, σ1_plunge, σ3_trend)</code> is used: σ1 is
-                    built directly from its own trend/plunge; σ3's plunge is solved so that σ3 is exactly
-                    orthogonal to σ1 (using the supplied σ3 trend as a starting horizontal direction and
-                    re-normalising); and σ2 is obtained as the cross product σ3 × σ1, ensuring a mutually
-                    orthogonal right-handed frame from only three independent input angles. For plotting
+                    The three principal-axis markers follow the regime selected for the calculation.
+                    Normal, strike-slip and reverse/thrust assign vertical stress to σ1, σ2 and σ3, respectively
+                    <a class="cite" href="#ref-anderson1951">(Anderson, 1951)</a>.
+                    Dynamic and Uncertainty share the project regime and Ts basis.
+                    General 3D uses σ1 trend and plunge and σ3 trend. Specify σ3 plunge when σ1 is horizontal.
+                    Otherwise it can be solved from orthogonality. For plotting
                     purposes, <code>axis_to_trend_plunge()</code> converts each resulting axis back into a
                     trend/plunge pair using a downward-pointing-line convention with a tolerance-based sign
                     correction (±10⁻⁹) that guards against floating-point noise spuriously flipping a
@@ -452,9 +436,9 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                     <li>Build a meshgrid of 64 colatitude values (0.01 to π/2 − 0.01) by 128 trend values (0 to 2π, endpoint excluded).</li>
                     <li>Compute the unit normal-vector components at every grid node (<a href="#section-3-4">Section 3.4</a>).</li>
                     <li>Project each normal onto the active principal-stress frame to obtain direction cosines.</li>
-                    <li>Evaluate σn and τ, then the selected scalar field value (Ts, Td, Sf, or the four-tier critical-fracture-state classification).</li>
+                    <li>Evaluate σn and τ, then the selected scalar field value (Ts, Td, Sf, or the categorical critical-fracture-state classification).</li>
                     <li>Convert every grid node's (colatitude, trend) into equal-area (x, y) plotting coordinates using the same radius formula as the poles.</li>
-                    <li>Triangulate the resulting scattered point cloud with <code>matplotlib.tri.Triangulation</code> and render it with <code>ax.tricontourf</code> at 24 discrete colour levels (or, for the Critical fractures metric, at the fixed boundary levels [-0.5, 0.5, 1.5, 2.5, 3.5] so the four states render as crisp bands rather than a smoothed gradient).</li>
+                    <li>Triangulate the resulting scattered point cloud with <code>matplotlib.tri.Triangulation</code> and render it with <code>ax.tricontourf</code> at 24 discrete colour levels (or, for the Critical fractures metric, at the fixed boundary levels [-0.5, 0.5, 1.5, 2.5, 3.5] so the five states render as crisp bands rather than a smoothed gradient).</li>
                 </ol>
                 <p>
                     Because the triangulation is built once per redraw directly from the analytic grid (not from
@@ -488,9 +472,12 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                     repositions only the index artists rather than re-running the full stereonet draw, which
                     would be considerably more expensive because it would re-evaluate the entire
                     field-contouring grid. The anchor position persists across redraws in
-                    <code>self._stereo_symbol_index_pos</code>, and defaults to just outside the plot's own axes
+                    <code>self._stereo_symbol_index_pos</code>, defaults to just outside the plot's own axes
                     bounding box (x0 = 1.02) so it never overlaps the stereonet circle regardless of how large
-                    the font grows.
+                    the font grows, and can be dragged across <code>x0 ∈ [−1.0, 2.5]</code> and
+                    <code>y_top ∈ [−0.4, 1.4]</code> with <code>clip_on=False</code> on every index artist so
+                    repositioning it above, below, or beside the stereonet never clips the box or triggers a
+                    competing axes drag.
                 </p>
 
                 <h3 id="section-4-4">4.4 Colour-Bar Layout Algorithm</h3>
@@ -531,7 +518,7 @@ field_x, field_y = (radius*np.sin(trend)).ravel(), (radius*np.cos(trend)).ravel(
                     / <code>mohr_critical_var</code> variables used by the Mohr tab, via the shared
                     <code>change_mohr_metric()</code> callback. This deliberate sharing means changing the active
                     metric on either tab updates both simultaneously; the Stereonet Tab does not maintain its own
-                    independent copy of the "Critical fractures" state, so the four-tier classification and its
+                    independent copy of the "Critical fractures" state, so the categorical classification and its
                     thresholds are always identical between the two tabs for a given stress state.
                 </p>
 
@@ -698,13 +685,7 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                     the optimally oriented plane.
                 </p>
                 <div class="note-box">
-                    <strong>One residual difference between field and column.</strong> Both use the formula above,
-                    but they guard the radicand differently where σ1·σ3 ≤ 0 — i.e. in tensile or effective-stress
-                    states whose Mohr circle reaches the origin. The stereonet field clamps it at an absolute 10⁻¹²,
-                    whereas <code>_theoretical_max_slip_tendency()</code> clamps it proportionately to the stress
-                    magnitude, at 10⁻⁶·max(σ1², 1). For ordinary compressive states with σ3 &gt; 0 the two agree
-                    exactly; only in the degenerate σ3 ≤ 0 case can the field and the per-fracture column be scaled
-                    differently, and in that regime neither normalised value should be read quantitatively.
+                    The table and both contour fields use the same theoretical normalization on the selected Ts basis. Normalized Ts is undefined when the minimum principal stress on that basis is zero or negative. On the effective basis, raw Ts is defined only where σn − Pf is positive.
                 </div>
 
                 <!-- ================================================= -->
@@ -761,10 +742,12 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                     elsewhere in the workspace — loading a different data source, editing the stress tensor,
                     applying a dip override, or switching units — is reflected here on the very next redraw with
                     no separate synchronisation step. The Save Image toolbar button exports the current
-                    stereonet figure (including whatever position the Symbols index has been dragged to) as a
-                    high-resolution PNG through the shared <code>save_plot_image()</code> routine, using the
-                    export DPI configured in Settings and a filename that encodes the project name, plot name,
-                    active metric, and a timestamp.
+                    stereonet figure — including a Symbols index dragged anywhere outside the stereonet axes — as a
+                    high-resolution PNG through the shared <code>save_plot_image()</code> routine (backed by
+                    <code>save_figure_tight()</code> and <code>collect_export_extra_artists()</code> in
+                    <code>ui_common/plot_text.py</code> so unclipped and <code>in_layout=False</code> elements are
+                    never cropped), using the export DPI configured in Settings and a filename that encodes the
+                    project name, plot name, active metric, and a timestamp.
                 </p>
 
                 <h3 id="section-9-4">9.4 Focal-Mechanism Aware Pole Placement</h3>
@@ -923,7 +906,7 @@ Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )        the tangent from the origin
                     <tr><td>No contoured pole density</td><td>Poles are plotted as discrete symbols only. No Kamb or Schmidt density contouring of the pole population is available <a class="cite" href="#ref-vollmer1995">(Vollmer, 1995)</a>, so judgements of cluster strength rest on visual inspection of symbol overlap.</td></tr>
                     <tr><td>No orientation statistics or confidence regions</td><td>Eigenvalue fabric parameters, mean-vector estimates, and confidence cones about a cluster mean are not computed <a class="cite" href="#ref-fisher1987">(Fisher et al., 1987)</a>; the tab reports only a pole count (<a href="#statistics">Section 7</a>).</td></tr>
                     <tr><td>No Terzaghi sampling correction</td><td>Poles are plotted one per digitised fracture, with no weighting for the orientation bias inherent in sampling planes from a line or a single outcrop face, so an apparent cluster may partly reflect the sampling geometry.</td></tr>
-                    <tr><td>Andersonian mode covers one regime</td><td>The simplified mode builds only the strike-slip Andersonian configuration (S<sub>v</sub> = σ2) by default <a class="cite" href="#ref-anderson1951">(Anderson, 1951)</a>; normal and thrust regimes require passing a different vertical axis, and the Uncertainty Analyzer defaults to the opposite convention (<a href="#section-3-5">Section 3.5</a>).</td></tr>
+                    <tr><td>Stress-regime selection</td><td>Use the Andersonian selector for normal, strike-slip or reverse faulting. Inclined principal axes require General 3D. Report the selected regime and Ts basis with the result.</td></tr>
                     <tr><td>Stress tensor is assumed, not inverted</td><td>The field is computed from a user-entered tensor. The tab performs no formal stress inversion from the fracture or focal-mechanism population and reports no misfit statistic over the whole data set, so exploring stress states remains a manual, visual exercise <a class="cite" href="#ref-zoback2007">(Zoback, 2007)</a>.</td></tr>
                 </tbody></table>
 

@@ -46,8 +46,7 @@
                     pioneered by Sanderson and co-workers (Sanderson &amp; Nixon, 2015; Manzocchi, 2002) and widely
                     used in reservoir characterisation, tunnelling, groundwater hydrology, and CO₂ storage studies.
                     It operates exclusively on data carrying real map geometry — SVG-digitised trace maps or spatial
-                    Excel/CSV imports — and is the only Static Analyzer tab that performs its own expensive O(n²)
-                    geometric pre-processing step to detect pairwise segment intersections.
+                    Excel/CSV imports. It indexes nearby trace tips and builds a planar graph of the mapped intersections.
                 </p>
                 <p>
                     The module performs four closely related tasks: classifies every fracture-trace tip and
@@ -186,10 +185,10 @@
                 <table>
                     <tbody><tr><th>Control</th><th>Default</th><th>Effect</th></tr>
                     <tr><td>Node snap tolerance</td><td>0.1 (display unit)</td><td>Distance threshold below which two nearby points are treated as the same physical node. Directly controls I/Y/X classification sensitivity. Committed on <kbd>Enter</kbd> or focus-loss; triggers a full recompute.</td></tr>
-                    <tr><td>Sampling window<br>xmin, ymin, xmax, ymax</td><td>Blank</td><td>The rectangular sample domain, entered as four numbers separated by commas, semicolons or spaces. It is a mathematical input, not a display setting: it defines the area A behind P20, P21, B₂₂ and P₂₂, and it is the rectangle that boundary I-nodes are measured against. Blank, unparseable, or degenerate (xmax ≤ xmin or ymax ≤ ymin) input falls back to the trace bounding box. Committed on <kbd>Enter</kbd> or focus-loss; forces a full recompute.</td></tr>
-                    <tr><td>Include boundary I-nodes</td><td>Off (excluded)</td><td>When off <em>and a sampling window has been entered</em>, isolated (I) tips lying on the edge of that window are removed before counting — they are artefacts of the finite sample window rather than genuine fracture tips. When on, every I tip is retained. With no window entered the switch has no effect, because a boundary tip cannot be defined. Always forces a full recompute.</td></tr>
+                    <tr><td>Sampling window</td><td>Blank</td><td>Enter four rectangle bounds <code>xmin,ymin,xmax,ymax</code> or at least three ordered polygon vertices, for example <code>0,0; 4,0; 4,1; 1,1; 1,4; 0,4</code>. FracSTAT clips the traces to the footprint, uses its area and censors tips at its edges. A blank entry uses the trace bounding box. An invalid or self-crossing window displays a validation message.</td></tr>
+                    <tr><td>Include boundary I-nodes</td><td>Off (excluded)</td><td>When off, isolated tips within the snap tolerance of the selected boundary are counted separately. This also applies to the trace bounding box when the entry is blank. The complete branch census includes those ends.</td></tr>
                     <tr><td>Show node labels</td><td>Off</td><td>Overlays a small text label (e.g. "I3", "Y12", "X1") beside every plotted node on the spatial map. Cosmetic only; does not trigger recomputation.</td></tr>
-                    <tr><td>↻ Recalculate</td><td>—</td><td>Forces an explicit, user-initiated recompute; shows the global loading overlay while the O(n²) intersection search runs.</td></tr>
+                    <tr><td>↻ Recalculate</td><td>—</td><td>Forces an explicit, user-initiated recompute; shows the global loading overlay during graph construction.</td></tr>
                 </tbody></table>
                 <div class="note-box">
                     <strong>Note:</strong> the "Include boundary I-nodes" switch maps <em>inversely</em> onto the
@@ -200,12 +199,9 @@
                 </div>
 
                 <div class="note-box">
-                    <strong>The window note under the entry states what was actually used.</strong> A grey caption
-                    beneath the sampling-window field reports the window and area applied to the last calculation,
-                    whether boundary I-nodes were excluded, and that P20, P21 and C_L are densities per that area.
-                    If the entry cannot be parsed the caption says so explicitly and reports that the trace bounding
-                    box was used instead, so a typo cannot silently change the normalisation. The window is stored
-                    with the project, so a reopened session recomputes against the same domain.
+                    The caption identifies the selected footprint, its area and boundary treatment. A blank entry
+                    uses the extent of the traces. Invalid coordinates must be corrected before recalculating.
+                    The project stores the sampling window.
                 </div>
 
                 <div class="tip-box">
@@ -220,11 +216,11 @@
                     <tr><td>I Nodes</td><td>N_I</td><td><code>result.n_i</code> — count of isolated fracture tips</td></tr>
                     <tr><td>Y Nodes</td><td>N_Y</td><td><code>result.n_y</code> — count of abutting (T-shaped) intersections</td></tr>
                     <tr><td>X Nodes</td><td>N_X</td><td><code>result.n_x</code> — count of crossing (X-shaped) intersections</td></tr>
-                    <tr><td>Total Nodes</td><td>N</td><td><code>result.total_nodes</code> = N_I + N_Y + N_X</td></tr>
-                    <tr><td>Branches</td><td>N_B</td><td><code>result.branch_count</code> = n_ii + n_ic + n_cc — the topological branch count from the trace walk (<a href="#5.7">Section 5.7</a>)</td></tr>
-                    <tr><td>Connected Fraction</td><td>CF</td><td><code>result.connected_fraction</code> = (N_Y + N_X) / N</td></tr>
-                    <tr><td>Connections / Branch</td><td>C̄</td><td><code>result.connections_per_branch</code> = (3·N_Y + 4·N_X) / N_B, where N_B = (N_I + 3·N_Y + 4·N_X) / 2 — the node-derived count, so this equals C_B exactly</td></tr>
-                    <tr><td>—</td><td>N_B (node form)</td><td><code>result.branch_count_from_nodes</code> = (N_I + 3·N_Y + 4·N_X) / 2 — exposed for cross-checking against <code>branch_count</code>; not shown in the sidebar</td></tr>
+                    <tr><td>Total Nodes</td><td>N</td><td>I, Y, X and higher-degree nodes in the displayed census. Degree 5+ nodes, excluded boundary tips, node-free loops and overlapping length are also reported separately.</td></tr>
+                    <tr><td>Branches</td><td>N_B</td><td>Number of branches walked along the graph. This includes one branch per isolated closed loop.</td></tr>
+                    <tr><td>Connected Fraction</td><td>CF</td><td>Number of reported junctions of degree three or greater divided by the displayed node count.</td></tr>
+                    <tr><td>Connections / Branch</td><td>C̄</td><td>Total number of branch ends at connected junctions divided by the walked branch count.</td></tr>
+                    <tr><td>Node-derived branches</td><td>N_B</td><td>Sum of all node degrees, including excluded boundary tips, divided by two, plus isolated closed loops.</td></tr>
                     <tr><td>B22</td><td>B₂₂</td><td><code>result.dimensionless_branch_intensity</code> = L²_total / (A · N_B), with N_B = <code>branch_count</code> and A = sampling-window area</td></tr>
                 </tbody></table>
 
@@ -338,7 +334,11 @@
                 </tbody></table>
                 <p>
                     Dragging either element suppresses the global "drag whole plot" pan handler for the duration of
-                    the drag, so repositioning an annotation never accidentally pans the underlying axes.
+                    the drag, so repositioning an annotation never accidentally pans the underlying axes. When
+                    exporting with <strong>Save Image</strong>, <code>save_figure_tight()</code> and
+                    <code>collect_export_extra_artists()</code> (<code>ui_common/plot_text.py</code>) include
+                    repositioned legends, summary boxes, and scale bars — even if moved outside the axes frame — so
+                    they are never cropped out of the saved PNG.
                 </p>
 
                 <h4 id="3.4.8">3.4.8 Reset Defaults</h4>
@@ -379,20 +379,15 @@
                 <p>
                     Following the terminology introduced for fracture network topology
                     <a class="cite" href="#ref-manzocchi2002">(Manzocchi, 2002;</a>
-                    <a class="cite" href="#ref-sanderson2015">Sanderson and Nixon, 2015)</a>, every distinct point
-                    where the network terminates or crosses itself is
-                    classified into exactly one of three mutually exclusive categories. The node names used here
-                    follow the standard fracture-network glossary
-                    <a class="cite" href="#ref-peacock2016">(Peacock et al., 2016)</a>. The classification is a
-                    property of the <strong>trace</strong>, not of the individual straight segments a polyline
-                    happens to be digitised with: only the first point of a trace's first segment and the last point
-                    of its last segment are trace tips, and interior polyline vertices are never nodes.
+                    <a class="cite" href="#ref-sanderson2015">Sanderson and Nixon, 2015)</a>, the degree of a junction is the number of branch ends meeting there.
+                    Degree three is Y and degree four is X. Junctions of higher degree are counted separately.
+                    An ordinary interior digitising vertex does not divide a branch. A crossing at that vertex does.
                 </p>
                 <table>
                     <tbody><tr><th>Symbol</th><th>Name</th><th>Geometric Definition</th><th>Branches</th><th>Geological Meaning</th></tr>
                     <tr><td><strong>I</strong></td><td>Isolated node</td><td>A trace tip that does not lie within snap tolerance of the interior of any other trace.</td><td>1</td><td>A fracture tip that terminates in intact rock — propagation stopped without linking to another fracture.</td></tr>
                     <tr><td><strong>Y</strong></td><td>Abutting node</td><td>A tip of one trace lying on the <em>interior</em> of another trace.</td><td>3</td><td>One fracture terminated against an earlier through-going fracture — the classic "T" intersection recording a relative age relationship.</td></tr>
-                    <tr><td><strong>X</strong></td><td>Crossing node</td><td>Two trace <em>interiors</em> crossing, with the intersection point at a tip of neither trace.</td><td>4</td><td>Two fractures crossed each other, implying both were open/active at the time of intersection or that a younger fracture propagated straight through an older one.</td></tr>
+                    <tr><td><strong>X</strong></td><td>Crossing node</td><td>Four branch ends meeting at one position, including a trace crossing itself.</td><td>4</td><td>Two fractures crossed each other, implying both were open/active at the time of intersection or that a younger fracture propagated straight through an older one.</td></tr>
                 </tbody></table>
                 <div class="tip-box">
                     <strong>Tip-to-tip contacts.</strong> Two trace tips that merely touch each other form a
@@ -403,42 +398,15 @@
                 </div>
 
                 <h3 id="4.2">4.2 Node-Level Statistics</h3>
-                <div class="formula-block">
-N  = N_I + N_Y + N_X                         (total node count)
-
-CF = (N_Y + N_X) / N                         (connected fraction)
-
-N_B = (N_I + 3·N_Y + 4·N_X) / 2              (branches implied by the node census)
-
-C̄  = (3·N_Y + 4·N_X) / N_B                  (average connections per branch)</div>
-                <p>
-                    The connected fraction CF expresses what proportion of all identified nodes actually represent
-                    a connection between two or more fractures, as opposed to a dead end. It ranges from 0 (a
-                    network of entirely isolated fractures) to 1 (every node is a connection). The average connections
-                    per branch C̄ counts the total number of branch ends that terminate at Y- or X-nodes (3 per Y-node,
-                    4 per X-node) and divides by the total number of branches N_B. Isolated I-nodes contribute only
-                    to the denominator, depressing C̄; a fully connected lattice with no I-nodes would approach the
-                    theoretical maximum C̄ = 2.
-                </p>
-                <p>
-                    The identity N_B = (N_I + 3·N_Y + 4·N_X) / 2 is the node-degree relation of
-                    <a class="cite" href="#ref-sanderson2015">Sanderson and Nixon (2015, eq. 5)</a>:
-                    summing the branch ends meeting at every node counts each branch exactly twice.
-                    Because every node contributes an integer number of ends, the sum is always even and N_B is
-                    always an integer for a correctly classified network — a non-integer result is a diagnostic that
-                    some contact has been given the wrong node class.
-                </p>
-                <div class="tip-box">
-                    <strong>Two branch counts, deliberately.</strong> The module reports two quantities that should
-                    agree. <code>result.branch_count</code> is obtained by walking each trace and cutting it at its
-                    nodes (<a href="#4.4">Section 4.4</a>); <code>result.branch_count_from_nodes</code> applies the
-                    identity above to the node census. Their agreement is a genuine internal check on the node
-                    classification. They diverge, legitimately, when boundary tips have been censored: the node
-                    formula has no way to account for I nodes that were removed, so it under-counts relative to the
-                    walked branch population. Note that <code>connections_per_branch</code> (C̄) divides by the
-                    <em>node-derived</em> N_B, so C̄ and C_B in <a href="#4.5">Section 4.5</a> are the same number by
-                    construction, not two independent estimates.
-                </div>
+                <div class="formula-block">D = 3·N_Y + 4·N_X + sum of degrees of higher-order junctions
+N = N_I + N_Y + N_X + N_multi
+CF = (N_Y + N_X + N_multi) / N
+N_B = (N_I + N_boundary_excluded + D) / 2 + N_loops
+C_B = D / N_B</div>
+                <p>Every open branch contributes two ends to the complete degree sum. Degree-two tip contacts
+                    contribute two I ends. When boundary tips are hidden, their tally remains available for this
+                    check. An isolated closed loop has one branch and no junctions. The graph walk counts branches
+                    independently of the degree sum. Both counts apply to the same clipped network.</p>
 
                 <h3 id="4.3">4.3 Dimensionless Intensity (B₂₂ and P₂₂)</h3>
                 <div class="formula-block">
@@ -472,15 +440,9 @@ P₂₂ = L_total² / (A · N_traces)     (trace-normalised intensity — result
                 </p>
 
                 <h3 id="4.4">4.4 Branch Classification</h3>
-                <p>
-                    A branch is the portion of a <strong>trace</strong> between two nodes. It is not the same thing
-                    as a digitised segment: an isolated trace drawn with one straight segment and the same trace
-                    drawn with fifty both contain exactly one branch. The module therefore walks each trace in
-                    digitised order and cuts it only where a node falls — at an X or Y node inside a segment, or at
-                    an interior polyline vertex that happens to coincide with a node. Interior vertices that are not
-                    nodes never cut. Each resulting branch has its two ends tested for proximity to the accepted
-                    X∪Y node set and labelled C (connected) or I (isolated):
-                </p>
+                <p>Each branch extends along distinct physical linework between successive network nodes.
+                    C denotes an endpoint at a junction of degree three or more, and I denotes an isolated end.
+                    A loop beginning and ending at a junction contributes two connected branch ends.</p>
                 <table>
                     <tbody><tr><th>Class</th><th>End Pattern</th><th>Symbol</th><th>Meaning</th></tr>
                     <tr><td>I–I</td><td>isolated – isolated</td><td><code>n_ii</code></td><td>A fully isolated strand that neither terminates against nor is crossed by any other fracture at either end.</td></tr>
@@ -488,25 +450,18 @@ P₂₂ = L_total² / (A · N_traces)     (trace-normalised intensity — result
                     <tr><td>C–C</td><td>connected – connected</td><td><code>n_cc</code></td><td>A branch connected to the rest of the network at both ends — the fully connected, fluid-conducting portion of the fracture set.</td></tr>
                 </tbody></table>
                 <div class="formula-block">
-N_B = N_II + N_IC + N_CC</div>
+N_B = N_II + N_IC + N_CC + N_loops</div>
                 <p>
                     This walked census is the value reported as <code>result.branch_count</code> and used in B₂₂. It
                     is cross-checked against the node-derived count of <a href="#4.2">Section 4.2</a>.
                 </p>
 
                 <h3 id="4.5">4.5 Line- and Branch-Density Ratios (C_L and C_B)</h3>
-                <div class="formula-block">
-N_L  = (N_I + N_Y) / 2               C_L = 2·(N_X + N_Y) / N_L
-
-N_Br = (N_I + 3·N_Y + 4·N_X) / 2    C_B = (3·N_Y + 4·N_X) / N_Br</div>
-                <p>
-                    N_L is an estimate of the number of discrete "lines" (through-going fracture traces) implied by
-                    the node population, and C_L (connections per line) expresses how many connections, on average,
-                    each such line participates in. N_Br applies the node-degree identity of
-                    <a href="#4.2">Section 4.2</a>, so C_B is numerically identical to the
-                    <code>connections_per_branch</code> property; the independent cross-check on the branch
-                    population is <code>branch_count</code> from the trace walk, not C_B.
-                </p>
+                <div class="formula-block">For an I-Y-X population: N_L = (N_I + N_Y) / 2
+C_L = 2·(N_X + N_Y) / N_L</div>
+                <p>The I-Y-X diagrams use a three-class model. When higher-order junctions or isolated closed
+                    loops occur, the map and branch census report them and the three-class diagrams are withheld.
+                    The connections-per-branch value uses the degree formula in <a href="#4.2">Section 4.2</a>.</p>
 
                 <h3 id="4.6">4.6 Ternary (Barycentric) Coordinates</h3>
                 <p>
@@ -548,284 +503,38 @@ p_II = (1 − p_C)²        p_CC = p_C²        p_IC = 2·p_C·(1 − p_C)</div>
                     from the GUI layer only when a recompute is actually required (<a href="#performance">Section 10</a>).
                 </p>
 
-                <h3 id="5.1">5.1 Pre-processing and Validation</h3>
-                <p>
-                    If the results table is empty or missing any of the required geometry columns (Trace, Segment,
-                    X1, Y1, X2, Y2), the function immediately returns an all-zero
-                    <code>ConnectivityResult</code>. All coordinate columns are coerced to numeric
-                    (<code>pandas.to_numeric, errors='coerce'</code>); rows that fail conversion are dropped.
-                    Segments shorter than 1×10⁻¹² are discarded as degenerate. The tolerance is clamped to be
-                    non-negative (<code>max(tolerance, 0.0)</code>). Two rectangles are then established: the
-                    bounding box of the surviving coordinates (<code>data_bounds</code>), and the reported sampling
-                    window (<code>bounds</code>), which is the caller-supplied <code>sample_bounds</code> when one is
-                    given and otherwise falls back to <code>data_bounds</code>. The reported window anchors both the
-                    boundary-exclusion test and the sample area A used by B₂₂ and P₂₂.
-                </p>
-                <p>
-                    A per-trace tip lookup is also built by <code>_trace_tip_lookup()</code>, mapping each trace to
-                    the two coordinates that are genuinely its tips. This is what makes the node classification in
-                    <a href="#5.3">Section 5.3</a> a trace-level rather than a segment-level test.
-                </p>
-
-                <h3 id="5.2">5.2 Pairwise Segment Intersection</h3>
-                <p>
-                    For every distinct pair of segments belonging to different traces (segments sharing the same
-                    Trace identifier are never tested against each other), the module solves the standard 2-D
-                    parametric line intersection system:
-                </p>
-                <div class="formula-block">
-P = A₁ + u₁·(A₂ − A₁) = B₁ + u₂·(B₂ − B₁)
-
-denominator = dy₂·dx₁ − dx₂·dy₁
-
-If |denominator| &lt; 1×10⁻¹² → segments are parallel; no intersection recorded.
-
-Otherwise solve for u₁ (ua) and u₂ (ub) algebraically.
-
-L₁ = length(A),  L₂ = length(B)
-tol_a = tol / L₁,  tol_b = tol / L₂
-
-Intersection accepted if both:
-  −(tol_a + ε) ≤ ua ≤ 1 + (tol_a + ε)
-  −(tol_b + ε) ≤ ub ≤ 1 + (tol_b + ε)
-where ε = 1×10⁻¹⁰.</div>
-                <p>
-                    The tolerance is converted from an absolute map distance into a <em>fractional parametric
-                    extension</em> (tol_a = tol / L₁, tol_b = tol / L₂) so that the snap distance scales correctly
-                    with segment length. The accepted point is then computed by substitution back into the first
-                    segment's parametric equation, with ua and ub clamped to [0, 1].
-                </p>
-
-                <h3 id="5.3">5.3 Classifying the Intersection: Abutment vs Crossing</h3>
-                <p>
-                    Each accepted intersection is tested against the <em>tips of the parent traces</em>, not against
-                    the endpoints of the two segments that happened to intersect. <code>_at_trace_tip()</code>
-                    compares the intersection point, by Euclidean distance under the user-specified tolerance,
-                    against the two tips of trace <em>i</em> and then against the two tips of trace <em>j</em>. This
-                    yields two booleans — <code>tip_i</code> and <code>tip_j</code> — and the classification follows
-                    a four-way decision table:
-                </p>
-                <table>
-                    <tbody><tr><th>tip_i</th><th>tip_j</th><th>Node class</th><th>Splits recorded</th></tr>
-                    <tr><td>True</td><td>True</td><td>none — 2-branch tip-to-tip contact; both tips stay I nodes</td><td>none</td></tr>
-                    <tr><td>True</td><td>False</td><td>Y (trace <em>i</em> abuts trace <em>j</em>)</td><td>segment <em>j</em> at ub</td></tr>
-                    <tr><td>False</td><td>True</td><td>Y (trace <em>j</em> abuts trace <em>i</em>)</td><td>segment <em>i</em> at ua</td></tr>
-                    <tr><td>False</td><td>False</td><td>X (two trace interiors cross)</td><td>both segments at their respective u-values</td></tr>
+                <h3 id="5.1">5.1 Trace geometry and sampling window</h3>
+                <p>The engine orders each trace by segment number, ignores non-finite and zero-length geometry,
+                    and preserves gaps between disconnected pieces. An explicit rectangle or simple polygon clips
+                    the traces before topology is computed. A concave polygon may split a trace into multiple pieces.</p>
+                <h3 id="5.2">5.2 Spatial intersection search</h3>
+                <p>Shapely builds a spatial index (STRtree) for tip and segment proximity queries. GEOS nodes the
+                    linework at intersections, including a crossing between non-adjacent portions of the same trace.</p>
+                <h3 id="5.3">5.3 Junction classification</h3>
+                <p>Counting incident edges distinguishes three-way, four-way and higher-degree junctions. For example,
+                    three through-going traces meeting at a point have six incident branches and one degree-six node.</p>
+                <h3 id="5.4">5.4 Boundary tips</h3>
+                <p>An I end within the specified tolerance of a window edge is a boundary tip. Excluding these tips
+                    changes the displayed I count. They still participate in the graph degree sum and branch walk.
+                    A trace-derived bounding box can put true geological terminations on the artificial boundary.</p>
+                <h3 id="5.5">5.5 Snapping</h3>
+                <p>Positive tolerance groups nearby tips of different trace pieces. Each group may snap to the nearest
+                    other trace within tolerance. The projected point is inserted into that trace so the graph contains
+                    a single junction. Zero tolerance uses exact line contacts. Report tolerance in the active map units.</p>
+                <h3 id="5.6">5.6 Coincident linework</h3>
+                <p>Collinear overlapping portions contribute their unique mapped length once. The difference between
+                    the summed snapped lengths and their spatial union is reported as overlap length. An overlap alone
+                    does not establish a branching junction.</p>
+                <h3 id="5.7">5.7 Walking the graph</h3>
+                <p>Starting at each node, the engine follows unvisited edges through ordinary degree-two vertices to
+                    the next node. Each edge is visited once. An isolated degree-two cycle contributes one closed loop.
+                    The independent degree-sum check includes loops, high-degree junctions and excluded boundary tips.</p>
+                <h3 id="5.8">5.8 Computation cost</h3>
+                <table><tbody><tr><th>Stage</th><th>Main cost</th></tr>
+                    <tr><td>Tip snapping</td><td>Spatial index construction and local candidate searches.</td></tr>
+                    <tr><td>Geometric union</td><td>Input complexity and the number of intersections to resolve. A dense intersecting network can still generate quadratically many crossings.</td></tr>
+                    <tr><td>Branch census</td><td>One traversal of the noded graph.</td></tr>
                 </tbody></table>
-                <p>
-                    Testing segment endpoints instead would call an interior polyline vertex a trace tip and so
-                    downgrade a genuine 4-branch crossing to a 3-branch Y node — an error that grows with
-                    digitisation density, because the denser a polyline is sampled the more interior vertices there
-                    are to be mistaken for tips. Splits are recorded whenever the relevant clamped parametric
-                    coordinate lies strictly inside (0, 1); those coordinates populate the per-segment
-                    <code>seg_splits</code> table used for the branch walk.
-                </p>
-
-                <h3 id="5.4">5.4 Trace-Tip (I-node) Extraction and Boundary Exclusion</h3>
-                <p>
-                    Independently of the pairwise intersection search, the true tips of every trace are
-                    extracted by <code>_trace_endpoints()</code>: segments are grouped by Trace and sorted by
-                    Segment, and the first coordinate of the first segment and the second coordinate of the last
-                    segment in each trace are taken as the two trace-tip candidates — correctly handling
-                    multi-segment traces even though the trace is stored as a chain of individual straight segments.
-                </p>
-                <p>
-                    I nodes are counted <strong>per trace tip, not per unique location</strong>. Because
-                    <code>_trace_endpoints()</code> already emits exactly two points per trace there are no
-                    floating-point duplicates to merge, and no clustering is applied to them. Clustering here would
-                    collapse the two distinct tips of a tip-to-tip contact into a single node, and the branch-end
-                    bookkeeping would break: N_B = (N_I + 3·N_Y + 4·N_X) / 2 would stop being an integer. Each tip
-                    contributes exactly one branch end.
-                </p>
-                <p>
-                    If "Include boundary I-nodes" is off (the default) <em>and</em> a sampling window has been
-                    supplied, every candidate tip lying within tolerance of a side of that window is discarded by
-                    <code>_on_boundary()</code>. This censoring correction reflects the fact that a trace exiting
-                    the mapped area is not truly an isolated fracture tip — it is an artefact of the finite sample
-                    window.
-                </p>
-                <div class="tip-box">
-                    <strong>Why the window is required.</strong> Boundary I nodes can only be identified relative to
-                    a window chosen independently of the traces, as Mauldon, Dunne &amp; Rohrbaugh (2001) require. If
-                    the window were derived from the traces themselves, the extremal tips would <em>define</em> the
-                    box and therefore always lie on it, so the exclusion would delete them regardless of whether they
-                    are genuine fracture terminations — removing I nodes and biasing C_L and C_B upward. For that
-                    reason <code>exclude_boundary_i</code> is honoured only when <code>sample_bounds</code> is
-                    supplied; with no window the switch has no effect and every tip is retained.
-                </div>
-
-                <h3 id="5.5">5.5 Point Clustering</h3>
-                <p>
-                    Because floating-point intersection arithmetic can produce several near-duplicate points
-                    representing the same physical intersection, the raw X and Y candidate sets are merged by
-                    <code>_cluster_points()</code> using a greedy single-pass
-                    algorithm: each new candidate point is compared, in the order encountered, against the running
-                    centroid of every cluster created so far. If it lies within tolerance of an existing cluster
-                    centroid, it is merged and the centroid is updated as the incremental running mean; otherwise a
-                    new cluster is started. As noted in <a href="#5.4">Section 5.4</a>, I-node candidates are
-                    deliberately excluded from this step.
-                </p>
-
-                <h3 id="5.6">5.6 Priority-Ordered De-duplication Across Classes</h3>
-                <p>
-                    After clustering, three independent point sets exist. Any Y candidate also matching an X cluster
-                    is removed via <code>_remove_points_near()</code> (a true crossing takes priority over a
-                    coincidental abutment). Any I candidate matching an X or Y cluster is removed (a genuine
-                    intersection always takes priority over an apparent near-miss tip). This produces the
-                    strict, mutually exclusive priority ordering X &gt; Y &gt; I, ensuring every physical location
-                    is counted exactly once in its most topologically significant category.
-                </p>
-
-                <h3 id="5.7">5.7 The Branch Walk and Classification</h3>
-                <p>
-                    The final stage (<code>_classify_branches</code>) counts branches by walking each
-                    <strong>trace</strong>, not by subdividing each segment. Segment rows are grouped by Trace and
-                    ordered by Segment so the walk follows the trace as digitised. For each trace an ordered list of
-                    cut points is assembled from two sources: every X/Y node recorded in <code>seg_splits</code> that
-                    falls inside one of its segments, and any interior polyline vertex that itself coincides with a
-                    node. Interior vertices that are not nodes never cut, which is what makes the branch count
-                    independent of digitisation density.
-                </p>
-                <p>
-                    The trace's own start and end are then prepended and appended, consecutive points closer than the
-                    tolerance are collapsed, and each consecutive pair defines one branch. Both of its ends are
-                    tested against the merged X∪Y node set by <code>is_connected()</code> and the branch is assigned
-                    to the I-I, I-C or C-C class. A trace with no cuts contributes exactly one branch.
-                </p>
-
-                <div class="code-window">
-                    <div class="code-header">
-                        <span class="code-lang">python</span>
-                        <button class="copy-btn">Copy</button>
-                    </div>
-                    <pre><code class="language-python">def count_iyx_nodes(results, tolerance=1.0, exclude_boundary_i=True,
-                    progress_callback=None, sample_bounds=None):
-    """Classify I/Y/X nodes and I-I/I-C/C-C branches from spatial trace data.
-
-    Nodes are classified by TRACE-level topology (Sanderson &amp; Nixon 2015):
-    I = isolated trace tip (1 branch), Y = a tip abutting another trace's
-    interior (3 branches), X = two trace interiors crossing (4 branches).
-    Two tips that merely touch form a 2-branch contact, which is none of
-    I/Y/X; both tips stay I nodes.
-
-    ``sample_bounds`` is the independently defined sampling window
-    (xmin, ymin, xmax, ymax).  ``exclude_boundary_i`` is honoured only when
-    it is supplied, because boundary tips cannot be identified against a
-    window derived from the traces themselves.
-    """
-    if results is None or results.empty:
-        return _empty_result()
-
-    cols = ("Trace", "Segment", "X1", "Y1", "X2", "Y2")
-    missing = [c for c in cols if c not in results.columns]
-    if missing:
-        raise ValueError(f"Missing geometry column(s): {', '.join(missing)}")
-
-    segs = results[list(cols)].copy()
-    for col in ("X1", "Y1", "X2", "Y2"):
-        segs[col] = pd.to_numeric(segs[col], errors="coerce")
-    segs = segs.dropna(subset=["X1", "Y1", "X2", "Y2"])
-
-    xy = segs[["X1", "Y1", "X2", "Y2"]].to_numpy(dtype=float)
-    traces = segs["Trace"].to_numpy()
-    lengths = np.hypot(xy[:, 2] - xy[:, 0], xy[:, 3] - xy[:, 1])
-    valid = lengths &gt; 1e-12
-    xy, traces, segs, lengths = xy[valid], traces[valid], segs.iloc[np.nonzero(valid)[0]], lengths[valid]
-
-    tol = max(float(tolerance), 0.0)
-    xs, ys = np.concatenate([xy[:, 0], xy[:, 2]]), np.concatenate([xy[:, 1], xy[:, 3]])
-    data_bounds = (float(xs.min()), float(ys.min()), float(xs.max()), float(ys.max()))
-
-    # The reported window is the caller's sampling window when one is known;
-    # otherwise it falls back to the data extent, which makes every intensity
-    # measure conditional on the traces themselves.
-    bounds = tuple(float(v) for v in sample_bounds) if sample_bounds is not None else data_bounds
-    sample_area = max((bounds[2] - bounds[0]) * (bounds[3] - bounds[1]), 0.0)
-
-    segment_order = segs["Segment"].to_numpy()
-    trace_tips = _trace_tip_lookup(segs)          # trace id -&gt; its two TIPS
-
-    x_candidates, y_candidates = [], []
-    seg_splits = defaultdict(list)
-
-    # Pairwise intersection search (O(n^2), cross-trace pairs only)
-    for i in range(len(xy)):
-        for j in range(i + 1, len(xy)):
-            if traces[i] == traces[j]:
-                continue
-            hit = _segment_intersection(xy[i], xy[j], tol)
-            if hit is None:
-                continue
-            x, y, ua, ub = hit
-
-            # Topology is a property of the TRACE, not of the arbitrary segment
-            # a polyline happens to be broken into.
-            tip_i = _at_trace_tip(x, y, trace_tips.get(traces[i]), tol)
-            tip_j = _at_trace_tip(x, y, trace_tips.get(traces[j]), tol)
-
-            if tip_i and tip_j:
-                continue                      # 2-branch contact: both stay I
-            if tip_i and not tip_j:
-                y_candidates.append((x, y))
-                if 0.0 &lt; ub &lt; 1.0:
-                    seg_splits[j].append((ub, x, y))
-            elif tip_j and not tip_i:
-                y_candidates.append((x, y))
-                if 0.0 &lt; ua &lt; 1.0:
-                    seg_splits[i].append((ua, x, y))
-            else:
-                x_candidates.append((x, y))   # two trace interiors cross
-                if 0.0 &lt; ua &lt; 1.0:
-                    seg_splits[i].append((ua, x, y))
-                if 0.0 &lt; ub &lt; 1.0:
-                    seg_splits[j].append((ub, x, y))
-
-    # Cluster X and Y only, then de-duplicate with priority X &gt; Y &gt; I
-    x_nodes = _cluster_points(x_candidates, tol)
-    y_nodes = _remove_points_near(_cluster_points(y_candidates, tol), x_nodes, tol)
-
-    endpoint_candidates = _trace_endpoints(segs)
-    if exclude_boundary_i and sample_bounds is not None:
-        endpoint_candidates = [p for p in endpoint_candidates
-                               if not _on_boundary(p, bounds, tol)]
-
-    # I nodes are counted per TRACE TIP, not per unique location: clustering
-    # here would merge the two tips of a tip-to-tip contact into one node and
-    # N_B = (N_I + 3*N_Y + 4*N_X)/2 would stop being an integer.
-    i_nodes = (np.asarray(endpoint_candidates, dtype=float)
-               if endpoint_candidates else np.empty((0, 2), dtype=float))
-    i_nodes = _remove_points_near(i_nodes, x_nodes, tol)
-    i_nodes = _remove_points_near(i_nodes, y_nodes, tol)
-
-    # Branches counted by walking each trace and cutting only at its nodes
-    n_ii, n_ic, n_cc = _classify_branches(
-        xy, traces, segment_order, x_nodes, y_nodes, tol, seg_splits
-    )
-    branch_count = n_ii + n_ic + n_cc
-
-    return ConnectivityResult(
-        i_nodes=i_nodes, y_nodes=y_nodes, x_nodes=x_nodes,
-        bounds=bounds, trace_count=int(pd.Series(traces).nunique()),
-        segment_count=int(len(xy)), branch_count=branch_count,
-        total_length=float(lengths.sum()), sample_area=float(sample_area),
-        n_ii=n_ii, n_ic=n_ic, n_cc=n_cc,
-    )</code></pre>
-                </div>
-
-                <h3 id="5.8">5.8 Algorithm Complexity Summary</h3>
-                <table>
-                    <tbody><tr><th>Stage</th><th>Complexity</th><th>Notes</th></tr>
-                    <tr><td>Pairwise intersection search (first pass)</td><td>O(n²)</td><td>n = number of segments; every cross-trace pair is tested once.</td></tr>
-                    <tr><td>Point clustering</td><td>O(k²) per class</td><td>k = raw candidate count for X or Y, typically ≪ n². I-node candidates are not clustered.</td></tr>
-                    <tr><td>Trace-tip lookup</td><td>O(n log n)</td><td>One sort of the segment table by (Trace, Segment); two tip coordinates stored per trace.</td></tr>
-                    <tr><td>Boundary exclusion</td><td>O(m)</td><td>m = number of trace-tip candidates (2 per trace). Skipped entirely when no sampling window is supplied.</td></tr>
-                    <tr><td>Branch walk &amp; classify</td><td>O(n · s)</td><td>s = cuts per segment; uses seg_splits accumulated during the first pass, so no repeated O(n²) intersection search.</td></tr>
-                </tbody></table>
-                <p>
-                    The dominant cost is quadratic in the number of segments. For very dense SVG traces (many
-                    thousands of short curve-sampled segments), this can become the single most expensive
-                    computation in the entire Static Analyzer workspace.
-                </p>
 
                 <!-- ================================================= -->
                 <h2 id="statistics">6. Statistical Methods</h2>
@@ -1010,10 +719,8 @@ C_L = 2·(10 + 20) / 15 = 4.0
 
 C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by construction)</div>
                 <p>
-                    The agreement between 55 and 0 + 10 + 45 is the check worth performing on real data. A mismatch
-                    means either that boundary tips were censored — in which case the node formula legitimately
-                    under-counts, because the removed I nodes are missing from it — or that a contact has been given
-                    the wrong node class. A <em>non-integer</em> N_B is always the second case.
+                    The two counts in this simple network agree. For a more general network, include excluded
+                    boundary tips, actual multiway degrees and closed loops as shown in <a href="#4.2">Section 4.2</a>.
                 </p>
                 <p>
                     With C_B = 1.82 exceeding the well-connected reference value of 1.7–1.8 commonly cited in
@@ -1077,28 +784,14 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                 </p>
 
                 <h4 id="9.5">9.5 Scale Dependence and Sampling Considerations</h4>
-                <p>
-                    Connectivity statistics are not fully scale-invariant: the observed I-node fraction is
-                    sensitive to the size of the mapped domain relative to the mean fracture length, because a
-                    larger domain captures more complete fracture traces (fewer artificial edge terminations). The
-                    boundary-I-node exclusion option partially corrects for this effect, but only when a sampling
-                    window has been entered — it is the window edge that defines an artificial termination. Analysts
-                    should still be cautious when comparing connectivity statistics computed from maps of
-                    substantially different physical size or aspect ratio
-                    <a class="cite" href="#ref-watkins2015">(Watkins et al., 2015)</a>. Where an unbiased,
-                    edge-effect-free intensity estimate is the objective, the circular-window and circular-scanline
-                    estimators <a class="cite" href="#ref-mauldon2001">(Mauldon et al., 2001)</a> are the
-                    established alternative to a rectangular window; they are not implemented in this tab.
-                </p>
+                <p>Node fractions depend on the size and shape of the surveyed area. Enter the outline of the
+                    mapped outcrop when known and report whether boundary tips were included. Excluding edge tips
+                    cannot reconstruct the continuation of a fracture beyond the observation window.</p>
 
                 <!-- ================================================= -->
                 <h2 id="performance">10. Performance Optimization</h2>
-                <p>
-                    Because the underlying topological computation is O(n²) in the number of digitised segments,
-                    the Connectivity tab is deliberately engineered to run this computation as rarely as possible
-                    while still guaranteeing that displayed statistics are always correct and current.
-                </p>
-
+                <p>Spatial indexing limits the search to nearby snap candidates. Dense intersections can still
+                    increase the size of the graph and the computational cost.</p>
                 <h3 id="10.1">10.1 Result Caching</h3>
                 <p>
                     The single <code>ConnectivityResult</code> object produced by the most recent successful call
@@ -1118,23 +811,11 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                 </p>
 
                 <h3 id="10.3">10.3 Geometric Fingerprinting</h3>
-                <p>
-                    Every time <code>refresh_static_fluidflow()</code> is called, it computes a cheap fingerprint
-                    of the current results table — the tuple (row count, rounded total segment length). The
-                    fingerprint is O(1) to compare and O(n) to compute, several orders of magnitude cheaper than
-                    the O(n²) computation it guards. It changes only when the underlying digitised geometry itself
-                    has changed, remaining completely insensitive to purely cosmetic changes such as colour, font,
-                    or grid visibility.
-                </p>
-
-                <h3 id="10.4">10.4 Deferred Execution and UI Responsiveness</h3>
-                <p>
-                    Because the algorithm can take perceptible wall-clock time for dense digitisations, every user
-                    action that may trigger a recompute is scheduled through Qt's <code>after(100, …)</code>
-                    mechanism rather than executed synchronously. This 100 ms delay is sufficient for the global
-                    loading overlay to be physically painted to the screen before the main thread blocks on the
-                    O(n²) search, so the application never appears to freeze without explanation.
-                </p>
+                <p>The result cache includes a digest of trace IDs, segment IDs and endpoint coordinates, together
+                    with the snap tolerance, sampling window and boundary setting. Replacing a geometry with a different
+                    network of the same length invalidates this key.</p>
+                <h3 id="10.4">10.4 Background calculation</h3>
+                <p>Geometry processing runs in a background worker, and progress and plots are updated on the UI thread.</p>
 
                 <h3 id="10.5">10.5 Single-Figure-per-Diagram Construction</h3>
                 <p>
@@ -1160,7 +841,7 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                     For SVG traces exceeding several thousand segments, consider increasing the Curve step (px)
                     parameter when loading the SVG to reduce the number of straight-line segments used to
                     approximate curved traces. Adjust the snap tolerance thoughtfully before pressing Recalculate
-                    rather than repeatedly nudging it — each change re-triggers the full O(n²) computation. Leave
+                    rather than repeatedly nudging it — each change re-triggers the network calculation. Leave
                     "Show node labels" off for very dense networks, as densely overlapping text labels can
                     noticeably slow down canvas rendering and obscure the spatial map.
                 </p>
@@ -1206,7 +887,7 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                 <h3 id="11.4">11.4 Module Architecture</h3>
                 <table>
                     <tbody><tr><th>File</th><th>Responsibility</th></tr>
-                    <tr><td><code>core/branch_counter.py</code></td><td>Pure, GUI-independent geometry/topology engine: <code>ConnectivityResult</code> dataclass and <code>count_iyx_nodes()</code> plus all private helper functions (<code>_segment_intersection</code>, <code>_trace_tip_lookup</code>, <code>_at_trace_tip</code>, <code>_trace_endpoints</code>, <code>_cluster_points</code>, <code>_remove_points_near</code>, <code>_on_boundary</code>, <code>_classify_branches</code>, <code>_empty_result</code>). <code>_near_own_endpoint</code> remains in the module but is no longer used for node classification — the trace-tip test replaced it.</td></tr>
+                    <tr><td><code>core/branch_counter.py</code></td><td>Sampling polygon validation, spatially indexed trace snapping, GEOS noding, network degree census and graph walking.</td></tr>
                     <tr><td><code>static_analyzer/tabs/static_connectivity_tab.py</code></td><td>GUI mixin class <code>StaticFluidFlowTab</code>: sidebar and settings construction, the five Matplotlib diagrams and their drawing routines, caching/staleness logic, background-image handling, pan/zoom interaction, and sidebar statistics refresh.</td></tr>
                 </tbody></table>
                 <p>
@@ -1221,19 +902,17 @@ C_B = (3·20 + 4·10) / 55 = 100/55 ≈ 1.82         (identical to C̄ by constr
                 <h3 id="11.5">11.5 Numerical Tolerances Reference</h3>
                 <table>
                     <tbody><tr><th>Constant</th><th>Value</th><th>Purpose</th></tr>
-                    <tr><td>Segment length floor</td><td>1×10⁻¹²</td><td>Discards degenerate, zero-length segments before intersection testing.</td></tr>
-                    <tr><td>Parallel-line determinant floor</td><td>1×10⁻¹²</td><td>Below this, two segments are treated as parallel and no intersection is attempted.</td></tr>
-                    <tr><td>Parametric interval slack</td><td>±1×10⁻¹⁰</td><td>Admits intersections numerically just outside [0, 1] due to floating-point rounding.</td></tr>
-                    <tr><td>Minimum clustering threshold</td><td>1×10⁻⁹</td><td>Floor applied to the user-supplied tolerance to avoid division-by-zero-like degeneracies when tolerance is set to exactly 0.</td></tr>
+                    <tr><td>Snap tolerance</td><td>Map units</td><td>Zero uses exact intersections. A positive value allows nearby trace tips to join.</td></tr>
+                    <tr><td>Boundary comparison floor</td><td>1×10⁻⁹</td><td>Minimum distance tolerance when testing whether a tip lies on a sampling-window edge.</td></tr>
                 </tbody></table>
 
                 <!-- ================================================= -->
                 <h2 id="limitations">12. Limitations</h2>
                 <table>
                     <tbody><tr><th>Limitation</th><th>Description</th></tr>
-                    <tr><td>Greedy point-clustering</td><td>The order-dependent greedy clustering algorithm can produce weakly order-dependent cluster centroids in rare pathological configurations of closely spaced, nearly-collinear candidate points. In practice, at sensible tolerances, this has negligible effect on reported statistics.</td></tr>
+                    <tr><td>Ambiguous nearby tips</td><td>A large tolerance can join distinct geological terminations or move a tip to the wrong neighbouring trace. Check the plotted result at several tolerances.</td></tr>
                     <tr><td>Heuristic reference contours</td><td>The C_L = 3.57 and C_B ≈ 2 reference contours are values drawn from the published topological fracture-network literature <a class="cite" href="#ref-sanderson2015">(Sanderson and Nixon, 2015,</a> <a class="cite" href="#ref-sanderson2018">2018)</a> and are not dynamically recalculated for the specific length or orientation distribution of the loaded data set. Percolation thresholds are genuinely distribution-dependent <a class="cite" href="#ref-berkowitz1995">(Berkowitz, 1995)</a>.</td></tr>
-                    <tr><td>Rectangular boundary assumption</td><td>The sampling window is a rectangle. For irregularly shaped mapped areas, boundary I-node exclusion can over- or under-exclude genuine edge-truncated tips relative to the true panel outline. Leaving the window blank falls back to the trace bounding box, in which case no tip can be identified as a boundary tip at all and every tip is counted as an I node. Circular windows <a class="cite" href="#ref-mauldon2001">(Mauldon et al., 2001)</a> are not supported.</td></tr>
+                    <tr><td>Footprint support</td><td>Enter a rectangle or a single simple polygon. Windows with holes or disconnected components require separate analyses. A blank window uses the trace extrema.</td></tr>
                     <tr><td>No orientation- or length-bias correction</td><td>Nodes and branches are counted exactly as digitised. No Terzaghi-style orientation weighting and no correction for censored (edge-truncated) or truncated (below-resolution) trace lengths is applied, so the census reflects the sampling geometry as well as the network <a class="cite" href="#ref-watkins2015">(Watkins et al., 2015)</a>.</td></tr>
                     <tr><td>No inferential statistics</td><td>Every quantity is a deterministic descriptive count or ratio (<a href="#statistics">Section 6</a>). No confidence interval, resampling distribution, or significance test accompanies CF, C̄, C_L, C_B, or B₂₂, and no uncertainty is propagated from the digitisation or from the snap tolerance.</td></tr>
                     <tr><td>Purely two-dimensional topology</td><td>Node and branch classes are defined on a planar trace map. A 2D X node may be two non-intersecting fractures passing at different depths, and a 2D I node may connect out of the plane, so connectivity measured here is a lower bound on true three-dimensional connectivity <a class="cite" href="#ref-berkowitz1995">(Berkowitz, 1995)</a>.</td></tr>

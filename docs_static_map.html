@@ -326,7 +326,7 @@
                     <tr><td>Export SVG</td><td>Exports the traced fracture network as a standard SVG file, for use in other vector/GIS software.</td></tr>
                     <tr><td>Save to FracSTAT</td><td>Saves the digitized network directly into the active FracSTAT project for analysis.</td></tr>
                     <tr><td>Undo / Redo</td><td>Reverses or restores the last editing operations.</td></tr>
-                    <tr><td>Stroke Width</td><td>Adjusts the visual thickness of the digitized traces.</td></tr>
+                    <tr><td>Stroke Width</td><td>Adjusts the visual thickness of the digitized traces (defaults to <strong>5</strong>; range 1–12).</td></tr>
                     <tr><td>Include Image in SVG</td><td>Optionally embeds the reference image inside the exported SVG file.</td></tr>
                 </table>
 
@@ -334,7 +334,7 @@
                 <table>
                     <tr><th>Tool</th><th>What it does</th></tr>
                     <tr><td>Select Tool</td><td>Selects existing traces for editing, repositioning, or deletion.</td></tr>
-                    <tr><td>Pen Tool</td><td>The primary digitizing tool — manually trace fracture segments over the reference image, following each fracture as faithfully as possible.</td></tr>
+                    <tr><td>Pen Tool</td><td>The primary digitizing tool — manually trace fracture segments over the reference image, following each fracture as faithfully as possible. Left double-click, right-click, or press <kbd>Enter</kbd> to finish the active trace while staying in Pen Tool (see the <a href="trace-map.html">Trace Map Guide</a>).</td></tr>
                     <tr><td>Erase Tool</td><td>Removes unwanted traces or portions of existing digitized features.</td></tr>
                     <tr><td>Hand Tool</td><td>Pans across the workspace — useful for large outcrop images.</td></tr>
                     <tr><td>Crop Tool</td><td>Crops the reference image to the region of interest, improving mapping efficiency.</td></tr>
@@ -373,6 +373,19 @@
                     </div>
                     <span class="ph-caption"><strong>Figure 2.6</strong> — Scale Calibration interface showing the function of the different tabs used to scale the digitized traces.</span>
                 </figure>
+                <p>
+                    In <strong>Image Scale Calibration</strong> (<code>core/scale.py</code>), uploading a photograph
+                    opens a zoomable full-resolution canvas so you can inspect small or distant scale bars closely
+                    before clicking the two reference endpoints <strong>P1</strong> and <strong>P2</strong>:
+                </p>
+                <table>
+                    <tr><th>Control / Action</th><th>Behaviour</th></tr>
+                    <tr><td>Mouse wheel</td><td>Smoothly zooms in and out anchored on the cursor position.</td></tr>
+                    <tr><td>Toolbar <strong>−</strong> / <strong>+</strong> / <strong>Fit</strong> &amp; zoom badge</td><td>Steps zoom out or in, displays the current zoom percentage, or resets the photograph to fit the canvas.</td></tr>
+                    <tr><td>Keyboard <kbd>+</kbd>/<kbd>=</kbd>, <kbd>-</kbd>/<kbd>_</kbd>, <kbd>0</kbd></td><td>Zoom in, zoom out, and reset to fit (ignored while typing in the length box).</td></tr>
+                    <tr><td>Panning</td><td>Click-and-drag when zoomed in, toggle the toolbar <strong>Pan</strong> button, middle-mouse drag, or hold <kbd>Space</kbd> and drag.</td></tr>
+                    <tr><td>Endpoint placement &amp; undo</td><td>Left-click places <strong>P1</strong> and <strong>P2</strong> in exact full-resolution image-pixel coordinates with centre-pinpoint markers that stay locked across zoom, pan, and resizing; right-click removes the last placed point.</td></tr>
+                </table>
                 <p>
                     For SVG‑sourced data, raw digitizer coordinates (in pixel units) are rescaled into real‑world
                     units by a single isotropic factor, taken from the calibration's units‑per‑pixel value where one

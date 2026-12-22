@@ -43,7 +43,7 @@
                     is to render an equal-area, strike-frequency rose diagram of the fracture population currently
                     loaded into the workspace, with each angular petal coloured according to the resolved stress
                     attribute selected elsewhere in the application (slip tendency, dilation tendency, fracture
-                    susceptibility, or a four-tier critical-fracture-state classification).
+                    susceptibility, or a categorical critical-fracture-state classification).
                 </p>
                 <p>
                     Unlike the Static Analyzer's Rose Plot tab, which characterises fracture-network geometry alone
@@ -181,7 +181,7 @@
                     metric is currently selected for petal colouring.
                 </p>
                 <p>
-                    For each of the four states — Stable, Near Critical, Critical, Unstable, colour-coded to
+                    For each of the five states — Stable, Near Critical, Critical, Unstable, Non-compressive, colour-coded to
                     match the palette used elsewhere in the app — the table reports:
                 </p>
                 <ul>
@@ -346,9 +346,9 @@
                     <tr><td>Slip tendency</td><td>Yes (default)</td><td><code>SlipTendencyNorm</code></td><td>Normalized slip tendency Tₛ</td></tr>
                     <tr><td>Slip tendency</td><td>No</td><td><code>SlipTendency</code></td><td>Slip tendency Tₛ</td></tr>
                     <tr><td>Dilation tendency</td><td>n/a</td><td><code>DilationTendency</code></td><td>Dilation tendency Td</td></tr>
-                    <tr><td>Fracture susceptibility</td><td>Yes</td><td><code>FractureSusceptibilityNorm</code></td><td>Normalized fracture susceptibility (inverted — 1 = least stable; see <a href="#5.5">Section 5.5</a>)</td></tr>
+                    <tr><td>Fracture susceptibility</td><td>Yes</td><td><code>FractureSusceptibilityNorm</code></td><td>Susceptibility (relative to loaded planes, 1 = smallest margin; see <a href="#5.5">Section 5.5</a>)</td></tr>
                     <tr><td>Fracture susceptibility</td><td>No</td><td><code>FractureSusceptibility</code></td><td>Fracture susceptibility Sf, MPa</td></tr>
-                    <tr><td>Critical fractures</td><td>n/a</td><td><code>CriticalStateValue</code></td><td>Critical fracture state: 0=Stable, 1=Near Critical, 2=Critical, 3=Unstable</td></tr>
+                    <tr><td>Critical fractures</td><td>n/a</td><td><code>CriticalStateValue</code></td><td>Critical fracture state: 0=Stable, 1=Near Critical, 2=Critical, 3=Unstable, 4=Non-compressive</td></tr>
                 </tbody></table>
 
                 <h3 id="4.7">4.7 Reset to Defaults</h3>
@@ -424,16 +424,11 @@
 
                 <h3 id="5.4">5.4 Colour-Mapped Attribute Aggregation</h3>
                 <p>
-                    Each petal's fill colour represents the mean value of the selected mechanical attribute A (one
-                    of Tₛ <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>, Td
-                    <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>, Sf
-                    <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>, or the four-tier
-                    critical-fracture-state value) among all segments falling in that bin:
+                    Each petal uses the mean of finite values for continuous attributes. For Critical fractures the colour represents the most frequent shear state in that orientation bin.
                 </p>
                 <div class="formula-block">Ā_k = nanmean{ A_i : e_k ≤ φ_i &lt; e_(k+1) }</div>
                 <p>
-                    If a bin contains no segments, Ā_k defaults to 0.0 rather than NaN, which prevents matplotlib
-                    colour-mapping errors for empty angular sectors. The colour scale and normalisation strategy
+                    Bins without finite attribute values receive no fill colour. The colour scale and normalisation strategy
                     applied to Ā_k are delegated to <code>self.attribute_colormap_and_norm()</code>, the same
                     routine used by the Map and Mohr tabs, ensuring colour consistency across the whole Dynamic
                     Analyzer workspace (see <a href="#5.5">Section 5.5</a>).
@@ -452,8 +447,8 @@
                     because a lower S_f means a smaller remaining pore-pressure margin; on this tab that means a
                     petal at the top of the [0, 1] colour domain contains the <em>least</em> stable fractures, and
                     the scale is relative to the loaded dataset rather than to a failure threshold. The
-                    CriticalStateValue attribute instead uses a discrete four-colour colormap/norm banding its
-                    integer codes 0–3 (Stable, Near Critical, Critical, Unstable), guaranteeing that each
+                    CriticalStateValue attribute instead uses a discrete five-colour colormap/norm banding its
+                    integer codes 0–4 (Stable, Near Critical, Critical, Unstable, Non-compressive), guaranteeing that each
                     state maps unambiguously to its own flat colour swatch rather than a continuous gradient, and
                     the colour bar in this special case is manually re-ticked to read "Stable" / "Near Critical" /
                     "Critical" / "Unstable" instead of numeric values. Because each petal's colour value Ā_k is a
@@ -698,10 +693,10 @@ color_values = np.array(color_values)</code></pre>
                 <p>
                     The colour bar is a standard matplotlib Colorbar object bound to the ScalarMappable created
                     from the resolved colormap and norm. For the CriticalStateValue metric, its ticks are
-                    explicitly overridden to the four labelled positions [0, 1, 2, 3] with text labels "Stable",
-                    "Near Critical", "Critical", and "Unstable" rather than a numeric scale, which is essential
+                    explicitly overridden to the five labelled positions [0, 1, 2, 3, 4] with text labels "Stable",
+                    "Near Critical", "Critical", "Unstable", and "Non-compressive", which is essential
                     because the underlying discrete norm would otherwise present as a continuous-looking gradient
-                    despite representing a fixed four-state classification.
+                    despite representing a categorical classification.
                 </p>
 
                 <h3 id="9.5">9.5 Title</h3>
@@ -884,7 +879,7 @@ color_values = np.array(color_values)</code></pre>
                     <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>. Colouring the rose by
                     susceptibility allows an analyst to
                     rank strike sets by their overall geomechanical risk in a single view, complementing the
-                    four-tier Critical fractures classification with a continuous gradation useful for
+                    categorical Critical fractures classification with a continuous gradation useful for
                     sensitivity or what-if stress-scenario comparisons.
                 </p>
 
@@ -1001,7 +996,7 @@ color_values = np.array(color_values)</code></pre>
                     value of the selected stress-tendency metric — slip tendency
                     <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>, dilation tendency
                     <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>, fracture susceptibility
-                    <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>, or the four-tier
+                    <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>, or the modal
                     critical-state code — for σ₁/σ₂/σ₃ = … MPa,
                     P_f = … MPa, C₀ = … MPa and μ = …
                     <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>. Implemented in NumPy

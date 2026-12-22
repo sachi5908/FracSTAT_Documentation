@@ -279,7 +279,7 @@
                     <tr><td>Slip tendency</td><td>SlipTendencyNorm</td><td>SlipTendency</td><td>Tₛ = τ / σₙ</td></tr>
                     <tr><td>Dilation tendency</td><td>— (always shown raw)</td><td>DilationTendency</td><td>T_d = (σ₁ − σₙ) / (σ₁ − σ₃)</td></tr>
                     <tr><td>Fracture susceptibility</td><td>FractureSusceptibilityNorm</td><td>FractureSusceptibility</td><td>S_f = σₙ − P_f − (τ − C₀) / μ</td></tr>
-                    <tr><td>Critical fractures</td><td>CriticalStateValue (four-tier)</td><td>—</td><td>0 = Stable, 1 = Near Critical, 2 = Critical, 3 = Unstable, banded from threshold_ratio = [(τ − C₀) / (σₙ − P_f)] / μ at 50%/75%/100%</td></tr>
+                    <tr><td>Critical fractures</td><td>CriticalStateValue</td><td>—</td><td>0 = Stable, 1 = Near Critical, 2 = Critical, 3 = Unstable, 4 = Non-compressive. Shear bands use Fsi at 0.50, 0.75 and 1.00</td></tr>
                 </tbody></table>
 
                 <h4 id="5.1.1">5.1.1 Definition of Terms</h4>
@@ -293,7 +293,7 @@
                     <li><strong>Tₛ (Slip Tendency)</strong> — the ratio of resolved shear to normal stress; a plane slips when Tₛ approaches or exceeds μ <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>.</li>
                     <li><strong>T_d (Dilation Tendency)</strong> — the propensity of a fracture to open (dilate) under the current stress state, normalized between the two principal stress extremes <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>.</li>
                     <li><strong>S_f (Fracture Susceptibility)</strong> — a Mohr-Coulomb failure-margin proxy combining effective normal stress and cohesion-corrected shear stress; lower (more negative) values indicate closer proximity to shear failure, and the value is read most naturally as a tolerable pore-pressure increase <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>.</li>
-                    <li><strong>threshold_ratio (Critical Fractures)</strong> — the friction coefficient required to resist the resolved shear stress, expressed as a fraction of the entered friction coefficient μ; see <code>core.calculator.critical_factor_and_state()</code>.</li>
+                    <li><strong>Shear state (Critical Fractures)</strong> uses the compressive-contact failure index Fsi and flags non-compressive contact separately.</li>
                 </ul>
 
                 <h4 id="5.1.2">5.1.2 Normalization</h4>
@@ -312,7 +312,7 @@
                     theoretical). Where every fracture shares one S_f value the column collapses to 0.0 rather than
                     dividing by a zero range. Dilation Tendency is dimensionless by construction and
                     is never further normalized; Critical Fractures is likewise never rescaled, since its four
-                    tiers are already fixed integer codes (0–3) rather than a continuous quantity.
+                    tiers are already fixed integer codes (0–4) rather than a continuous quantity.
                 </p>
 
                 <!-- dynamic-visual:map-dilation:start -->
@@ -337,7 +337,7 @@
                 <ul>
                     <li>Columns ending in "Norm", plus <code>DilationTendency</code>, use a fixed <code>Normalize(vmin=0, vmax=1)</code>.</li>
                     <li>All other (raw, unnormalized) columns use the empirical minimum and maximum of the finite values present in the current dataset. If the data is degenerate (min ≈ max), a symmetric padding of 5% of the magnitude (or 1.0 if the value is exactly zero) is applied so the colour scale remains well-defined.</li>
-                    <li><code>CriticalStateValue</code> is treated specially: rather than a continuous colormap, a discrete four-colour colormap/norm is used so that the integer codes 0–3 (Stable, Near Critical, Critical, Unstable) are rendered as crisp, discrete bands rather than a misleading continuous gradient. The colour bar in this mode is relabelled with the ticks "Stable", "Near Critical", "Critical", and "Unstable" instead of numeric values. (The older binary <code>CriticalStressValue</code> column still exists in the results table for backward compatibility, but the Critical Fractures display mode no longer uses it.)</li>
+                    <li><code>CriticalStateValue</code> is treated specially: rather than a continuous colormap, a discrete five-colour colormap/norm is used so that the integer codes 0–4 (Stable, Near Critical, Critical, Unstable, Non-compressive) are rendered as crisp, discrete bands rather than a misleading continuous gradient. The colour bar in this mode is relabelled with the ticks "Stable", "Near Critical", "Critical", "Unstable", and "Non-compressive" instead of numeric values. (The older binary <code>CriticalStressValue</code> column still exists in the results table for backward compatibility, but the Critical Fractures display mode no longer uses it.)</li>
                 </ul>
 
                 <h3 id="5.3">5.3 Cartesian Coordinate Scaling</h3>
@@ -601,15 +601,7 @@
 
                 <h3 id="8.2">8.2 Critical-Fracture Classification Display</h3>
                 <p>
-                    The Critical Fractures mode is a four-class statistical summary rather than a continuous field:
-                    each segment's <code>threshold_ratio</code> — the friction demand required to resist its
-                    resolved shear stress, expressed as a fraction of the entered friction coefficient μ — is
-                    banded into Stable (0–50%), Near Critical (50–75%), Critical (75–100%), or Unstable (&gt;100%),
-                    via <code>core.calculator.critical_factor_and_state()</code>. The Map Tab renders this
-                    classification with a discrete four-colour palette and boundary-normalized colour mapping
-                    (<a href="#5.2">Section 5.2</a>) so that the discrete nature of the result is never
-                    misrepresented as a continuous gradient — a common source of misinterpretation in geomechanical
-                    figures.
+                    The Critical Fractures mode uses Fsi = τ / (C₀ + μσₙ′) and a discrete colour scale. Stable (Fsi &lt; 0.50), Near Critical (0.50 ≤ Fsi &lt; 0.75), Critical (0.75 ≤ Fsi &lt; 1), and Unstable (Fsi ≥ 1). These are display thresholds for planes in compressive contact. At σₙ′ ≤ 0 the state is Non-compressive and Fsi is undefined.
                 </p>
 
                 <!-- dynamic-visual:map-critical:start -->
@@ -650,7 +642,7 @@
                 <p><em>(Note: The exact fractional coordinates shown above reflect the Cartesian/SVG rendering mode. The Orientation Wheel and Geographic rendering modes utilize slightly adjusted docking rectangles to safely accommodate their unique radial and geographic axis labels.)</em></p>
                 <p>
                     For Critical Fractures colouring, the colour bar's tick marks are overridden to display the
-                    text labels "Stable", "Near Critical", "Critical", and "Unstable" at positions 0–3, in place of
+                    text labels "Stable", "Near Critical", "Critical", "Unstable", and "Non-compressive" at positions 0–4, in place of
                     numeric tick values.
                 </p>
 
@@ -820,7 +812,7 @@
                 <ol class="step-list">
                     <li>Load a Global-CMT-style Excel file with Lat, Lon, FP1 Strike/Dip/Slip (and optionally FP2) columns.</li>
                     <li>The Map Tab automatically renders a geographic scatter map; enter a candidate regional stress tensor and click Calculate.</li>
-                    <li>Set Map Display to "Critical fractures" to immediately identify which historical earthquakes are kinematically consistent with reactivation under the candidate stress field, ranked into four bands — Stable, Near Critical, Critical, and Unstable — rather than a simple yes/no split.</li>
+                    <li>Set Map Display to "Critical fractures" to immediately identify which historical earthquakes are kinematically consistent with reactivation under the candidate stress field, using four shear bands and a separate Non-compressive state.</li>
                     <li>Click an event marker to open its beachball diagram inset and inspect the Rake Misfit reported in the pole-inspector text panel alongside the resolved shear along the slip vector and the predicted rake (the same panel is shared by the Map, Mohr and Stereonet tabs; the misfit is labelled "consistent" at ≤ 30°). It quantifies how well the entered stress tensor explains that earthquake's observed slip direction.</li>
                 </ol>
 
@@ -862,7 +854,7 @@
 
                 <h4 id="13.4">13.4 Critical Fracture Maps</h4>
                 <p>
-                    The four-tier Stable / Near Critical / Critical / Unstable classification provides a
+                    The categorical Stable / Near Critical / Critical / Unstable classification provides a
                     decision-oriented summary suitable for risk communication to non-specialist stakeholders: it
                     answers the question "how close is this structure to the failure threshold under the assumed
                     stress state?" with graded urgency, rather than collapsing that answer to a single yes/no split.
@@ -974,7 +966,7 @@
                     stress-tendency metric — slip tendency
                     <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>, dilation tendency
                     <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>, fracture susceptibility
-                    <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>, or the four-tier
+                    <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>, or the categorical
                     critical-state code — for σ₁/σ₂/σ₃ = … MPa,
                     P_f = … MPa, C₀ = … MPa and μ = …
                     <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>. Where a heatmap or contour

@@ -797,11 +797,14 @@ return float(angles[widest + 1]), float(angles[widest])</code></pre>
                 <h3 id="7.3">7.3 Save Image</h3>
                 <p>
                     The "Save Image" toolbar button calls the shared <code>save_plot_image()</code> helper
-                    (implemented once in the parent <code>StaticAnalyzerApp</code> and reused by every tab), which
-                    writes the current Figure to a timestamped PNG file inside a per‑project
-                    "FracSTAT_plot_exports" folder at the export DPI configured in the application Settings page
-                    (default 300&nbsp;dpi), using <code>bbox_inches='tight'</code> so that any externally positioned
-                    legend or annotation is not clipped from the saved image.
+                    (implemented once in the parent <code>StaticAnalyzerApp</code> and backed by
+                    <code>save_figure_tight()</code> and <code>collect_export_extra_artists()</code> in
+                    <code>ui_common/plot_text.py</code>), which writes the current Figure to a timestamped PNG file
+                    inside a per‑project "FracSTAT_plot_exports" folder at the export DPI configured in the
+                    application Settings page (default 300&nbsp;dpi). Every visible legend, annotation, or overlay —
+                    including <code>in_layout=False</code> elements dragged outside the plot axes in Move Elements
+                    mode — is explicitly collected into <code>bbox_extra_artists</code> with
+                    <code>bbox_inches="tight"</code> so nothing positioned outside the plot area is clipped.
                 </p>
 
                 <!-- ================================================= -->

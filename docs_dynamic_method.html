@@ -146,13 +146,13 @@
 
                 <h3 id="4.2">4.2 Profile Scaling and Strike Correction</h3>
                 <p>
-                    Raw SVG coordinates exist only in arbitrary digitiser pixel units. FracSTAT rescales the full
-                    coordinate extent of the loaded trace map onto the physical Profile Width and Profile Length
-                    supplied by the user, in metres, so that every plotted X/Y coordinate and every reported segment
-                    length is expressed in the currently selected display unit rather than in raw pixels. Because
-                    the horizontal and vertical scale factors are computed independently from the profile width and
-                    length respectively, non-square profiles (where width and length differ) are still handled
-                    correctly — the rescaling is not assumed to be uniform in both directions.
+                    Raw SVG coordinates exist only in arbitrary digitiser pixel units. FracSTAT rescales the trace
+                    map isotropically into real-world units — using the exact <code>units_per_px</code> factor from
+                    Scale Calibration whenever available, and otherwise fitting the trace bounding box inside the
+                    declared Profile Width and Profile Length with a single uniform factor
+                    <code>min(W / Δx, L / Δy)</code> so that fracture strikes and relative lengths are never sheared
+                    on non-square profiles. All plotted X/Y coordinates and reported segment lengths are then
+                    expressed in the currently selected display unit rather than in raw pixels.
                 </p>
                 <p>
                     Segment strike, as measured directly from the SVG geometry, is referenced to the image's own Y
@@ -184,7 +184,7 @@
                 <p>
                     With the normal n defined above, FracSTAT projects each of the three principal stresses onto n
                     and recombines them into the resolved normal and shear stress
-                    <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>. In the default Andersonian mode
+                    <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>. In the default Andersonian strike-slip regime
                     (σ₁ and σ₃ horizontal, σ₂ vertical) <a class="cite" href="#ref-anderson1951">(Anderson, 1951)</a>,
                     the three direction cosines are:
                 </p>
@@ -207,31 +207,10 @@ c₃ = n · σ̂₃   (horizontal component, perpendicular to σ₁)</div>
                     reported value by hand.
                 </div>
                 <p>
-                    This is implemented as <code>stress_on_plane_3d()</code> in <code>core/models.py</code>. When a
-                    fully orthogonal (non-Andersonian) stress frame is supplied instead — i.e. σ₁ trend/plunge and
-                    σ₃ trend/plunge are entered directly rather than just a σ₁ azimuth — the same σₙ/τ formulas are
-                    used, but c₁, c₂, c₃ become the normal's dot products with three independently oriented unit
-                    axes rather than being tied to the horizontal‑σ₁/σ₃, vertical‑σ₂ assumption; this variant is
-                    <code>stress_on_plane_3d_general()</code>.
+                    General 3D uses the σ₁ trend and plunge and the σ₃ trend. The solver can infer σ₃ plunge when σ₁ plunges. For horizontal σ₁, enter σ₃ plunge explicitly (90° for a vertical σ₃ in a thrust regime). Two explicitly specified axes must be perpendicular.
                 </p>
                 <div class="note-box">
-                    <strong>Which principal stress is vertical is an explicit parameter, not a hidden assumption.</strong>
-                    <code>stress_on_plane_3d()</code> and the helper that builds the axes,
-                    <code>andersonian_principal_axes()</code>, both take a <code>vertical_axis</code> argument
-                    selecting the Andersonian regime <a class="cite" href="#ref-anderson1951">(Anderson, 1951)</a>:
-                    <code>"sigma1"</code> for normal faulting (S<sub>v</sub> = σ₁), <code>"sigma2"</code> for
-                    strike-slip (S<sub>v</sub> = σ₂), <code>"sigma3"</code> for reverse/thrust
-                    (S<sub>v</sub> = σ₃). The default is <code>"sigma2"</code>, which is exactly what the Dynamic
-                    Analyzer's <em>Andersonian Model (Simplified)</em> mode documents and what the c₂ = n_z
-                    identification above relies on — so in that mode σ₂ is the vertical axis and the remaining
-                    horizontal axis lies 90° clockwise from the σ₁ azimuth. The parameter exists because the
-                    <strong>Uncertainty Analyzer resolves stress on the opposite default convention</strong>
-                    (S<sub>v</sub> = σ₃; see its <code>_remap_for_regime</code> helper, which permutes the
-                    calculator's σ₁/σ₂/σ₃ <em>inputs</em> per regime). The two subsystems therefore answer different
-                    questions unless the same regime is selected in both, and slip tendency computed under the wrong
-                    regime can differ by more than a factor of two. For any regime other than strike-slip, either
-                    pass <code>vertical_axis</code> explicitly or supply a fully orthogonal frame and use
-                    <code>stress_on_plane_3d_general()</code>.
+                    The shared Andersonian setting assigns the vertical stress to σ₁ for normal faulting, σ₂ for strike-slip, or σ₃ for reverse/thrust faulting. SHmax azimuth sets the maximum horizontal compression direction. Dynamic and Uncertainty start new projects in strike-slip on a total-stress Ts basis.
                 </div>
 
                 <!-- dynamic-visual:method-stress-reference:start -->
@@ -253,7 +232,7 @@ c₃ = n · σ̂₃   (horizontal component, perpendicular to σ₁)</div>
                 </p>
                 <table>
                     <tbody><tr><th>Symbol</th><th>Name</th><th>Formula</th></tr>
-                    <tr><td>T<sub>s</sub></td><td>Slip tendency</td><td>T<sub>s</sub> = τ / σₙ <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a></td></tr>
+                    <tr><td>T<sub>s</sub></td><td>Slip tendency</td><td>T<sub>s</sub> = τ / σₙ on the total basis, or τ / (σₙ − Pᶠ) for positive effective normal stress <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a></td></tr>
                     <tr><td>T<sub>d</sub></td><td>Dilation tendency</td><td>T<sub>d</sub> = (σ₁ − σₙ) / (σ₁ − σ₃) <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a></td></tr>
                     <tr><td>S<sub>f</sub></td><td>Susceptibility / fracture stability margin</td><td>S<sub>f</sub> = σₙ − Pᶠ − (τ − C₀) / μ <a class="cite" href="#ref-mildren2002">(Mildren et al., 2002;</a> <a class="cite" href="#ref-streit2004">Streit and Hillis, 2004)</a></td></tr>
                     <tr><td>CSF</td><td>Critical stress flag</td><td>True where τ ≥ μ(σₙ − Pᶠ) + C₀ <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a></td></tr>
@@ -277,8 +256,9 @@ c₃ = n · σ̂₃   (horizontal component, perpendicular to σ₁)</div>
                     σₙ′ = σₙ − Pᶠ, that reading is explicit: a large positive value means a large pressure margin,
                     S<sub>f</sub> = 0 means the plane is already critically stressed, and a negative value means it
                     sits beyond the envelope. Because the quantity <em>is</em> a pore-pressure increment, the
-                    pore-pressure term is always subtracted in S<sub>f</sub> — unlike T<sub>s</sub> and
-                    T<sub>d</sub>, which are reported on total σₙ.
+                    pore-pressure term is always subtracted in S<sub>f</sub> — unlike T<sub>s</sub>, which follows
+                    the selected total or effective slip-tendency basis, and T<sub>d</sub>, which is invariant to
+                    subtracting a uniform pore pressure from σ₁, σ₃, and σₙ.
                 </p>
                 <p>
                     <code>core/calculator.py</code> actually computes a second susceptibility value alongside
@@ -307,10 +287,7 @@ Sf,norm = 1 − ( Sf − min Sf ) / ( max Sf − min Sf )</div>
                     Normalising by <code>df["SlipTendency"].max()</code> instead — the maximum among the loaded
                     fractures — only agrees by coincidence, when the loaded set happens to contain a plane at or near
                     the optimal orientation; otherwise every normalised value is inflated by the ratio of the two
-                    maxima. Where σ₃ ≤ 0 (tensile or effective-stress states whose Mohr circle reaches the origin)
-                    the radicand is floored proportionately to the stress magnitude, at 10⁻⁶·max(σ₁², 1), rather than
-                    at an absolute constant, so T<sub>s,max</sub> stays finite without collapsing every normalised
-                    value toward zero.
+                    maxima. On an effective Ts basis the calculation uses σ₁ − Pᶠ, σ₃ − Pᶠ, and σₙ − Pᶠ. If the minimum principal stress on the selected basis is zero or negative, there is no finite theoretical maximum and normalized Ts is undefined.
                 </div>
                 <div class="note-box">
                     <strong>S<sub>f,norm</sub> is deliberately inverted.</strong> Because a <em>smaller</em>
@@ -452,17 +429,14 @@ text.configure(state="disabled")</code></pre>
                     the Dynamic Analyzer is reported — it records the conventions this tab documents:</p>
                     <p>Fracture-plane poles were constructed from strike and dip in an (East, North, Up) basis
                     <a class="cite" href="#ref-ragan2009">(Ragan, 2009)</a>, with strike corrected to true north by the
-                    stated image Y-axis azimuth. Normal and shear stress were resolved on each pole by full
+                    stated image Y-axis azimuth. A supplied dip azimuth determines right-hand-rule strike for orientation rows. For inclined mapped traces, supply DipDirection by ID or Trace, or explicitly select the right-of-digitising convention. Normal and shear stress were resolved on each pole by full
                     three-dimensional transformation of the principal-stress tensor
                     <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>, so both components depend on dip
                     and on all three principal magnitudes. State which principal stress was taken as vertical: the
                     Andersonian regime is an explicit parameter <a class="cite" href="#ref-anderson1951">(Anderson,
-                    1951)</a> and defaults to S<sub>v</sub> = σ₂ (strike-slip) here, whereas the
-                    Uncertainty Analyzer defaults to S<sub>v</sub> = σ₃; slip tendency computed under the
-                    wrong regime can differ by more than a factor of two. Report σ₁, σ₂,
-                    σ₃, the σ₁ azimuth, P<sub>f</sub>, C₀ and μ in the working stress
-                    unit. Tendency metrics follow the standard definitions: slip tendency T<sub>s</sub> = τ/σₙ
-                    <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>, dilation tendency
+                    1951)</a>. The default is strike-slip. Report the selected regime, Ts basis, σ₁, σ₂, σ₃, SHmax azimuth, P<sub>f</sub>, C₀ and μ in the working stress
+                    unit. Slip tendency uses normal stress on the selected basis
+                    <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>. Report dilation tendency
                     <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>, and the fracture stability
                     margin S<sub>f</sub>, read as the additional pore-pressure increase a plane can sustain before the
                     effective-stress Coulomb envelope is reached

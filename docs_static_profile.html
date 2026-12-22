@@ -751,9 +751,11 @@ def _graphs_trace_tips(df):
                 <h3 id="10.4">10.4 Save Image Export</h3>
                 <p>
                     The Save Image button exports the full two-panel Figure — map and output plot together, with
-                    legends, titles, and any manual layout adjustments included — as a PNG raster at the
-                    application-wide configured export resolution (Settings page "Plot export DPI", default
-                    300&nbsp;dpi). The exported filename is automatically constructed from the current project
+                    legends, titles, and any manual layout adjustments (including elements moved outside the plot
+                    axes, preserved via <code>save_figure_tight()</code> and
+                    <code>collect_export_extra_artists()</code> in <code>ui_common/plot_text.py</code>) — as a PNG
+                    raster at the application-wide configured export resolution (Settings page "Plot export DPI",
+                    default 300&nbsp;dpi). The exported filename is automatically constructed from the current project
                     name, a fixed "static_graphs" tag, and a timestamp, and is written into the project's
                     <code>FracSTAT_plot_exports</code> subfolder.
                 </p>

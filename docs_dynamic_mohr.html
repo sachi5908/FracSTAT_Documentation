@@ -185,7 +185,7 @@
                     <tr><td>Slip tendency</td><td>Checkbox (exclusive)</td><td>Unchecked</td><td>Colours poles and the background tendency field by <code>SlipTendencyNorm</code> (normalized) or <code>SlipTendency</code> (raw), depending on the "Normalize color scale" checkbox in the Settings Tab's own Display Options (<a href="#4.5">Section 4.5</a>).</td></tr>
                     <tr><td>Dilation tendency</td><td>Checkbox (exclusive)</td><td>Unchecked</td><td>Colours by <code>DilationTendency</code>, always on a fixed 0–1 scale.</td></tr>
                     <tr><td>Fracture susceptibility</td><td>Checkbox (exclusive)</td><td>Unchecked</td><td>Colours by <code>FractureSusceptibility</code> (MPa).</td></tr>
-                    <tr><td>Critical fractures</td><td>Checkbox (exclusive)</td><td>Unchecked</td><td>Colours by <code>CriticalStateValue</code>, a four-tier classification (Stable / Near Critical / Critical / Unstable) matching the same bands used by the Rose and Map tabs and by <code>core.calculator.critical_factor_and_state()</code> — see <a href="#5.3">Section 5.3</a>. The colour bar uses a proper colormap/norm with the four state names as tick labels, not a plain two-colour palette.</td></tr>
+                    <tr><td>Critical fractures</td><td>Checkbox (exclusive)</td><td>Unchecked</td><td>Colours by <code>CriticalStateValue</code>, the Fsi classification and separate Non-compressive state matching the same bands used by the Rose and Map tabs and by <code>core.calculator.critical_factor_and_state()</code> — see <a href="#5.3">Section 5.3</a>. The colour bar uses a proper colormap/norm with the five state names as tick labels, not a plain two-colour palette.</td></tr>
                     <tr><td>Colour scale dropdown</td><td>Custom colour-swatch dropdown</td><td>Plasma</td><td>Selects the Matplotlib colormap (or the bundled MATLAB-style Parula) applied when any of the four metrics above is active. Ignored when no metric is checked ("no metric" / classic mode, see <a href="#6.4">Section 6.4</a>).</td></tr>
                 </tbody></table>
                 <p>
@@ -337,7 +337,7 @@ center = ½(σi + σj)          radius = ½(σi − σj)</div>
                 <div class="formula-block">
 Δτ = τ − (C0 + μ·σn′)</div>
                 <p>
-                    A segment is flagged <code>CriticalStress = True</code> when Δτ ≥ 0, i.e. the
+                    A segment is flagged <code>CriticalStress = True</code> when Δτ ≥ 0 and σₙ′ &gt; 0, i.e. the
                     resolved shear stress equals or exceeds the frictional strength available at that effective
                     normal stress — the fracture is predicted to be at or past the point of frictional sliding
                     under the entered stress state. <code>EnvelopeDistance</code> is defined as |Δτ|, used
@@ -351,18 +351,7 @@ center = ½(σi + σj)          radius = ½(σi − σj)</div>
                     so its meaning should be re-checked whenever the stress magnitudes change substantially.
                 </p>
                 <p>
-                    A separate, four-tier classification is also computed for every segment via
-                    <code>core.calculator.critical_factor_and_state()</code>: <code>CriticalFactor</code> is the
-                    friction coefficient required to resist the resolved shear stress,
-                    (τ − C0) / (σn′), and <code>threshold_ratio</code> expresses that demand
-                    as a fraction of the entered friction coefficient μ. The resulting <code>CriticalState</code>
-                    / <code>CriticalStateValue</code> bands this ratio into Stable (0–50%), Near Critical
-                    (50–75%), Critical (75–100%), or Unstable (&gt;100%). Unlike the binary
-                    <code>CriticalStress</code> flag above, this is not tied to the specific τ ≥ C0 +
-                    μ·σn′ envelope test; it instead measures how close each fracture's
-                    friction demand is to the failure threshold, and is the classification driving the Mohr Tab's
-                    "Critical fractures" colour metric (<a href="#4.1">Section 4.1</a>) as well as the equivalent
-                    metric in the Rose and Map tabs.
+                    Required friction is max(τ − C₀, 0) / σₙ′ for positive σₙ′. The “Critical fractures” metric classifies shear using Fsi = τ / (C₀ + μσₙ′). Stable (Fsi &lt; 0.50), Near Critical (0.50 ≤ Fsi &lt; 0.75), Critical (0.75 ≤ Fsi &lt; 1), and Unstable (Fsi ≥ 1). These are display thresholds for planes in compressive contact. At σₙ′ ≤ 0 the state is Non-compressive and Fsi is undefined.
                 </p>
 
                 <h3 id="5.4">5.4 Tendency and Susceptibility Metrics</h3>
@@ -375,14 +364,14 @@ center = ½(σi + σj)          radius = ½(σi − σj)</div>
                     follows <a class="cite" href="#ref-streit2004">Streit and Hillis (2004)</a>:
                 </p>
                 <div class="formula-block">
-Slip Tendency:               Ts = τ / σn
+Slip Tendency:               Ts = τ / σn (total basis) or τ / σn′ (positive effective basis)
 Normalized Ts:                Ts,norm = Ts / Ts,max,   Ts,max = (σ1 − σ3) / ( 2·√(σ1·σ3) )
 Dilation Tendency:            Td = (σ1 − σn) / (σ1 − σ3)
 Fracture Susceptibility:      Sf = σn − Pf − (τ − C0)/μ
 Normalized Sf:                Sf,norm = 1 − ( Sf − min Sf ) / ( max Sf − min Sf )
 Fracture Susceptibility (legacy):  Sf,legacy = σn − τ/μ</div>
                 <p>
-                    Ts,max is the theoretical maximum τ/σn achievable over every possible fracture
+                    The principal stresses in Ts,max use the selected total or effective basis. Normalized Ts is undefined if the minimum principal stress on that basis is zero or negative. Ts,max is the theoretical maximum τ/σn achievable over every possible fracture
                     orientation for the given stress tensor — a closed-form function of σ₁ and
                     σ₃ only, equal to the tangent from the origin to the outer Mohr circle — not
                     the maximum among only the loaded fractures. Dilation tendency ranges 0 (least likely to
@@ -467,7 +456,7 @@ n1 = sinφ·cosθ,  n2 = sinφ·sinθ,  n3 = cosφ
 
                 <h3 id="6.4">6.4 Classic (No-Metric) Colour Mode</h3>
                 <p>
-                    When none of the four colour-metric checkboxes is active, poles are drawn in three fixed groups
+                    When none of the four colour-metric checkboxes is active, poles in compressive contact are drawn in three shear groups; non-compressive planes have a separate purple X marker
                     rather than on a continuous colour scale, each with its own marker shape, size, and transparency
                     for maximum discriminability at a glance:
                 </p>
@@ -489,7 +478,7 @@ n1 = sinφ·cosθ,  n2 = sinφ·sinθ,  n3 = cosφ
                 <p>
                     When a metric checkbox is active, the workflow is: (1) build the continuous background field as
                     in <a href="#5.5">Section 5.5</a> and render it with <code>tricontourf</code> at 28 levels using the selected
-                    colormap and a <code>Normalize</code> (or, for the Critical fractures metric, the four-tier
+                    colormap and a <code>Normalize</code> (or, for the Critical fractures metric, the categorical
                     colormap/norm returned by <code>attribute_colormap_and_norm()</code>, matching the discrete
                     Stable/Near Critical/Critical/Unstable bands described in <a href="#5.3">Section 5.3</a>); (2) scatter every loaded fracture's (σn′, τ) point on top using the
                     user-configured pole shape, size, colour, and edge styling; (3) attach a horizontal colour bar
@@ -576,7 +565,9 @@ def _mohr_field(sigma1, sigma2, sigma3, pore_pressure, cohesion, friction, value
                     "Selected segment" row is appended whenever a segment is currently selected. The box's width is
                     computed from the longest label string and the height from the row count, both scaled by the
                     ratio of the current global font size to a 10-pt baseline, so the legend remains legible and
-                    proportionate when the workspace font size is changed in the header.
+                    proportionate when the workspace font size is changed in the header. Every primitive artist
+                    in the Symbols box is created with <code>clip_on=False</code> so the legend stays fully
+                    visible even when dragged outside the Mohr axes frame.
                 </p>
 
                 <h3 id="6.8">6.8 Hover Tooltip / Nearest-Point Lookup</h3>
@@ -684,11 +675,15 @@ def _mohr_field(sigma1, sigma2, sigma3, pore_pressure, cohesion, friction, value
                 <h3 id="9.3">9.3 Save Image</h3>
                 <p>
                     The toolbar's "Save Image" button calls the shared <code>SlipTendencyApp.save_plot_image()</code>
-                    routine, which writes the current figure to
+                    routine (backed by <code>save_stress_figure()</code> and <code>save_figure_tight()</code> in
+                    <code>ui_common/plot_text.py</code>), which writes the current figure to
                     <code>&lt;project&gt;/FracSTAT_plot_exports/&lt;project name&gt;/</code> as a PNG named from the
                     project, tab, active metric, colour scale, and a timestamp, at the DPI configured in Settings
-                    → Export DPI (default 300). The figure is saved with a tight bounding box so that
-                    out-of-axes elements such as the Symbols index box are not clipped.
+                    → Export DPI (default 300). <code>collect_export_extra_artists()</code> explicitly gathers
+                    all visible legends, annotations, and unclipped axes-fraction overlays (including
+                    <code>in_layout=False</code> elements) and passes them via <code>bbox_extra_artists</code>
+                    with <code>bbox_inches="tight"</code>, so a Symbols index box dragged outside the Mohr axes
+                    is always preserved without clipping.
                 </p>
 
                 <!-- ================================================= -->
@@ -708,12 +703,14 @@ def _mohr_field(sigma1, sigma2, sigma3, pore_pressure, cohesion, friction, value
                 <p>
                     When the workspace-wide "Move Elements" toggle (in the shared header) is active, a left-click
                     that lands inside the Symbols index box's current footprint begins a drag operation instead of a
-                    pan. Mouse motion updates the box's anchor position in axes-fraction coordinates (clamped to a
-                    generous but finite range so it cannot be dragged indefinitely off-screen), and only the index
-                    artists are removed and rebuilt on each motion event
-                    (<code>_redraw_mohr_symbol_index</code>) rather than re-running the full
+                    pan — even after the box has been positioned outside the Mohr axes frame
+                    (<code>event.inaxes is None</code>). Mouse motion updates the box's anchor position in
+                    axes-fraction coordinates (clamped to <code>x0 ∈ [−0.8, 1.8]</code> and
+                    <code>y_top ∈ [−0.4, 1.4]</code> so it can sit freely above, below, or beside the diagram
+                    without disappearing off-screen), and only the index artists are removed and rebuilt on each
+                    motion event (<code>_redraw_mohr_symbol_index</code>) rather than re-running the full
                     <code>_draw_mohr()</code> pipeline, keeping the drag interaction smooth even on larger datasets.
-                    The chosen position persists across subsequent redraws.
+                    The chosen position persists across subsequent redraws and is preserved verbatim in exported PNGs.
                 </p>
 
                 <h3 id="10.3">10.3 Manual Plot Pixel Sizing</h3>
@@ -758,7 +755,7 @@ def _mohr_field(sigma1, sigma2, sigma3, pore_pressure, cohesion, friction, value
                 <h3 id="12.1">Example 12.1 — Identifying Critically Stressed Fractures for Reservoir Stimulation</h3>
                 <ol class="step-list">
                     <li>Load an SVG trace map or Excel orientation table of fractures via the workspace header, then enter the site's principal stresses, pore pressure, cohesion, and friction coefficient in the sidebar and press Calculate.</li>
-                    <li>Open the Mohr Tab and check the "Critical fractures" colour-metric checkbox to shade the diagram by the four-tier Stable/Near Critical/Critical/Unstable field.</li>
+                    <li>Open the Mohr Tab and check the "Critical fractures" colour-metric checkbox to shade the diagram by the Fsi-based contact and shear-state field.</li>
                     <li>Inspect the Closest to Envelope table to identify the specific fracture IDs already at or nearest to failure.</li>
                     <li>Click one of the listed critical fractures to inspect its resolved σn′, τ, Tₛ, and Δτ in the metric tiles, then use "Show in Map" to see its spatial location.</li>
                     <li>Re-run the calculation with a higher assumed pore pressure (e.g. simulating fluid injection) to observe how many additional fractures cross into the critical population, using the dry-envelope overlay to compare against the undrained case.</li>
@@ -834,7 +831,7 @@ def _mohr_field(sigma1, sigma2, sigma3, pore_pressure, cohesion, friction, value
                     <tbody><tr><th>Limitation</th><th>Description</th></tr>
                     <tr><td>Bounded background field resolution</td><td>The continuous background tendency field is sampled on a fixed 58×116 polar/azimuthal grid; it is a smooth visual guide to the full orientation space rather than an exhaustive enumeration, and very thin features of the failure surface could in principle be under-resolved at that grid density.</td></tr>
                     <tr><td>Coupled pixel size and DPI</td><td>Manual pixel sizing fixes the on-screen and exported figure resolution together; changing DPI in the application Settings page after fixing a pixel size changes the physical (inches) size of the exported PNG.</td></tr>
-                    <tr><td>Linear Coulomb envelope only</td><td>Failure is modelled by a single straight line τ = C₀ + μ·σn′. No curved, pressure-dependent, or bi-linear envelope is offered, and no tensile cut-off is applied at negative σn′, so predictions at very low or negative effective normal stress should be treated with caution <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>.</td></tr>
+                    <tr><td>Linear Coulomb envelope only</td><td>Failure is modelled by a single straight line τ = C₀ + μ·σn′. No curved, pressure-dependent, or bi-linear envelope is offered, and the separate Non-compressive class flags σn′ ≤ 0. Tensile strength and opening pressure are not modeled <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007)</a>.</td></tr>
                     <tr><td>Friction and cohesion are user constants</td><td>μ and C₀ are single values applied to every fracture. Real friction coefficients vary with lithology, roughness, mineral coating, and normal stress; laboratory values cluster near μ ≈ 0.6–0.85 but are not universal <a class="cite" href="#ref-byerlee1978">(Byerlee, 1978)</a>. No per-fracture or per-set assignment is supported.</td></tr>
                     <tr><td>Stress tensor is uniform and user-supplied</td><td>One homogeneous stress tensor is applied across the whole dataset, entered by hand rather than inverted from data. Results are entirely conditional on that stress model and carry no uncertainty; constraining an in-situ tensor requires independent borehole or focal-mechanism data <a class="cite" href="#ref-zoback2007">(Zoback, 2007)</a>.</td></tr>
                     <tr><td>Isotropic effective stress</td><td>Pore pressure is subtracted directly from each normal stress, i.e. a Biot coefficient of unity and isotropic poroelastic response. Anisotropic or fracture-compliance-dependent responses to pore-pressure change are not represented <a class="cite" href="#ref-healy2012">(Healy, 2012)</a>.</td></tr>
@@ -885,7 +882,7 @@ def _mohr_field(sigma1, sigma2, sigma3, pore_pressure, cohesion, friction, value
                     normalized slip tendency <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>,
                     dilation tendency <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>,
                     fracture susceptibility <a class="cite" href="#ref-streit2004">(Streit and Hillis, 2004)</a>, or
-                    the four-tier critical-state classification of <a href="#5.3">Section 5.3</a>, over a continuous
+                    the categorical critical-state classification of <a href="#5.3">Section 5.3</a>, over a continuous
                     background field evaluated on a 58×116 orientation mesh
                     (<a href="#5.5">Section 5.5</a>). Implemented in NumPy
                     <a class="cite" href="#ref-harris2020">(Harris et al., 2020)</a> and rendered with Matplotlib

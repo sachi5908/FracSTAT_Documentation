@@ -177,7 +177,7 @@
 
 <div class="tip-box">
     <strong>Important:</strong> Strike and Dip are mandatory. Per-fault Sigma 1/2/3, friction,
-    cohesion, pore pressure and SHmax values are optional overrides. When present, the loaded
+    cohesion, pore pressure and SHmax values are optional overrides. An optional DipDirection column sets the dip side and determines right-hand-rule strike. When present, the loaded
     fault's value replaces the global mean for a selected single-fault run, while the sidebar
     standard deviation and distribution law remain active.
 </div>
@@ -212,8 +212,8 @@
 <h3 id="4.1">4.1 Geomechanics — uncertainty inputs</h3>
 <table>
 <tbody><tr><th>Section</th><th>Inputs</th><th>Distribution choices</th><th>Notes</th></tr>
-<tr><td>Principal stresses</td><td>σ1, σ2, σ3 (MPa)</td><td>Normal, Truncated Normal, Gaussian, Lognormal, Gamma</td><td>σ1 &gt; σ2 &gt; σ3 and SD(σ1) ≥ SD(σ2) ≥ SD(σ3).</td></tr>
-<tr><td>Rock strength &amp; pressure</td><td>Friction, Cohesion, Pore Pressure</td><td>Same choices, plus Beta for friction</td><td>Friction is bounded [0,1]; cohesion and pore pressure are non-negative.</td></tr>
+<tr><td>Principal stresses</td><td>σ1, σ2, σ3 (MPa)</td><td>Normal, Truncated Normal, Gaussian, Lognormal, Gamma</td><td>Ordered positive means, σ1 &gt; σ2 &gt; σ3. Enter any feasible nonnegative SD for each stress.</td></tr>
+<tr><td>Rock strength &amp; pressure</td><td>Friction, Cohesion, Pore Pressure</td><td>Same choices, plus Beta for friction</td><td>Friction is bounded to [0,1]. A cohesion mean of 0 MPa fixes cohesion at exactly zero in every realization.</td></tr>
 <tr><td>Fault &amp; stress orientation</td><td>Strike, Dip, SHmax (deg)</td><td>Von Mises or Fisher 3D</td><td>Each orientation row has concentration parameter k; Fisher 3D couples Strike and Dip.</td></tr>
 </tbody></table>
 
@@ -231,18 +231,12 @@
 <p>
     The stress-regime selector provides <strong>Normal Faulting (Sv = σ1)</strong>,
     <strong>Strike-Slip (Sv = σ2)</strong>, and <strong>Reverse/Thrust (Sv = σ3)</strong>.
-    The selected regime controls which sampled principal stress is mapped to the vertical slot
-    used by the stability calculation. The displayed σ1 &gt; σ2 &gt; σ3 ordering remains unchanged.
+    New projects use strike-slip. The selected regime determines which principal stress is vertical, and is shared with the Dynamic Analyzer.
 </p>
 
 <h3 id="4.1.3">4.1.3 Effective-stress switch</h3>
 <p>
-    <strong>Use effective principal stresses</strong> controls whether pore pressure is subtracted
-    from the stress terms used by Ts, Td and Fsi. Changing the switch recalculates the active
-    and cached metrics without re-running the sampler. <strong>Sf is not affected by it</strong>: a
-    sustainable pore-pressure increase only exists under the effective-stress principle, so Sf — and the
-    failure flag derived from it — is always computed on σ′<sub>n</sub> = σ<sub>n</sub> − Pp
-    (<a href="#5.5">Section 5.5</a>).
+    New projects use total normal stress for Ts. <strong>Use effective principal stresses</strong> changes the denominator to σ<sub>n</sub> − Pp. Td is unchanged because the pore pressure cancels. Sf, Fsi and the failure flag always use effective normal stress (<a href="#5.5">Section 5.5</a>).
 </p>
 
 <h3 id="4.1.4">4.1.4 Plot appearance</h3>
@@ -416,8 +410,7 @@ Var[X] = σ² · [ 1 + (α·φ(α) − β·φ(β))/Z − ((φ(α) − φ(β))/Z)
     concentration around the mean.
 </p>
 <p>
-    Dip is bounded to 0–90° and is sampled from a bounded Truncated Normal distribution whose
-    standard deviation is derived from the concentration parameter. Alternatively,
+    In Von Mises mode, strike and directed dip have independent circular perturbations. Converting each draw to right-hand-rule strike and 0–90° dip reverses strike by 180° when crossing vertical or horizontal. A vertical reference can dip to either side and has a mean unsigned dip below 90° when there is dispersion. Alternatively,
     <strong>Fisher 3D</strong> couples Strike and Dip through a single spherical orientation
     distribution using Strike's concentration parameter
     <a class="cite" href="#ref-fisher1953">(Fisher, 1953)</a>.
@@ -427,11 +420,17 @@ Var[X] = σ² · [ 1 + (α·φ(α) − β·φ(β))/Z − ((φ(α) − φ(β))/Z)
     stress direction is an independent geomechanical measurement rather than a structural attribute.
 </p>
 
-<h3 id="5.4">5.4 Principal-stress ordering and regime remapping</h3>
+<h3 id="5.4">5.4 Principal-stress ordering (Conditional Rosenblatt transform) and regime remapping</h3>
 <p>
-    The sampler guarantees <strong>σ1 &gt; σ2 &gt; σ3</strong> by drawing σ3 directly and constructing
-    σ2 and σ1 from σ3 plus two non-negative stress gaps. The configured stress distributions are retained
-    while the gap construction prevents principal-stress crossing. The three regimes follow the
+    The sampler conditions the three independent marginal stress laws on <strong>σ1 &gt; σ2 &gt; σ3 &gt; 0</strong>
+    using a <strong>Conditional Rosenblatt transform</strong> (<code>_sample_ordered_principal_stresses</code>),
+    requiring no <code>SD(σ1) ≥ SD(σ2) ≥ SD(σ3)</code> ordering restriction. The middle-stress density is
+    weighted by the probabilities that σ1 exceeds it and σ3 falls below it, and the outer stresses are sampled
+    from their conditional tails. Each independent probability coordinate retains one draw per LHS stratum.
+    Conditioning can change the realised physical marginal moments and induce correlations. Validation and
+    exports record the sampling design (<code>stress_design</code>: <em>"Independent marginals conditioned on
+    S1 &gt; S2 &gt; S3 by a Rosenblatt transform"</em>) and the pre-conditioning order probability by fault
+    (<code>stress_order_probability_by_fault</code>). The three regimes follow the
     Andersonian classification, in which one principal stress is vertical because the free surface carries
     no shear traction <a class="cite" href="#ref-anderson1951">(Anderson, 1951)</a>; see also
     <a class="cite" href="#ref-zoback2007">Zoback (2007, ch. 1)</a> for the modern stress-state formulation.
@@ -448,7 +447,7 @@ Var[X] = σ² · [ 1 + (α·φ(α) − β·φ(β))/Z − ((φ(α) − φ(β))/Z)
     the other horizontal axis, its third onto the vertical — and does not infer a regime. Inside the
     calculator the argument names therefore denote <em>slots</em>, not the global maximum and minimum;
     only the reverse/thrust case preserves both identities. The displayed and exported ensemble always keeps
-    the sampled σ1 &gt; σ2 &gt; σ3 columns, and an unrecognised regime string falls back to reverse/thrust.
+    the sampled σ1 &gt; σ2 &gt; σ3 columns. Unrecognised regime settings raise a validation error.
     Because only <em>squared</em> direction cosines enter σn and τ, the permutation changes those scalars by
     exactly the intended amount and by nothing else; the regime attribute is recorded on
     <code>results.attrs["stress_regime"]</code> for reproducibility.
@@ -488,13 +487,13 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <tr><td>Slip Tendency (Ts)</td><td>Ts = τ / σ<sub>used</sub></td><td>Ratio of resolved shear to normal stress; a plane is expected to slip as Ts approaches μ <a class="cite" href="#ref-morris1996">(Morris et al., 1996)</a>.</td></tr>
 <tr><td>Dilation Tendency (Td)</td><td>Td = (σ1<sub>used</sub> − σ<sub>used</sub>) / (σ1<sub>used</sub> − σ3<sub>used</sub>)</td><td>Normalized tendency for extensional dilation/opening <a class="cite" href="#ref-ferrill2003">(Ferrill and Morris, 2003)</a>. Evaluated from the <em>unpermuted</em> sampled σ1 and σ3 (both reduced by Pp when the effective-stress switch is on), so it is a property of the stress state rather than of the calculator's slot assignment.</td></tr>
 <tr><td>Fracture Susceptibility (Sf)</td><td>Sf = σ′<sub>n</sub> − (τ − C0) / μ = (σ<sub>n</sub> − Pp) − (τ − C0) / μ</td><td>The <em>sustainable pore-pressure increase</em> before the fault reaches the Coulomb criterion, in MPa <a class="cite" href="#ref-mildren2002">(Mildren et al., 2002;</a> <a class="cite" href="#ref-streit2004">Streit and Hillis, 2004)</a>. Always on effective normal stress — see below.</td></tr>
-<tr><td>Coulomb Failure Index (Fsi)</td><td>Fsi = τ / (C0 + μσ<sub>used</sub>)</td><td>Fsi ≥ 1 indicates predicted shear failure on the linear Mohr–Coulomb envelope <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007, ch. 4)</a>.</td></tr>
+<tr><td>Coulomb Failure Index (Fsi)</td><td>Fsi = τ / (C0 + μ(σ<sub>n</sub> − Pp))</td><td>Fsi ≥ 1 indicates predicted shear failure on the linear Mohr–Coulomb envelope <a class="cite" href="#ref-jaeger2007">(Jaeger et al., 2007, ch. 4)</a>.</td></tr>
 </tbody></table>
 <p>
     Effective normal stress is σ′<sub>n</sub> = σ<sub>n</sub> − Pp, the Terzaghi effective-stress form
     <a class="cite" href="#ref-terzaghi1943">(Terzaghi, 1943)</a> as applied to faulting by
     <a class="cite" href="#ref-hubbert1959">Hubbert and Rubey (1959)</a>. The Effective-Stress switch determines
-    whether total or effective stress is used for Ts, Td and Fsi.
+    whether Ts uses total normal stress or effective normal stress. Fsi and Sf always use the effective value.
 </p>
 <div class="note-box">
     <strong>Sf is exempt from the switch.</strong> Sf answers "how much more pore pressure can this fault
@@ -559,7 +558,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
     linear in them <a class="cite" href="#ref-iman1988">(Iman and Helton, 1988;</a>
     <a class="cite" href="#ref-saltelli2008">Saltelli et al., 2008, ch. 1;</a>
     <a class="cite" href="#ref-marino2008">Marino et al., 2008, sec. 2)</a>. Neither
-    condition is guaranteed here: the ordered-gap construction of <a href="#5.4">Section 5.4</a> can draw σ1,
+    condition is guaranteed here: the order-conditioned sampling of <a href="#5.4">Section 5.4</a> can draw σ1,
     σ2 and σ3 with strong mutual correlation. The module therefore reports three diagnostics with every run —
     <strong>model R²</strong>, <strong>ΣSRC²</strong>, and the <strong>largest |r| between inputs</strong> —
     and adds a warning when |r| &gt; 0.1 and |ΣSRC² − R²| &gt; 0.05 (read the SRCs as conditional regression
@@ -612,7 +611,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <tbody><tr><th>Algorithm</th><th>Implementation / role</th></tr>
 <tr><td>LHS design generation</td><td><code>sampling_engine._standard_samples</code> uses SciPy's LatinHypercube design and a probit transform.</td></tr>
 <tr><td>Column alias resolution</td><td><code>_normalise_name</code>, <code>_COLUMN_ALIASES</code> and <code>prepare_faults</code> identify supported input fields.</td></tr>
-<tr><td>Ordered principal stresses</td><td><code>_sample_inputs</code> constructs σ3 plus non-negative gaps to guarantee σ1 &gt; σ2 &gt; σ3.</td></tr>
+<tr><td>Ordered principal stresses</td><td><code>_sample_ordered_principal_stresses</code> applies the Conditional Rosenblatt transform (conditional inverse-CDF ordering) to the three independent LHS coordinates.</td></tr>
 <tr><td>Distribution transforms</td><td><code>distributions.sample_scalar</code> maps sampled coordinates into physical values; <code>_truncated_normal_parent</code> solves for the parent (μ, σ) that gives a truncated normal the requested moments.</td></tr>
 <tr><td>Orientation sampling</td><td><code>_von_mises_degrees</code> and <code>_fisher_orientation</code> generate circular or coupled spherical perturbations.</td></tr>
 <tr><td>Stress-regime remap</td><td><code>_remap_for_regime</code> permutes only which sampled magnitude is passed into each slot of the stability calculator; the exported ensemble keeps σ1 &gt; σ2 &gt; σ3.</td></tr>
@@ -663,7 +662,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <p>
     Completed results are cached using the active fault-selection label. An existing All-Faults result
     can be filtered for an individual fault without redundant simulation. The effective-stress switch
-    recalculates Ts, Td, Sf, Fsi and the failure flag for active and cached results without sampling again.
+    updates cached Ts values without drawing the realizations again. The stress and strength design is shared across faults. The run seed and stable fault ID determine each fault’s orientation design.
 </p>
 
 <h3 id="7.6">7.6 Autosave</h3>
@@ -859,14 +858,14 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <h3 id="10.2">10.2 Layout editing mode</h3>
 <p>
     <strong>Move Layout Elements</strong> allows plot axes and legends to be click-dragged into custom
-    positions for publication-ready composite figures. Twinned axes belonging to one panel move together.
+    positions for publication-ready composite figures. Twinned axes belonging to one panel move together,
+    and exported PNGs automatically preserve legends and annotations moved outside the plot axes via
+    <code>save_figure_tight()</code> and <code>collect_export_extra_artists()</code>
+    (<code>ui_common/plot_text.py</code>).
 </p>
 <h3 id="10.3">10.3 Effective vs total stress</h3>
 <p>
-    This switch changes the physical basis of every Ts, Td and Fsi result across the workspace,
-    while allowing the same sampled realization set to be reused. Sf and the failure flag stay on effective
-    normal stress in either position (<a href="#5.5">Section 5.5</a>), so a comparison run isolates the effect
-    of the basis on the ratio metrics without changing the pore-pressure margin.
+    Changing this switch updates Ts on the same sampled planes (<a href="#5.5">Section 5.5</a>). Td is unchanged under isotropic pressure. Sf, Fsi and the failure flag retain the effective-stress failure criterion.
 </p>
 <h3 id="10.4">10.4 Stress-regime selection</h3>
 <p>
@@ -922,9 +921,9 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 
 <h3 id="12.3">12.3 Comparing total and effective stress</h3>
 <ol>
-    <li>Run with the Effective-Stress switch enabled and record the Fsi distribution.</li>
+    <li>Run with the effective-stress switch enabled and record the Ts distribution.</li>
     <li>Disable the switch. Cached results are recalculated without re-sampling.</li>
-    <li>Compare the two Fsi histograms to quantify the effect of pore-pressure assumptions on predicted failure probability.</li>
+    <li>Compare the two Ts distributions to quantify the effect of using total or effective normal stress in the denominator.</li>
 </ol>
 
 <h2 id="interpretation">13. Geological Interpretation</h2>
@@ -991,7 +990,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
 <tr><td>Shared Monte Carlo code path</td><td><code>uncertainty_lhs_tab.py</code> and <code>uncertainty_montecarlo_tab.py</code> both delegate to <code>UncertaintySamplingTab.build</code>; only the sampling method differs.</td></tr>
 <tr><td>Standard-normal intermediate representation</td><td>Both methods use a common standard-normal coordinate representation before input-specific transforms.</td></tr>
 <tr><td>Reproducibility metadata</td><td>Exports record method, requested/actual sample counts, seed, effective distributions, analysis options, source hash and package versions (Python, NumPy <a class="cite" href="#ref-harris2020">(Harris et al., 2020)</a>, pandas <a class="cite" href="#ref-mckinney2010">(McKinney, 2010)</a>, SciPy <a class="cite" href="#ref-virtanen2020">(Virtanen et al., 2020)</a> and Matplotlib <a class="cite" href="#ref-hunter2007">(Hunter, 2007)</a>).</td></tr>
-<tr><td>Independent session state</td><td>Uncertainty state is stored/autosaved separately from Static and Dynamic Analyzer state.</td></tr>
+<tr><td>Project settings</td><td>Dynamic and Uncertainty share the Andersonian regime and Ts stress basis. Uncertainty sampling inputs and results are stored separately.</td></tr>
 <tr><td>Matplotlib integration</td><td>Plots are native Matplotlib Figures <a class="cite" href="#ref-hunter2007">(Hunter, 2007)</a> embedded using <code>FigureCanvasTkAgg</code>.</td></tr>
 <tr><td>Matplotlib boxplot compatibility</td><td>The Visualization module detects whether the installed Matplotlib version expects <code>labels</code> or <code>tick_labels</code>.</td></tr>
 </tbody></table>
@@ -1020,7 +1019,7 @@ rotated_y = nx·cos(SHmax) − ny·sin(SHmax)        (component along the other 
     <li>Convergence checks combine a bootstrap precision bound with a two-increment stability test on five named metrics (<a href="#8.4">Section 8.4</a>); they are a practical stopping rule for those statistics, not a formal confidence statement about every derived quantity.</li>
     <li>SRC/PRCC can under-represent strongly non-monotonic input-output relationships, and squared SRCs are a variance decomposition only when the inputs are uncorrelated and the response is linear — read the reported R², ΣSRC² and largest input |r| alongside the tornado chart.</li>
     <li>Fracture susceptibility is always computed on effective normal stress and is exempt from the Effective-Stress switch, because a sustainable pore-pressure increase has no total-stress form; it is undefined where σ′<sub>n</sub> ≤ 0 or μ ≤ 0, and those realizations are excluded from the failure probability rather than counted as non-failures.</li>
-    <li>Stress regimes are realised by permuting which sampled magnitude enters each slot of a fixed geometry (<a href="#5.4">Section 5.4</a>), not by re-deriving the geometry; an unrecognised regime string falls back to reverse/thrust.</li>
+    <li>Stress regimes are realised by permuting which sampled magnitude enters each slot of a fixed geometry (<a href="#5.4">Section 5.4</a>), not by re-deriving the geometry; unrecognised regime settings raise a validation error.</li>
     <li>A truncated normal cannot reach every (mean, SD) pair: its SD ceiling is (b − a)/√12 on a finite range (lower away from the midpoint), and SD/mean &lt; 1 on [0, ∞). Consider Lognormal or Gamma for positive unbounded inputs, or Beta or a feasible Uniform law for friction on [0,1]; changing the law does not remove its support constraints.</li>
     <li>The ±1.96·s/√n interval on the statistics cards assumes independent, identically distributed rows, which a stratified LHS design pooled across faults does not satisfy; treat it as indicative and use the convergence diagnostics for decisions.</li>
     <li>Circular treatment covers the mean, dispersion and overlay bands of strike and SHmax and the folding of strike before sensitivity fitting; formal circular-uniformity tests (Rayleigh, Watson) on the sampled orientations are not computed.</li>

@@ -3607,11 +3607,10 @@ body::before {
     justify-content: center;
 }
 
-/* The hero's promise while FracSTAT v1.0.0 is pre-registration only: there is
-   no file to fetch yet, so the note says so and states what the form does with
-   the address (emails the link). The selector is heavier than the generic
-   `.hero-content p` above on purpose — the note keeps its own compact size and
-   quiet colour instead of picking up the hero lead's 1.25rem. */
+/* Compact release & registration note beneath the hero download buttons.
+   The selector is heavier than the generic `.hero-content p` above on purpose
+   — the note keeps its own compact size and quiet colour instead of picking up
+   the hero lead's 1.25rem. */
 .hero-content p.hero-soon-note {
     display: inline-block;
     max-width: 620px;
