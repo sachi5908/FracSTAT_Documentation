@@ -214,11 +214,11 @@ The application requires Python 3.10 or newer (when running from source) and is 
       <sub>WIHG</sub>
     </td>
     <td align="center" width="20%">
-      <img src="images/logo-iitk.png" alt="IIT Kanpur" height="52" /><br />
+      <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1798647738/logo-iitk_ekx0gz.png" alt="IIT Kanpur" height="52" /><br />
       <sub>IIT Kanpur</sub>
     </td>
     <td align="center" width="20%">
-      <img src="images/logo-du.png" alt="Dibrugarh University" height="52" /><br />
+      <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1798647738/logo-du_zlzemp.png" alt="Dibrugarh University" height="52" /><br />
       <sub>Dibrugarh University</sub>
     </td>
     <td align="center" width="20%">
