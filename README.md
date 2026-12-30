@@ -205,15 +205,23 @@ The application requires Python 3.10 or newer (when running from source) and is 
 <div align="center">
 <table>
   <tr>
-    <td align="center" width="33%">
+    <td align="center" width="20%">
       <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1784441757/fxhdqjaubg97isbsuwk3.png" alt="DHSGSU" height="52" /><br />
       <sub>DHSGSU</sub>
     </td>
-    <td align="center" width="33%">
+    <td align="center" width="20%">
       <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1784441830/oybkjuodbw0j3qxlncvk.png" alt="WIHG" height="52" /><br />
       <sub>WIHG</sub>
     </td>
-    <td align="center" width="33%">
+    <td align="center" width="20%">
+      <img src="images/logo-iitk.png" alt="IIT Kanpur" height="52" /><br />
+      <sub>IIT Kanpur</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="images/logo-du.png" alt="Dibrugarh University" height="52" /><br />
+      <sub>Dibrugarh University</sub>
+    </td>
+    <td align="center" width="20%">
       <img src="https://res.cloudinary.com/hcaqjcqf/image/upload/v1784441788/z2ylzwbxiaqttyrphk7p.png" alt="CSIR-NGRI" height="52" /><br />
       <sub>CSIR-NGRI</sub>
     </td>
@@ -221,9 +229,11 @@ The application requires Python 3.10 or newer (when running from source) and is 
 </table>
 </div>
 
-- **Sachida Nanda Mahanta** - Department of Applied Geology, Dr. Harisingh Gour Vishwavidyalaya, Sagar, India
-- **Priyadarshi Chinmoy Kumar** - Wadia Institute of Himalayan Geology, Dehradun, India
-- **Jitender Kumar** - Wadia Institute of Himalayan Geology, Dehradun, India
+- **Sachida Nanda Mahanta** - Department of Applied Geology, Dr. Harisingh Gour Vishwavidyalaya, Sagar, Madhya Pradesh, India
+- **Priyadarshi Chinmoy Kumar\*** - Wadia Institute of Himalayan Geology, 33 GMS Road, Dehradun, India
+- **Jitender Kumar** - Wadia Institute of Himalayan Geology, 33 GMS Road, Dehradun, India
+- **Animesh Mandal** - Department of Earth Sciences, Indian Institute of Technology, Kanpur, India
+- **Tapos Kumar Goswami** - Department of Applied Geology, Dibrugarh University, Assam, India
 - **Kalachand Sain** - CSIR-National Geophysical Research Institute, Hyderabad, India
 
 Contact addresses are listed on [contact.html](contact.html).
@@ -234,7 +244,7 @@ Contact addresses are listed on [contact.html](contact.html).
 
 If FracSTAT or this documentation supports your research, please cite the corresponding FracSTAT publication or software release:
 
-> Mahanta, S. N., Kumar, P. C., Kumar, J., & Sain, K. (2026). *FracSTAT: an integrated open-source platform for fracture statistics, stress-based and uncertainty analysis* (Version 1.0.2) [Computer software]. https://github.com/sachi5908/FracSTAT
+> Mahanta, S. N., Kumar, P. C., Kumar, J., Mandal, A., Goswami, T. K., & Sain, K. (2027). *FracSTAT: an integrated open-source platform for fracture statistics, stress-based and uncertainty analysis* (Version 1.0.2) [Computer software]. https://github.com/sachi5908/FracSTAT
 
 ---
 
@@ -255,4 +265,4 @@ Not covered by CC BY 4.0: the FracSTAT name and logo, and any third-party figure
 - [NOTICE](NOTICE) - copyright, attribution string, and the full scope carve-outs
 - [license.html](license.html) - the same terms on the site, plus third-party dependency licenses
 
-© 2026 FracSTAT Project.
+© 2027 FracSTAT Project.
