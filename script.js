@@ -432,7 +432,8 @@ function initTutorialVideoPage() {
                 }
                 const iframe = document.createElement("iframe");
                 iframe.src = src;
-                iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+                iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+                iframe.referrerPolicy = "strict-origin-when-cross-origin";
                 iframe.allowFullscreen = true;
                 wrap.appendChild(iframe);
                 wrap.classList.add("playing");
@@ -469,7 +470,8 @@ function initTutorialVideoPage() {
             frameHolder.innerHTML = "";
             const iframe = document.createElement("iframe");
             iframe.src = src;
-            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
             iframe.allowFullscreen = true;
             frameHolder.appendChild(iframe);
             overlay.classList.add("active");
